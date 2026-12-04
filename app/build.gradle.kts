@@ -11,8 +11,8 @@ android {
         applicationId = "com.scluzlep.miimeprivacy"
         minSdk = 28
         targetSdk = 36
-        versionCode = System.getenv("MIIME_VERSION_CODE")?.toIntOrNull() ?: 3000001
-        versionName = System.getenv("MIIME_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "3.0"
+        versionCode = System.getenv("MIIME_VERSION_CODE")?.toIntOrNull() ?: 3001001
+        versionName = System.getenv("MIIME_VERSION_NAME")?.takeIf { it.isNotBlank() } ?: "3.1"
     }
 
     buildFeatures {
@@ -66,6 +66,15 @@ android {
 
     testOptions {
         unitTests.isReturnDefaultValues = true
+        unitTests.all {
+            it.maxHeapSize = "2048m"
+            System.getProperties().forEach { (k, v) ->
+                val key = k.toString()
+                if (key.startsWith("miime.")) {
+                    it.systemProperty(key, v.toString())
+                }
+            }
+        }
     }
 }
 

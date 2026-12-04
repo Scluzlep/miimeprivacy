@@ -30,11 +30,13 @@ class BaiduRealDexParityTest {
 
     @Before
     fun requireRealBaiduApk() {
-        val apk = RealApkDexSimulationHarness.apkFileFor(ImeTarget.BAIDU)
-        Assume.assumeTrue(
-            "Skipping real-APK Baidu parity test: missing ${apk.absolutePath}",
-            apk.isFile
-        )
+        for (vc in listOf(7108L, 7111L)) {
+            val apk = RealApkDexSimulationHarness.apkFileFor(ImeTarget.BAIDU, vc)
+            Assume.assumeTrue(
+                "Skipping real-APK Baidu parity test: missing ${apk.absolutePath}",
+                apk.isFile
+            )
+        }
     }
 
     @After
@@ -63,7 +65,91 @@ class BaiduRealDexParityTest {
     }
 
     @Test
-    fun allFourGates_autoFastPath_dynamicDexKit_descriptorParity_andWarmCache() {
+    fun allFourGates_autoFastPath_dynamicDexKit_descriptorParity_andWarmCache_7108() {
+        verifyFourGatesForVersion(
+            versionCode = 7108L,
+            expectedHooksSubset = mapOf(
+                "baidu.privacy.dj0_l_auto_consent_o" to "Ldj0/l;->o()V",
+                "baidu.gate.noticenter_hotspots_n" to "Lph0/e;->n(Lorg/json/JSONObject;)V",
+                "baidu.gate.noticenter_switch_c" to "Lph0/e;->c(Lkh0/j;)Lpe1/x;",
+                "baidu.id.helios_fa_m_oaid" to "Lfa/m;->a(Landroid/content/Context;Lfa/a;)V",
+                "baidu.id.helios_ha_cert_sync" to "Lha/b;->b()V",
+                "baidu.id.helios_ga_b_honor_oaid" to "Lga/b;->a(Landroid/content/Context;Lfa/a;)V",
+                "baidu.id.helios_ga_d_huawei_oaid" to "Lga/d;->a(Landroid/content/Context;Lfa/a;)V",
+                "baidu.id.sofire_ac_f_gom" to "Lcom/baidu/sofire/ac/F;->gom(Landroid/content/Context;)Ljava/lang/String;",
+                "baidu.id.sofire_ac_f_gzd" to "Lcom/baidu/sofire/ac/F;->gzd(Landroid/content/Context;)Ljava/lang/String;",
+                "baidu.id.sofire_ac_f_rf" to "Lcom/baidu/sofire/ac/F;->rf(Landroid/content/Context;)V",
+                "baidu.id.legacy_device_id" to "Lcom/baidu/android/common/util/DeviceId;->getDeviceID(Landroid/content/Context;)Ljava/lang/String;",
+                "baidu.id.legacy_cuid" to "Lcom/baidu/android/common/util/DeviceId;->getCUID(Landroid/content/Context;)Ljava/lang/String;",
+                "baidu.telemetry.zeus_upload_realtime" to "Lcom/baidu/zeus/jsr/statistics/LogUploader;->uploadRealTimeData(Ljava/lang/String;)V",
+                "baidu.telemetry.zeus_native_set_trans" to "Lcom/baidu/zeus/jsr/statistics/LogUploader;->nativeSetStatisticsTransmission()V",
+                "baidu.telemetry.iptcore_user_trace_write" to "Lcom/baidu/iptcore/IptCoreInterface;->userTraceWrite(II[B)V",
+                "baidu.telemetry.iptcore_user_voice_log" to "Lcom/baidu/iptcore/IptCoreInterface;->userVoiceInputLog(Ljava/lang/String;)V",
+                "baidu.telemetry.iptcore_set_upl_addr" to "Lcom/baidu/iptcore/IptCoreInterface;->setUplDataAddress(Ljava/lang/String;I)V",
+                "baidu.telemetry.speech_analysis_check_upload" to "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->checkIsUpload()Z",
+                "baidu.telemetry.speech_analysis_get_permission" to "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->getUploadPermission()Z",
+                "baidu.telemetry.speech_analysis_data_callback" to "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->dataCallBack(I[BIZ)I",
+                "baidu.telemetry.speech_interceptor_init_asr" to "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;->initLocalAsrWpData(Ljava/lang/String;IZZZZZ)V",
+                "baidu.telemetry.speech_interceptor_write_local" to "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;->writeLocalFile(Ljava/lang/String;II)V",
+                "baidu.telemetry.speech_interceptor_set_callback" to "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;->setCallBack()V",
+                "baidu.ads.ime_env_allow_cloud_ad" to "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->isAllowCloudAdShow()Z",
+                "baidu.telemetry.rj0_a_ads" to "Lrj0/a;->b()V",
+                "baidu.cloud.aicard_cursor_reader" to "Lcom/baidu/input/aicard/impl/b;->M1(Z)Ljava/lang/String;",
+                "baidu.clip.c2_d_k_read" to "Lc2/d;->k(Lpe1/m;)V",
+                "baidu.clip.sapi_js_sms_clip#0" to "Lcom/baidu/sapi2/SapiJsInterpreters\$ActionGetSmsCheckCodeFromClip;->interpret(Lcom/baidu/sapi2/SapiWebView\$Command;)Ljava/lang/String;",
+                "baidu.clipboard.db_insert_batch" to "Lcom/baidu/input/clipboard/datamanager/clipboard/a;->Y1(Ljava/util/List;Z)Ljava/util/List;",
+                "baidu.clipboard.business_product_p" to "Lcom/baidu/business/Product;->p(Landroid/content/Context;Ljava/lang/String;)V",
+                "baidu.clipboard.reader_b" to "Lwg0/b;->B(Lcom/baidu/input_mi/ImeService;)V",
+                "baidu.scan.connect_getWifiName" to "Lcom/baidu/android/util/connect/NetWorkUtils;->getWifiName(Landroid/content/Context;)Ljava/lang/String;",
+                "baidu.scan.connect_getWifiInfo" to "Lcom/baidu/android/util/connect/NetWorkUtils;->getWifiInfo(Landroid/content/Context;)Ljava/lang/String;",
+                "baidu.scan.devices_getWifiName#0" to "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiName()Ljava/lang/String;",
+                "baidu.scan.devices_getWifiName#1" to "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiName(Landroid/content/Context;)Ljava/lang/String;",
+                "baidu.scan.devices_getWifiInfo#0" to "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiInfo()Ljava/lang/String;",
+                "baidu.scan.devices_getWifiInfo#1" to "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiInfo(Landroid/content/Context;)Ljava/lang/String;",
+                "baidu.scan.iptcore_send_location_event" to "Lcom/baidu/iptcore/IptCoreInterface;->sendLocationEvent(FF)V",
+                "baidu.scan.turbonet_wifi_ssid" to "Lcom/baidu/turbonet/net/NetworkChangeNotifierAutoDetect\$WifiManagerDelegate;->getWifiSSID()Ljava/lang/String;",
+                "baidu.httpdns.turbonet_builder_bdns_backup" to "Lcom/baidu/turbonet/net/TurbonetEngine\$Builder;->addBdnsBackupHosts(Ljava/lang/String;)Lcom/baidu/turbonet/net/TurbonetEngine\$Builder;",
+                "baidu.httpdns.turbonet_builder_apply_config" to "Lcom/baidu/turbonet/net/TurbonetEngine\$Builder;->applyBaiduConfiguration(Ljava/lang/String;)Lcom/baidu/turbonet/net/TurbonetEngine\$Builder;",
+                "baidu.iptcore.request_url_resource" to "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->requestUrlResource([Ljava/lang/String;JI)Z",
+                "baidu.ocr.make_request" to "Lcom/baidu/speech/ocr/OcrHttpRequestMaker;->makeRequest(Ljava/lang/String;[B[Ljava/lang/String;FI)Lcom/baidu/speech/ocr/BDSHTTPResponse;",
+                "baidu.speech.bds_core_post_message" to "Lcom/baidu/speech/core/BDSCoreJniInterface;->postMessage(Lcom/baidu/speech/core/BDSMessage;)I",
+                "baidu.speech.bds_core_post_native" to "Lcom/baidu/speech/core/BDSCoreJniInterface;->Post(Lcom/baidu/speech/core/BDSMessage;Ljava/lang/String;)I",
+                "baidu.speech.http_make_request" to "Lcom/baidu/speech/core/BDSHttpRequestMaker;->makeRequest(Ljava/lang/String;[B[Ljava/lang/String;FI)Lcom/baidu/speech/core/BDSHTTPResponse;",
+                "baidu.speech.http_setup_connection" to "Lcom/baidu/speech/core/BDSHttpRequestMaker;->setupConnection(Ljava/lang/String;[Ljava/lang/String;FIZ)I",
+                "baidu.speech.http_send_data" to "Lcom/baidu/speech/core/BDSHttpRequestMaker;->sendData([BZ)I",
+                "baidu.talos.call_js_function" to "Lcom/baidu/talos/core/bridge/TalosBridgeManager;->callJSFunction(Ljava/lang/String;Ljava/lang/String;Lcom/baidu/talos/core/data/ParamArray;)V",
+                "baidu.webkit.uploadRealTimeDataToUBCForJSR" to "Lcom/baidu/webkit/internal/monitor/SessionMonitorEngine;->uploadRealTimeDataToUBCForJSR(Ljava/lang/String;)V",
+                "baidu.webkit.recordImmediately" to "Lcom/baidu/webkit/internal/monitor/SessionMonitorEngine;->recordImmediately(Ljava/lang/String;Ljava/lang/String;)V",
+                "baidu.simeji.check_if_upload" to "Lcom/baidu/simeji/dictionary/session/helper/UploadHelper;->checkIfUpload()V",
+                "baidu.cyber.ubc_str2" to "Lcom/baidu/cyberplayer/sdk/statistics/UbcSessionUploader;->upload(Ljava/lang/String;Ljava/lang/String;)V",
+                "baidu.cyber.ubc_str3" to "Lcom/baidu/cyberplayer/sdk/statistics/UbcSessionUploader;->upload(Ljava/lang/String;Ljava/lang/String;I)V",
+                "baidu.cyber.dp_upload2" to "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;->upload(Ljava/lang/String;Ljava/lang/String;)V",
+                "baidu.cyber.dp_upload3" to "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;->upload(Ljava/lang/String;Ljava/lang/String;I)V",
+                "baidu.cyber.dp_lib_init" to "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;->uploadLibInitSession(Ljava/lang/String;Ljava/lang/String;)V"
+            )
+        )
+    }
+
+    @Test
+    fun allFourGates_autoFastPath_dynamicDexKit_descriptorParity_andWarmCache_7111() {
+        verifyFourGatesForVersion(
+            versionCode = 7111L,
+            expectedHooksSubset = mapOf(
+                "baidu.gate.noticenter_switch_c" to "Lph0/e;->c(Lkh0/j;)Lqe1/x;",
+                "baidu.telemetry.stats_realtime_f#0" to "Lcom/baidu/stats/realtime/a;->f(Ltf1/a;)V",
+                "baidu.telemetry.rj0_a_ads" to "Lrj0/a;->c()V",
+                "baidu.clip.c2_d_k_read" to "Lc2/d;->h(Lqe1/m;)V",
+                "baidu.telemetry.speech_analysis_check_upload" to "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->checkIsUpload()Z"
+            )
+        )
+    }
+
+    private fun verifyFourGatesForVersion(
+        versionCode: Long,
+        expectedHooksSubset: Map<String, String>
+    ) {
+        RealApkDexSimulationHarness.clearDatabaseCache()
+        val apkFile = RealApkDexSimulationHarness.apkFileFor(ImeTarget.BAIDU, versionCode)
         val config = allEnabledBaiduConfig()
         assertEquals(27, allBaiduNonOverlayRules.size)
         for (ruleId in allBaiduNonOverlayRules) {
@@ -75,7 +161,9 @@ class BaiduRealDexParityTest {
             target = ImeTarget.BAIDU,
             resolveMode = SymbolResolveMode.AUTO,
             config = config,
-            prefs = InMemorySharedPreferences()
+            prefs = InMemorySharedPreferences(),
+            apkFile = apkFile,
+            packageVersionCode = versionCode
         )
         val autoResult = autoSession.installPack(BaiduHookPack)
 
@@ -89,7 +177,9 @@ class BaiduRealDexParityTest {
             target = ImeTarget.BAIDU,
             resolveMode = SymbolResolveMode.DYNAMIC,
             config = config,
-            prefs = dynamicPrefs
+            prefs = dynamicPrefs,
+            apkFile = apkFile,
+            packageVersionCode = versionCode
         )
         val dynamicResult = dynamicSession.installPack(BaiduHookPack)
 
@@ -103,16 +193,16 @@ class BaiduRealDexParityTest {
         }
 
         // Gate 3: 1-to-1 Descriptor Parity (recordedHooks & resolutionTraces)
-        assertAllTracesAndHooksBackedByRealDex(autoSession, "Gate 1 AUTO")
-        assertAllTracesAndHooksBackedByRealDex(dynamicSession, "Gate 2 DYNAMIC")
+        assertAllTracesAndHooksBackedByRealDex(autoSession, "Baidu($versionCode) Gate 1 AUTO")
+        assertAllTracesAndHooksBackedByRealDex(dynamicSession, "Baidu($versionCode) Gate 2 DYNAMIC")
 
         val autoHooksById = buildHookDescriptorMap(
             autoSession.xposed.recordedHooks.map { it.id to it.executable },
-            "Gate 1 AUTO"
+            "Baidu($versionCode) Gate 1 AUTO"
         )
         val dynamicHooksById = buildHookDescriptorMap(
             dynamicSession.xposed.recordedHooks.map { it.id to it.executable },
-            "Gate 2 DYNAMIC"
+            "Baidu($versionCode) Gate 2 DYNAMIC"
         )
 
         val autoTraceMap = autoSession.resolutionTraces.associate {
@@ -127,37 +217,39 @@ class BaiduRealDexParityTest {
             target = ImeTarget.BAIDU,
             resolveMode = SymbolResolveMode.DYNAMIC,
             config = config,
-            prefs = dynamicPrefs
+            prefs = dynamicPrefs,
+            apkFile = apkFile,
+            packageVersionCode = versionCode
         )
         val cacheResult = cacheSession.installPack(BaiduHookPack)
         val cacheNonCacheTraces = cacheSession.resolutionTraces.filter { it.source != ResolveSource.CACHE }
         val cacheBadReports = cacheResult.reports.filter { it.status != HookMatchStatus.ACTIVE }
-        assertAllTracesAndHooksBackedByRealDex(cacheSession, "Gate 4 CACHE")
+        assertAllTracesAndHooksBackedByRealDex(cacheSession, "Baidu($versionCode) Gate 4 CACHE")
         val cacheHooksById = buildHookDescriptorMap(
             cacheSession.xposed.recordedHooks.map { it.id to it.executable },
-            "Gate 4 CACHE"
+            "Baidu($versionCode) Gate 4 CACHE"
         )
 
         // Aggregate diagnostic report before failing so all gaps are visible in one run
         val failures = buildString {
             if (autoNonFastTraces.isNotEmpty() || autoMissTraces.isNotEmpty()) {
-                appendLine("=== GATE 1 (AUTO) non-FAST_PATH traces (${autoNonFastTraces.size}) ===")
+                appendLine("=== [$versionCode] GATE 1 (AUTO) non-FAST_PATH traces (${autoNonFastTraces.size}) ===")
                 autoNonFastTraces.forEach { appendLine("  $it") }
             }
             if (autoBadReports.isNotEmpty()) {
-                appendLine("=== GATE 1 (AUTO) non-ACTIVE reports (${autoBadReports.size}) ===")
+                appendLine("=== [$versionCode] GATE 1 (AUTO) non-ACTIVE reports (${autoBadReports.size}) ===")
                 autoBadReports.forEach { appendLine("  $it") }
             }
             if (dynNonDexKitTraces.isNotEmpty()) {
-                appendLine("=== GATE 2 (DYNAMIC) non-DEXKIT traces (${dynNonDexKitTraces.size}) ===")
+                appendLine("=== [$versionCode] GATE 2 (DYNAMIC) non-DEXKIT traces (${dynNonDexKitTraces.size}) ===")
                 dynNonDexKitTraces.forEach { appendLine("  $it") }
             }
             if (dynBadReports.isNotEmpty()) {
-                appendLine("=== GATE 2 (DYNAMIC) bad reports (${dynBadReports.size}) ===")
+                appendLine("=== [$versionCode] GATE 2 (DYNAMIC) bad reports (${dynBadReports.size}) ===")
                 dynBadReports.forEach { appendLine("  $it") }
             }
             if (autoHooksById != dynamicHooksById) {
-                appendLine("=== GATE 3 hookId->descriptor diff (AUTO=${autoHooksById.size}, DYNAMIC=${dynamicHooksById.size}) ===")
+                appendLine("=== [$versionCode] GATE 3 hookId->descriptor diff (AUTO=${autoHooksById.size}, DYNAMIC=${dynamicHooksById.size}) ===")
                 val allKeys = (autoHooksById.keys + dynamicHooksById.keys).sorted()
                 for (k in allKeys) {
                     if (autoHooksById[k] != dynamicHooksById[k]) {
@@ -166,7 +258,7 @@ class BaiduRealDexParityTest {
                 }
             }
             if (autoTraceMap != dynamicTraceMap) {
-                appendLine("=== GATE 3 (kind,cacheKey)->descriptor diff ===")
+                appendLine("=== [$versionCode] GATE 3 (kind,cacheKey)->descriptor diff ===")
                 val allKeys = (autoTraceMap.keys + dynamicTraceMap.keys).sortedBy { "${it.first}:${it.second}" }
                 for (k in allKeys) {
                     if (autoTraceMap[k] != dynamicTraceMap[k]) {
@@ -175,14 +267,13 @@ class BaiduRealDexParityTest {
                 }
             }
             if (cacheNonCacheTraces.isNotEmpty() || cacheBadReports.isNotEmpty() || cacheHooksById != dynamicHooksById) {
-                appendLine("=== GATE 4 (CACHE) issues: nonCacheTraces=${cacheNonCacheTraces.size}, badReports=${cacheBadReports.size} ===")
+                appendLine("=== [$versionCode] GATE 4 (CACHE) issues: nonCacheTraces=${cacheNonCacheTraces.size}, badReports=${cacheBadReports.size} ===")
                 cacheNonCacheTraces.forEach { appendLine("  $it") }
                 cacheBadReports.forEach { appendLine("  $it") }
             }
         }
-        assertTrue("Parity gate failures:\n$failures", failures.isEmpty())
+        assertTrue("Baidu($versionCode) parity gate failures:\n$failures", failures.isEmpty())
 
-        // Explicit assertions for each gate
         assertEquals(27, autoResult.reports.size)
         assertTrue(autoSession.resolutionTraces.isNotEmpty())
         assertTrue(autoNonFastTraces.isEmpty())
@@ -204,72 +295,13 @@ class BaiduRealDexParityTest {
         assertTrue(cacheBadReports.isEmpty())
         assertEquals(dynamicHooksById, cacheHooksById)
 
-        val expectedV3BaiduHooks = mapOf(
-            "baidu.privacy.dj0_l_auto_consent_o" to "Ldj0/l;->o()V",
-            "baidu.gate.noticenter_hotspots_n" to "Lph0/e;->n(Lorg/json/JSONObject;)V",
-            "baidu.gate.noticenter_switch_c" to "Lph0/e;->c(Lkh0/j;)Lpe1/x;",
-            "baidu.id.helios_fa_m_oaid" to "Lfa/m;->a(Landroid/content/Context;Lfa/a;)V",
-            "baidu.id.helios_ha_cert_sync" to "Lha/b;->b()V",
-            "baidu.id.helios_ga_b_honor_oaid" to "Lga/b;->a(Landroid/content/Context;Lfa/a;)V",
-            "baidu.id.helios_ga_d_huawei_oaid" to "Lga/d;->a(Landroid/content/Context;Lfa/a;)V",
-            "baidu.id.sofire_ac_f_gom" to "Lcom/baidu/sofire/ac/F;->gom(Landroid/content/Context;)Ljava/lang/String;",
-            "baidu.id.sofire_ac_f_gzd" to "Lcom/baidu/sofire/ac/F;->gzd(Landroid/content/Context;)Ljava/lang/String;",
-            "baidu.id.sofire_ac_f_rf" to "Lcom/baidu/sofire/ac/F;->rf(Landroid/content/Context;)V",
-            "baidu.id.legacy_device_id" to "Lcom/baidu/android/common/util/DeviceId;->getDeviceID(Landroid/content/Context;)Ljava/lang/String;",
-            "baidu.id.legacy_cuid" to "Lcom/baidu/android/common/util/DeviceId;->getCUID(Landroid/content/Context;)Ljava/lang/String;",
-            "baidu.telemetry.zeus_upload_realtime" to "Lcom/baidu/zeus/jsr/statistics/LogUploader;->uploadRealTimeData(Ljava/lang/String;)V",
-            "baidu.telemetry.zeus_native_set_trans" to "Lcom/baidu/zeus/jsr/statistics/LogUploader;->nativeSetStatisticsTransmission()V",
-            "baidu.telemetry.iptcore_user_trace_write" to "Lcom/baidu/iptcore/IptCoreInterface;->userTraceWrite(II[B)V",
-            "baidu.telemetry.iptcore_user_voice_log" to "Lcom/baidu/iptcore/IptCoreInterface;->userVoiceInputLog(Ljava/lang/String;)V",
-            "baidu.telemetry.iptcore_set_upl_addr" to "Lcom/baidu/iptcore/IptCoreInterface;->setUplDataAddress(Ljava/lang/String;I)V",
-            "baidu.telemetry.speech_analysis_check_upload" to "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->checkIsUpload()Z",
-            "baidu.telemetry.speech_analysis_get_permission" to "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->getUploadPermission()Z",
-            "baidu.telemetry.speech_analysis_data_callback" to "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->dataCallBack(I[BIZ)I",
-            "baidu.telemetry.speech_interceptor_init_asr" to "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;->initLocalAsrWpData(Ljava/lang/String;IZZZZZ)V",
-            "baidu.telemetry.speech_interceptor_write_local" to "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;->writeLocalFile(Ljava/lang/String;II)V",
-            "baidu.telemetry.speech_interceptor_set_callback" to "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;->setCallBack()V",
-            "baidu.ads.ime_env_allow_cloud_ad" to "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->isAllowCloudAdShow()Z",
-            "baidu.telemetry.rj0_a_ads" to "Lrj0/a;->b()V",
-            "baidu.cloud.aicard_cursor_reader" to "Lcom/baidu/input/aicard/impl/b;->M1(Z)Ljava/lang/String;",
-            "baidu.clip.c2_d_k_read" to "Lc2/d;->k(Lpe1/m;)V",
-            "baidu.clip.sapi_js_sms_clip#0" to "Lcom/baidu/sapi2/SapiJsInterpreters\$ActionGetSmsCheckCodeFromClip;->interpret(Lcom/baidu/sapi2/SapiWebView\$Command;)Ljava/lang/String;",
-            "baidu.clipboard.db_insert_batch" to "Lcom/baidu/input/clipboard/datamanager/clipboard/a;->Y1(Ljava/util/List;Z)Ljava/util/List;",
-            "baidu.clipboard.business_product_p" to "Lcom/baidu/business/Product;->p(Landroid/content/Context;Ljava/lang/String;)V",
-            "baidu.clipboard.reader_b" to "Lwg0/b;->B(Lcom/baidu/input_mi/ImeService;)V",
-            "baidu.scan.connect_getWifiName" to "Lcom/baidu/android/util/connect/NetWorkUtils;->getWifiName(Landroid/content/Context;)Ljava/lang/String;",
-            "baidu.scan.connect_getWifiInfo" to "Lcom/baidu/android/util/connect/NetWorkUtils;->getWifiInfo(Landroid/content/Context;)Ljava/lang/String;",
-            "baidu.scan.devices_getWifiName#0" to "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiName()Ljava/lang/String;",
-            "baidu.scan.devices_getWifiName#1" to "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiName(Landroid/content/Context;)Ljava/lang/String;",
-            "baidu.scan.devices_getWifiInfo#0" to "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiInfo()Ljava/lang/String;",
-            "baidu.scan.devices_getWifiInfo#1" to "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiInfo(Landroid/content/Context;)Ljava/lang/String;",
-            "baidu.scan.iptcore_send_location_event" to "Lcom/baidu/iptcore/IptCoreInterface;->sendLocationEvent(FF)V",
-            "baidu.scan.turbonet_wifi_ssid" to "Lcom/baidu/turbonet/net/NetworkChangeNotifierAutoDetect\$WifiManagerDelegate;->getWifiSSID()Ljava/lang/String;",
-            "baidu.httpdns.turbonet_builder_bdns_backup" to "Lcom/baidu/turbonet/net/TurbonetEngine\$Builder;->addBdnsBackupHosts(Ljava/lang/String;)Lcom/baidu/turbonet/net/TurbonetEngine\$Builder;",
-            "baidu.httpdns.turbonet_builder_apply_config" to "Lcom/baidu/turbonet/net/TurbonetEngine\$Builder;->applyBaiduConfiguration(Ljava/lang/String;)Lcom/baidu/turbonet/net/TurbonetEngine\$Builder;",
-            "baidu.iptcore.request_url_resource" to "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->requestUrlResource([Ljava/lang/String;JI)Z",
-            "baidu.ocr.make_request" to "Lcom/baidu/speech/ocr/OcrHttpRequestMaker;->makeRequest(Ljava/lang/String;[B[Ljava/lang/String;FI)Lcom/baidu/speech/ocr/BDSHTTPResponse;",
-            "baidu.speech.bds_core_post_message" to "Lcom/baidu/speech/core/BDSCoreJniInterface;->postMessage(Lcom/baidu/speech/core/BDSMessage;)I",
-            "baidu.speech.bds_core_post_native" to "Lcom/baidu/speech/core/BDSCoreJniInterface;->Post(Lcom/baidu/speech/core/BDSMessage;Ljava/lang/String;)I",
-            "baidu.speech.http_make_request" to "Lcom/baidu/speech/core/BDSHttpRequestMaker;->makeRequest(Ljava/lang/String;[B[Ljava/lang/String;FI)Lcom/baidu/speech/core/BDSHTTPResponse;",
-            "baidu.speech.http_setup_connection" to "Lcom/baidu/speech/core/BDSHttpRequestMaker;->setupConnection(Ljava/lang/String;[Ljava/lang/String;FIZ)I",
-            "baidu.speech.http_send_data" to "Lcom/baidu/speech/core/BDSHttpRequestMaker;->sendData([BZ)I",
-            "baidu.talos.call_js_function" to "Lcom/baidu/talos/core/bridge/TalosBridgeManager;->callJSFunction(Ljava/lang/String;Ljava/lang/String;Lcom/baidu/talos/core/data/ParamArray;)V",
-            "baidu.webkit.uploadRealTimeDataToUBCForJSR" to "Lcom/baidu/webkit/internal/monitor/SessionMonitorEngine;->uploadRealTimeDataToUBCForJSR(Ljava/lang/String;)V",
-            "baidu.webkit.recordImmediately" to "Lcom/baidu/webkit/internal/monitor/SessionMonitorEngine;->recordImmediately(Ljava/lang/String;Ljava/lang/String;)V",
-            "baidu.simeji.check_if_upload" to "Lcom/baidu/simeji/dictionary/session/helper/UploadHelper;->checkIfUpload()V",
-            "baidu.cyber.ubc_str2" to "Lcom/baidu/cyberplayer/sdk/statistics/UbcSessionUploader;->upload(Ljava/lang/String;Ljava/lang/String;)V",
-            "baidu.cyber.ubc_str3" to "Lcom/baidu/cyberplayer/sdk/statistics/UbcSessionUploader;->upload(Ljava/lang/String;Ljava/lang/String;I)V",
-            "baidu.cyber.dp_upload2" to "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;->upload(Ljava/lang/String;Ljava/lang/String;)V",
-            "baidu.cyber.dp_upload3" to "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;->upload(Ljava/lang/String;Ljava/lang/String;I)V",
-            "baidu.cyber.dp_lib_init" to "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;->uploadLibInitSession(Ljava/lang/String;Ljava/lang/String;)V"
-        )
-        for ((hookId, expectedDesc) in expectedV3BaiduHooks) {
-            assertEquals("AUTO missing/mismatch for v3.0 $hookId", expectedDesc, autoHooksById[hookId])
-            assertEquals("DYNAMIC missing/mismatch for v3.0 $hookId", expectedDesc, dynamicHooksById[hookId])
+        for ((hookId, expectedDesc) in expectedHooksSubset) {
+            assertEquals("AUTO missing/mismatch for Baidu($versionCode) $hookId", expectedDesc, autoHooksById[hookId])
+            assertEquals("DYNAMIC missing/mismatch for Baidu($versionCode) $hookId", expectedDesc, dynamicHooksById[hookId])
         }
 
         println(
-            "[BaiduRealDexParityTest] AUTO hooks=${autoHooksById.size}, traces=${autoSession.resolutionTraces.size} | " +
+            "[BaiduRealDexParityTest($versionCode)] AUTO hooks=${autoHooksById.size}, traces=${autoSession.resolutionTraces.size} | " +
                 "DYNAMIC hooks=${dynamicHooksById.size}, traces=${dynamicSession.resolutionTraces.size} | " +
                 "CACHE hooks=${cacheHooksById.size}, traces=${cacheSession.resolutionTraces.size}"
         )
@@ -351,65 +383,70 @@ class BaiduRealDexParityTest {
 
     @Test
     fun defaultConfig_skipsInstallGatedRules_withoutResolvingOrHooking() {
-        val defaultCfg = PrivacyConfig(baiduManaged = true)
-        val session = RealApkDexSimulationHarness.openSimulation(
-            target = ImeTarget.BAIDU,
-            resolveMode = SymbolResolveMode.DYNAMIC,
-            config = defaultCfg,
-            prefs = InMemorySharedPreferences()
-        )
-        val result = session.installPack(BaiduHookPack)
-        val reports = result.reports.associateBy { it.ruleId }
+        for (vc in listOf(7108L, 7111L)) {
+            RealApkDexSimulationHarness.clearDatabaseCache()
+            val defaultCfg = PrivacyConfig(baiduManaged = true)
+            val session = RealApkDexSimulationHarness.openSimulation(
+                target = ImeTarget.BAIDU,
+                resolveMode = SymbolResolveMode.DYNAMIC,
+                config = defaultCfg,
+                prefs = InMemorySharedPreferences(),
+                apkFile = RealApkDexSimulationHarness.apkFileFor(ImeTarget.BAIDU, vc),
+                packageVersionCode = vc
+            )
+            val result = session.installPack(BaiduHookPack)
+            val reports = result.reports.associateBy { it.ruleId }
 
-        val installGatedRules = listOf(
-            HookRuleCatalog.RULE_BAIDU_NET_HTTPDNS,
-            HookRuleCatalog.RULE_BAIDU_NET_IPTCORE_URL_RESOURCE,
-            HookRuleCatalog.RULE_BAIDU_NET_OCR_AUTH_REQUEST,
-            HookRuleCatalog.RULE_BAIDU_CLOUD_SPEECH_ENGINE_STRICT,
-            HookRuleCatalog.RULE_BAIDU_NET_TALOS_AND_SECONDARY_SDKS
-        )
-        for (ruleId in installGatedRules) {
-            assertEquals("Expected $ruleId SKIPPED by default", HookMatchStatus.SKIPPED, reports[ruleId]?.status)
-        }
-
-        val forbiddenHookPrefixes = listOf(
-            "baidu.httpdns.",
-            "baidu.iptcore.request_url_resource",
-            "baidu.ocr.",
-            "baidu.speech.",
-            "baidu.talos.",
-            "baidu.webkit.",
-            "baidu.simeji.",
-            "baidu.cyber."
-        )
-        assertTrue(
-            "Disabled install-gated rules must not register hooks",
-            session.xposed.recordedHooks.none { hook ->
-                val id = hook.id.orEmpty()
-                forbiddenHookPrefixes.any { id.startsWith(it) }
+            val installGatedRules = listOf(
+                HookRuleCatalog.RULE_BAIDU_NET_HTTPDNS,
+                HookRuleCatalog.RULE_BAIDU_NET_IPTCORE_URL_RESOURCE,
+                HookRuleCatalog.RULE_BAIDU_NET_OCR_AUTH_REQUEST,
+                HookRuleCatalog.RULE_BAIDU_CLOUD_SPEECH_ENGINE_STRICT,
+                HookRuleCatalog.RULE_BAIDU_NET_TALOS_AND_SECONDARY_SDKS
+            )
+            for (ruleId in installGatedRules) {
+                assertEquals("Expected $ruleId SKIPPED by default on $vc", HookMatchStatus.SKIPPED, reports[ruleId]?.status)
             }
-        )
-        val forbiddenTracePrefixes = listOf(
-            "baidu:http_dns_cache",
-            "baidu:httpdns_",
-            "baidu:iptcore_request_url_resource",
-            "baidu:ocr_",
-            "baidu:bds_",
-            "baidu:talos_param_array",
-            "baidu:talos_bridge_manager",
-            "baidu:talos_call_js_function",
-            "baidu:session_monitor_engine",
-            "baidu:webkit_",
-            "baidu:simeji_",
-            "baidu:cyber"
-        )
-        val unexpectedTraces = session.resolutionTraces.filter { trace ->
-            forbiddenTracePrefixes.any { trace.cacheKey.startsWith(it) }
+
+            val forbiddenHookPrefixes = listOf(
+                "baidu.httpdns.",
+                "baidu.iptcore.request_url_resource",
+                "baidu.ocr.",
+                "baidu.speech.",
+                "baidu.talos.",
+                "baidu.webkit.",
+                "baidu.simeji.",
+                "baidu.cyber."
+            )
+            assertTrue(
+                "Disabled install-gated rules must not register hooks on $vc",
+                session.xposed.recordedHooks.none { hook ->
+                    val id = hook.id.orEmpty()
+                    forbiddenHookPrefixes.any { id.startsWith(it) }
+                }
+            )
+            val forbiddenTracePrefixes = listOf(
+                "baidu:http_dns_cache",
+                "baidu:httpdns_",
+                "baidu:iptcore_request_url_resource",
+                "baidu:ocr_",
+                "baidu:bds_",
+                "baidu:talos_param_array",
+                "baidu:talos_bridge_manager",
+                "baidu:talos_call_js_function",
+                "baidu:session_monitor_engine",
+                "baidu:webkit_",
+                "baidu:simeji_",
+                "baidu:cyber"
+            )
+            val unexpectedTraces = session.resolutionTraces.filter { trace ->
+                forbiddenTracePrefixes.any { trace.cacheKey.startsWith(it) }
+            }
+            assertTrue(
+                "Disabled install-gated rules must not resolve symbols on $vc, found: ${unexpectedTraces.map { it.cacheKey }}",
+                unexpectedTraces.isEmpty()
+            )
         }
-        assertTrue(
-            "Disabled install-gated rules must not resolve symbols, found: ${unexpectedTraces.map { it.cacheKey }}",
-            unexpectedTraces.isEmpty()
-        )
     }
 
     private fun buildHookDescriptorMap(

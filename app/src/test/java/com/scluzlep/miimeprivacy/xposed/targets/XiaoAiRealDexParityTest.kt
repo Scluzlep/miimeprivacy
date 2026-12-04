@@ -24,11 +24,13 @@ class XiaoAiRealDexParityTest {
 
     @Before
     fun requireRealXiaoAiApk() {
-        val apk = RealApkDexSimulationHarness.apkFileFor(ImeTarget.XIAOAI)
-        Assume.assumeTrue(
-            "Skipping XiaoAi real-APK parity test: missing ${apk.absolutePath}",
-            apk.isFile
-        )
+        for (vc in listOf(21363L, 21448L)) {
+            val apk = RealApkDexSimulationHarness.apkFileFor(ImeTarget.XIAOAI, vc)
+            Assume.assumeTrue(
+                "Skipping XiaoAi real-APK parity test: missing ${apk.absolutePath}",
+                apk.isFile
+            )
+        }
     }
 
     @After
@@ -55,7 +57,60 @@ class XiaoAiRealDexParityTest {
     }
 
     @Test
-    fun allFourGatesPassWithZeroFallbackAndExactDescriptorParityAcrossAll20Rules() {
+    fun allFourGatesPassWithZeroFallbackAndExactDescriptorParityAcrossAll20Rules_21363() {
+        verifyFourGatesForVersion(
+            versionCode = 21363L,
+            expectedHooksSubset = mapOf(
+                "unlock_degrade_lambda_106" to "Lcom/mi/ime/MiInputMethodService;->initializeManagers\$lambda\$106(Lcom/mi/ime/MiInputMethodService;)Lt7/e;",
+                "phonenum_cf_certifications" to "Lcf/c;->c(Landroid/content/Context;Ljava/lang/String;Lcom/xiaomi/phonenum/procedure/AccountPhoneNumberSourceFlag;)[Lcom/xiaomi/phonenum/data/AccountCertification;",
+                "phonenum_cf_sim_infos" to "Lcf/c;->a(Landroid/content/Context;[Ljava/lang/String;)[Lcom/xiaomi/passport/sim/SIMInfo;",
+                "onetrack_device_util_android_id" to "Lcom/xiaomi/onetrack/util/DeviceUtil;->k(Landroid/content/Context;)Ljava/lang/String;",
+                "onetrack_device_util_gaid" to "Lcom/xiaomi/onetrack/util/DeviceUtil;->e(Landroid/content/Context;)Ljava/lang/String;",
+                "onetrack_config_pull_a" to "Lcom/xiaomi/onetrack/b/a;->b(Ljava/util/List;)V",
+                "onetrack_config_updater_g" to "Lcom/xiaomi/onetrack/b/g;->f()V",
+                "onetrack_claw_updater_e" to "Lcom/xiaomi/onetrack/b/e;->a()V",
+                "onetrack_http_post_bytes" to "Lcom/xiaomi/onetrack/g/b;->a(Ljava/lang/String;[B)Ljava/lang/String;",
+                "onetrack_http_req_map" to "Lcom/xiaomi/onetrack/g/b;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Z)Ljava/lang/String;",
+                "onetrack_http_upload_file" to "Lcom/xiaomi/onetrack/g/b;->a(Ljava/lang/String;Ljava/util/Map;Ljava/io/File;)Ljava/lang/String;",
+                "crash_onetrack_ex_install" to "Lcom/xiaomi/onetrack/api/as;->a()V",
+                "crash_onetrack_ex_handle" to "Lcom/xiaomi/onetrack/api/as;->a(Ljava/lang/Thread;Ljava/lang/Throwable;)V",
+                "ime_smart_reply_top_activity" to "Lcom/mi/ime/MiInputMethodService;->smartReplyCoordinatorLazy\$lambda\$29\$lambda\$28(Lcom/mi/ime/MiInputMethodService;)Ljava/lang/String;",
+                "hotword_client_paged_f" to "Lca/w;->f(IILjava/lang/String;Led/c;)Ljava/lang/Object;",
+                "smartengine_x1_http_post" to "Lcom/iflytek/inputmethod/smartengine/x1;->httpPost(Ljava/lang/String;[BII)I",
+                "smartengine_common_nativeSetUid" to "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetUid(Ljava/lang/String;)V",
+                "smartengine_common_nativeSetOsid" to "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetOsid(Ljava/lang/String;)V",
+                "smartengine_common_nativeSetPinyinVoiceCloudUrl" to "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetPinyinVoiceCloudUrl(Ljava/lang/String;)V",
+                "smartengine_common_nativeSetSentenceAssociateCloudUrl" to "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetSentenceAssociateCloudUrl(Ljava/lang/String;)V",
+                "smartengine_n2_cursor_pretext" to "Lcom/iflytek/inputmethod/smartengine/n2;->getCursorPretext(I)Ljava/lang/String;",
+                "smartengine_n2_cloud_contact_text" to "Lcom/iflytek/inputmethod/smartengine/n2;->getCloudContextContactText()Ljava/lang/String;",
+                "smartengine_iptlog_info" to "Lcom/iflytek/inputmethod/service/smart/engine/XFIptLogMgr;->nativeLogInfo([C[CZ)[I",
+                "smartengine_iptlog_extend_choose" to "Lcom/iflytek/inputmethod/service/smart/engine/XFIptLogMgr;->nativeIptlog_ExtendChoose(ILjava/lang/String;Ljava/lang/String;IZI)I",
+                "smartengine_d1_collect_stat_log" to "Lcom/iflytek/inputmethod/smartengine/d1;->collectStatLogFromNative(Ljava/lang/String;I)V"
+            ),
+            expectedHotwordEmptyField = "Lca/h;->a:Lca/h;"
+        )
+    }
+
+    @Test
+    fun allFourGatesPassWithZeroFallbackAndExactDescriptorParityAcrossAll20Rules_21448() {
+        verifyFourGatesForVersion(
+            versionCode = 21448L,
+            expectedHooksSubset = mapOf(
+                "unlock_degrade_lambda_106" to "Lcom/mi/ime/MiInputMethodService;->initializeManagers\$lambda\$112(Lcom/mi/ime/MiInputMethodService;)Lt7/e;",
+                "ime_smart_reply_top_activity" to "Lcom/mi/ime/MiInputMethodService;->smartReplyCoordinatorLazy\$lambda\$35\$lambda\$34(Lcom/mi/ime/MiInputMethodService;)Ljava/lang/String;",
+                "smartengine_x1_http_post" to "Lcom/iflytek/inputmethod/smartengine/x1;->httpPost(Ljava/lang/String;[BII)I"
+            ),
+            expectedHotwordEmptyField = null
+        )
+    }
+
+    private fun verifyFourGatesForVersion(
+        versionCode: Long,
+        expectedHooksSubset: Map<String, String>,
+        expectedHotwordEmptyField: String?
+    ) {
+        RealApkDexSimulationHarness.clearDatabaseCache()
+        val apkFile = RealApkDexSimulationHarness.apkFileFor(ImeTarget.XIAOAI, versionCode)
         val allEnabledConfig = allEnabledXiaoAiConfig()
         val expectedRuleIds = HookRuleCatalog.rulesFor(ImeTarget.XIAOAI)
             .filterNot { it.isOverlayPill }
@@ -67,19 +122,21 @@ class XiaoAiRealDexParityTest {
         val autoSession = RealApkDexSimulationHarness.openSimulation(
             target = ImeTarget.XIAOAI,
             resolveMode = SymbolResolveMode.AUTO,
-            config = allEnabledConfig
+            config = allEnabledConfig,
+            apkFile = apkFile,
+            packageVersionCode = versionCode
         )
         val autoResult = autoSession.installPack(XiaoAiHookPack)
         assertEquals(expectedRuleIds, autoResult.reports.map { it.ruleId }.toSet())
         val autoNonActive = autoResult.reports.filter { it.status != HookMatchStatus.ACTIVE }
         assertTrue(
-            "Gate 1 AUTO non-ACTIVE (${autoNonActive.size}): ${autoNonActive.joinToString { "${it.ruleId}=${it.status}(${it.detail})" }}",
+            "XiaoAi($versionCode) Gate 1 AUTO non-ACTIVE (${autoNonActive.size}): ${autoNonActive.joinToString { "${it.ruleId}=${it.status}(${it.detail})" }}",
             autoNonActive.isEmpty()
         )
-        assertTrue("Gate 1 AUTO expected non-empty resolutionTraces", autoSession.resolutionTraces.isNotEmpty())
+        assertTrue("XiaoAi($versionCode) Gate 1 AUTO expected non-empty resolutionTraces", autoSession.resolutionTraces.isNotEmpty())
         val autoNonFastPath = autoSession.resolutionTraces.filter { it.source != ResolveSource.FAST_PATH }
         assertTrue(
-            "Gate 1 AUTO non-FAST_PATH (${autoNonFastPath.size}): ${autoNonFastPath.joinToString { "${it.kind}:${it.cacheKey}=${it.source}" }}",
+            "XiaoAi($versionCode) Gate 1 AUTO non-FAST_PATH (${autoNonFastPath.size}): ${autoNonFastPath.joinToString { "${it.kind}:${it.cacheKey}=${it.source}" }}",
             autoNonFastPath.isEmpty()
         )
 
@@ -89,116 +146,95 @@ class XiaoAiRealDexParityTest {
             target = ImeTarget.XIAOAI,
             resolveMode = SymbolResolveMode.DYNAMIC,
             config = allEnabledConfig,
-            prefs = coldPrefs
+            prefs = coldPrefs,
+            apkFile = apkFile,
+            packageVersionCode = versionCode
         )
         val dynamicResult = dynamicSession.installPack(XiaoAiHookPack)
         assertEquals(expectedRuleIds, dynamicResult.reports.map { it.ruleId }.toSet())
         val dynamicNonActive = dynamicResult.reports.filter { it.status != HookMatchStatus.ACTIVE }
         assertTrue(
-            "Gate 2 DYNAMIC non-ACTIVE (${dynamicNonActive.size}): ${dynamicNonActive.joinToString { "${it.ruleId}=${it.status}(${it.detail})" }}",
+            "XiaoAi($versionCode) Gate 2 DYNAMIC non-ACTIVE (${dynamicNonActive.size}): ${dynamicNonActive.joinToString { "${it.ruleId}=${it.status}(${it.detail})" }}",
             dynamicNonActive.isEmpty()
         )
         val dynamicNonDexKit = dynamicSession.resolutionTraces.filter { it.source != ResolveSource.DEXKIT }
         assertTrue(
-            "Gate 2 DYNAMIC non-DEXKIT (${dynamicNonDexKit.size}): ${dynamicNonDexKit.joinToString { "${it.kind}:${it.cacheKey}=${it.source}(${it.descriptor})" }}",
+            "XiaoAi($versionCode) Gate 2 DYNAMIC non-DEXKIT (${dynamicNonDexKit.size}): ${dynamicNonDexKit.joinToString { "${it.kind}:${it.cacheKey}=${it.source}(${it.descriptor})" }}",
             dynamicNonDexKit.isEmpty()
         )
 
         // Gate 3: 1-to-1 Descriptor Parity (hookId -> descriptor AND (kind, cacheKey) -> descriptor)
-        assertAllTracesAndHooksBackedByRealDex(autoSession, "Gate 1 AUTO")
-        assertAllTracesAndHooksBackedByRealDex(dynamicSession, "Gate 2 DYNAMIC")
+        assertAllTracesAndHooksBackedByRealDex(autoSession, "XiaoAi($versionCode) Gate 1 AUTO")
+        assertAllTracesAndHooksBackedByRealDex(dynamicSession, "XiaoAi($versionCode) Gate 2 DYNAMIC")
 
         val autoHookMap = buildHookDescriptorMap(
             autoSession.xposed.recordedHooks.map { it.id to it.executable },
-            "Gate 1 AUTO"
+            "XiaoAi($versionCode) Gate 1 AUTO"
         )
         val dynamicHookMap = buildHookDescriptorMap(
             dynamicSession.xposed.recordedHooks.map { it.id to it.executable },
-            "Gate 2 DYNAMIC"
+            "XiaoAi($versionCode) Gate 2 DYNAMIC"
         )
         assertEquals(
-            "Gate 3 hookId -> descriptor count mismatch (AUTO=${autoSession.xposed.recordedHooks.size}, DYNAMIC=${dynamicSession.xposed.recordedHooks.size})",
+            "XiaoAi($versionCode) Gate 3 hookId -> descriptor count mismatch (AUTO=${autoSession.xposed.recordedHooks.size}, DYNAMIC=${dynamicSession.xposed.recordedHooks.size})",
             autoSession.xposed.recordedHooks.size,
             dynamicSession.xposed.recordedHooks.size
         )
-        assertEquals("Gate 3 hookId -> descriptor mismatch", autoHookMap, dynamicHookMap)
+        assertEquals("XiaoAi($versionCode) Gate 3 hookId -> descriptor mismatch", autoHookMap, dynamicHookMap)
 
         val autoTraceMap = autoSession.resolutionTraces.associate { (it.kind to it.cacheKey) to it.descriptor }
         val dynamicTraceMap = dynamicSession.resolutionTraces.associate { (it.kind to it.cacheKey) to it.descriptor }
         assertEquals(
-            "Gate 3 trace count mismatch (AUTO=${autoSession.resolutionTraces.size}, DYNAMIC=${dynamicSession.resolutionTraces.size})",
+            "XiaoAi($versionCode) Gate 3 trace count mismatch (AUTO=${autoSession.resolutionTraces.size}, DYNAMIC=${dynamicSession.resolutionTraces.size})",
             autoSession.resolutionTraces.size,
             dynamicSession.resolutionTraces.size
         )
-        assertEquals("Gate 3 (kind, cacheKey) -> descriptor mismatch", autoTraceMap, dynamicTraceMap)
+        assertEquals("XiaoAi($versionCode) Gate 3 (kind, cacheKey) -> descriptor mismatch", autoTraceMap, dynamicTraceMap)
 
-        val expectedV3XiaoAiHooks = mapOf(
-            "unlock_degrade_lambda_106" to "Lcom/mi/ime/MiInputMethodService;->initializeManagers\$lambda\$106(Lcom/mi/ime/MiInputMethodService;)Lt7/e;",
-            "phonenum_cf_certifications" to "Lcf/c;->c(Landroid/content/Context;Ljava/lang/String;Lcom/xiaomi/phonenum/procedure/AccountPhoneNumberSourceFlag;)[Lcom/xiaomi/phonenum/data/AccountCertification;",
-            "phonenum_cf_sim_infos" to "Lcf/c;->a(Landroid/content/Context;[Ljava/lang/String;)[Lcom/xiaomi/passport/sim/SIMInfo;",
-            "onetrack_device_util_android_id" to "Lcom/xiaomi/onetrack/util/DeviceUtil;->k(Landroid/content/Context;)Ljava/lang/String;",
-            "onetrack_device_util_gaid" to "Lcom/xiaomi/onetrack/util/DeviceUtil;->e(Landroid/content/Context;)Ljava/lang/String;",
-            "onetrack_config_pull_a" to "Lcom/xiaomi/onetrack/b/a;->b(Ljava/util/List;)V",
-            "onetrack_config_updater_g" to "Lcom/xiaomi/onetrack/b/g;->f()V",
-            "onetrack_claw_updater_e" to "Lcom/xiaomi/onetrack/b/e;->a()V",
-            "onetrack_http_post_bytes" to "Lcom/xiaomi/onetrack/g/b;->a(Ljava/lang/String;[B)Ljava/lang/String;",
-            "onetrack_http_req_map" to "Lcom/xiaomi/onetrack/g/b;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Z)Ljava/lang/String;",
-            "onetrack_http_upload_file" to "Lcom/xiaomi/onetrack/g/b;->a(Ljava/lang/String;Ljava/util/Map;Ljava/io/File;)Ljava/lang/String;",
-            "crash_onetrack_ex_install" to "Lcom/xiaomi/onetrack/api/as;->a()V",
-            "crash_onetrack_ex_handle" to "Lcom/xiaomi/onetrack/api/as;->a(Ljava/lang/Thread;Ljava/lang/Throwable;)V",
-            "ime_smart_reply_top_activity" to "Lcom/mi/ime/MiInputMethodService;->smartReplyCoordinatorLazy\$lambda\$29\$lambda\$28(Lcom/mi/ime/MiInputMethodService;)Ljava/lang/String;",
-            "hotword_client_paged_f" to "Lca/w;->f(IILjava/lang/String;Led/c;)Ljava/lang/Object;",
-            "smartengine_x1_http_post" to "Lcom/iflytek/inputmethod/smartengine/x1;->httpPost(Ljava/lang/String;[BII)I",
-            "smartengine_common_nativeSetUid" to "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetUid(Ljava/lang/String;)V",
-            "smartengine_common_nativeSetOsid" to "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetOsid(Ljava/lang/String;)V",
-            "smartengine_common_nativeSetPinyinVoiceCloudUrl" to "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetPinyinVoiceCloudUrl(Ljava/lang/String;)V",
-            "smartengine_common_nativeSetSentenceAssociateCloudUrl" to "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetSentenceAssociateCloudUrl(Ljava/lang/String;)V",
-            "smartengine_n2_cursor_pretext" to "Lcom/iflytek/inputmethod/smartengine/n2;->getCursorPretext(I)Ljava/lang/String;",
-            "smartengine_n2_cloud_contact_text" to "Lcom/iflytek/inputmethod/smartengine/n2;->getCloudContextContactText()Ljava/lang/String;",
-            "smartengine_iptlog_info" to "Lcom/iflytek/inputmethod/service/smart/engine/XFIptLogMgr;->nativeLogInfo([C[CZ)[I",
-            "smartengine_iptlog_extend_choose" to "Lcom/iflytek/inputmethod/service/smart/engine/XFIptLogMgr;->nativeIptlog_ExtendChoose(ILjava/lang/String;Ljava/lang/String;IZI)I",
-            "smartengine_d1_collect_stat_log" to "Lcom/iflytek/inputmethod/smartengine/d1;->collectStatLogFromNative(Ljava/lang/String;I)V"
-        )
-        for ((hookId, expectedDesc) in expectedV3XiaoAiHooks) {
-            assertEquals("AUTO missing/mismatch for v3.0 $hookId", expectedDesc, autoHookMap[hookId])
-            assertEquals("DYNAMIC missing/mismatch for v3.0 $hookId", expectedDesc, dynamicHookMap[hookId])
+        for ((hookId, expectedDesc) in expectedHooksSubset) {
+            assertEquals("AUTO missing/mismatch for XiaoAi($versionCode) $hookId", expectedDesc, autoHookMap[hookId])
+            assertEquals("DYNAMIC missing/mismatch for XiaoAi($versionCode) $hookId", expectedDesc, dynamicHookMap[hookId])
         }
-        assertEquals(
-            "Lca/h;->a:Lca/h;",
-            autoTraceMap["field" to "xiaoai.hotword_paged_empty_field"]
-        )
-        assertEquals(
-            "Lca/h;->a:Lca/h;",
-            dynamicTraceMap["field" to "xiaoai.hotword_paged_empty_field"]
-        )
+        if (expectedHotwordEmptyField != null) {
+            assertEquals(
+                expectedHotwordEmptyField,
+                autoTraceMap["field" to "xiaoai.hotword_paged_empty_field"]
+            )
+            assertEquals(
+                expectedHotwordEmptyField,
+                dynamicTraceMap["field" to "xiaoai.hotword_paged_empty_field"]
+            )
+        }
 
         // Gate 4: Warm CACHE (re-running DYNAMIC on warmed prefs -> 100% CACHE, 0 DEXKIT, 0 MISS, identical hooks)
         val warmSession = RealApkDexSimulationHarness.openSimulation(
             target = ImeTarget.XIAOAI,
             resolveMode = SymbolResolveMode.DYNAMIC,
             config = allEnabledConfig,
-            prefs = coldPrefs
+            prefs = coldPrefs,
+            apkFile = apkFile,
+            packageVersionCode = versionCode
         )
         val warmResult = warmSession.installPack(XiaoAiHookPack)
         assertEquals(expectedRuleIds, warmResult.reports.map { it.ruleId }.toSet())
         val warmNonActive = warmResult.reports.filter { it.status != HookMatchStatus.ACTIVE }
         assertTrue(
-            "Gate 4 CACHE non-ACTIVE (${warmNonActive.size}): ${warmNonActive.joinToString { "${it.ruleId}=${it.status}(${it.detail})" }}",
+            "XiaoAi($versionCode) Gate 4 CACHE non-ACTIVE (${warmNonActive.size}): ${warmNonActive.joinToString { "${it.ruleId}=${it.status}(${it.detail})" }}",
             warmNonActive.isEmpty()
         )
         val warmNonCache = warmSession.resolutionTraces.filter { it.source != ResolveSource.CACHE }
         assertTrue(
-            "Gate 4 CACHE non-CACHE (${warmNonCache.size}): ${warmNonCache.joinToString { "${it.kind}:${it.cacheKey}=${it.source}" }}",
+            "XiaoAi($versionCode) Gate 4 CACHE non-CACHE (${warmNonCache.size}): ${warmNonCache.joinToString { "${it.kind}:${it.cacheKey}=${it.source}" }}",
             warmNonCache.isEmpty()
         )
-        assertAllTracesAndHooksBackedByRealDex(warmSession, "Gate 4 CACHE")
+        assertAllTracesAndHooksBackedByRealDex(warmSession, "XiaoAi($versionCode) Gate 4 CACHE")
         val warmHookMap = buildHookDescriptorMap(
             warmSession.xposed.recordedHooks.map { it.id to it.executable },
-            "Gate 4 CACHE"
+            "XiaoAi($versionCode) Gate 4 CACHE"
         )
-        assertEquals("Gate 4 CACHE hookId -> descriptor mismatch", autoHookMap, warmHookMap)
+        assertEquals("XiaoAi($versionCode) Gate 4 CACHE hookId -> descriptor mismatch", autoHookMap, warmHookMap)
         println(
-            "XiaoAiRealDexParityTest PASS: rules=${expectedRuleIds.size}, hooks=${autoHookMap.size}, traces=${autoTraceMap.size}"
+            "XiaoAiRealDexParityTest($versionCode) PASS: rules=${expectedRuleIds.size}, hooks=${autoHookMap.size}, traces=${autoTraceMap.size}"
         )
     }
 
@@ -287,7 +323,13 @@ class XiaoAiRealDexParityTest {
 
     @Test
     fun keyboardQuickPillOverlay_resolvesRealImeLifecycleMethods_acrossAllRealImeApks() {
-        val targets = listOf(ImeTarget.SOGOU, ImeTarget.BAIDU, ImeTarget.XIAOAI)
+        val targetVersions = listOf(
+            ImeTarget.SOGOU to 20160L,
+            ImeTarget.BAIDU to 7108L,
+            ImeTarget.BAIDU to 7111L,
+            ImeTarget.XIAOAI to 21363L,
+            ImeTarget.XIAOAI to 21448L
+        )
         val expectedOverlayHooks = setOf(
             "overlay:onStartInputView",
             "overlay:onFinishInputView",
@@ -296,23 +338,26 @@ class XiaoAiRealDexParityTest {
             "overlay:onConfigurationChanged",
             "overlay:onDestroy"
         )
-        for (imeTarget in targets) {
-            val apk = RealApkDexSimulationHarness.apkFileFor(imeTarget)
-            Assume.assumeTrue("Skipping KeyboardQuickPillHook check for $imeTarget: missing ${apk.absolutePath}", apk.isFile)
+        for ((imeTarget, vc) in targetVersions) {
+            RealApkDexSimulationHarness.clearDatabaseCache()
+            val apk = RealApkDexSimulationHarness.apkFileFor(imeTarget, vc)
+            Assume.assumeTrue("Skipping KeyboardQuickPillHook check for $imeTarget($vc): missing ${apk.absolutePath}", apk.isFile)
             val session = RealApkDexSimulationHarness.openSimulation(
                 target = imeTarget,
                 resolveMode = SymbolResolveMode.AUTO,
-                config = PrivacyConfig()
+                config = PrivacyConfig(),
+                apkFile = apk,
+                packageVersionCode = vc
             )
             try {
                 val serviceClass = SymbolResolver.loadClassOrNull(imeTarget.imeServiceClassName, session.classLoader)
                 assertTrue(
-                    "Missing IME service class ${imeTarget.imeServiceClassName} in ${imeTarget.name}",
+                    "Missing IME service class ${imeTarget.imeServiceClassName} in ${imeTarget.name}($vc)",
                     serviceClass != null
                 )
                 val serviceDexDesc = "L${imeTarget.imeServiceClassName.replace('.', '/')};"
                 assertTrue(
-                    "IME service $serviceDexDesc missing from real APK database for ${imeTarget.name}",
+                    "IME service $serviceDexDesc missing from real APK database for ${imeTarget.name}($vc)",
                     session.database.classesByDescriptor.containsKey(serviceDexDesc)
                 )
 
@@ -327,7 +372,7 @@ class XiaoAiRealDexParityTest {
                 assertEquals(HookMatchStatus.ACTIVE, overlayReport?.status)
                 val hookMap = buildHookDescriptorMap(
                     session.xposed.recordedHooks.map { it.id to it.executable },
-                    "Overlay(${imeTarget.name})"
+                    "Overlay(${imeTarget.name}#$vc)"
                 )
                 assertEquals(expectedOverlayHooks, hookMap.keys)
                 for (hook in session.xposed.recordedHooks) {
@@ -335,7 +380,7 @@ class XiaoAiRealDexParityTest {
                     if (exec.declaringClass != android.inputmethodservice.InputMethodService::class.java) {
                         val desc = SymbolResolver.executableToDescriptor(exec)
                         assertTrue(
-                            "Overlay hook ${hook.id} resolved non-DEX executable $desc for ${imeTarget.name}",
+                            "Overlay hook ${hook.id} resolved non-DEX executable $desc for ${imeTarget.name}($vc)",
                             session.database.methodsByDescriptor.containsKey(desc)
                         )
                     }

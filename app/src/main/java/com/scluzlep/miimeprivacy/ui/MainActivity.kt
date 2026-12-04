@@ -61,12 +61,14 @@ class MainActivity : ComponentActivity() {
             val config by XposedServiceManager.config.collectAsState()
             val serviceState by XposedServiceManager.serviceState.collectAsState()
             val diagnostics by XposedServiceManager.diagnostics.collectAsState()
+            val installedRemoteFastPath by XposedServiceManager.installedRemoteFastPath.collectAsState()
             val installedImes by controller.installedImes.collectAsState()
             val selectedTab by controller.selectedTab.collectAsState()
             val selectedRuleFilter by controller.selectedRuleFilter.collectAsState()
             val isScopeRequesting by controller.isScopeRequesting.collectAsState()
             val isHotReloading by controller.isHotReloading.collectAsState()
             val actionFeedback by controller.actionFeedback.collectAsState()
+            val updateState by controller.updateState.collectAsState()
 
             val systemDark = isSystemInDarkTheme()
             val darkTheme = isDarkTheme(config.themeMode, systemDark)
@@ -97,10 +99,12 @@ class MainActivity : ComponentActivity() {
                 config,
                 serviceState,
                 diagnostics,
+                installedRemoteFastPath,
                 installedImes,
                 isScopeRequesting,
                 isHotReloading,
-                actionFeedback
+                actionFeedback,
+                updateState
             ) {
                 PrivacyUiStateBuilder.build(
                     config = config,
@@ -109,7 +113,9 @@ class MainActivity : ComponentActivity() {
                     installedMap = installedImes,
                     isScopeRequesting = isScopeRequesting,
                     isHotReloading = isHotReloading,
-                    actionFeedback = actionFeedback
+                    actionFeedback = actionFeedback,
+                    updateState = updateState,
+                    installedRemoteFastPath = installedRemoteFastPath
                 )
             }
 

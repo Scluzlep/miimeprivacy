@@ -9,6 +9,8 @@ import com.scluzlep.miimeprivacy.config.PrivacyConfig
 import com.scluzlep.miimeprivacy.model.ImeRuntimeDiagnostics
 import com.scluzlep.miimeprivacy.model.ImeTarget
 import com.scluzlep.miimeprivacy.tile.CloudToggleTileService
+import com.scluzlep.miimeprivacy.xposed.FastPathBundleCodec
+import com.scluzlep.miimeprivacy.xposed.FastPathTargetBundle
 import io.github.libxposed.service.HookedTarget
 import io.github.libxposed.service.HotReloadResult
 import io.github.libxposed.service.XposedService
@@ -54,6 +56,12 @@ object XposedServiceManager {
     private var remotePrefs: SharedPreferences? = null
 
     @Volatile
+    private var fastPathMirrorPrefs: SharedPreferences? = null
+
+    @Volatile
+    private var remoteFastPathPrefs: SharedPreferences? = null
+
+    @Volatile
     private var xposedService: XposedService? = null
 
     private val _config = MutableStateFlow(PrivacyConfig())
@@ -64,6 +72,9 @@ object XposedServiceManager {
 
     private val _diagnostics = MutableStateFlow<Map<ImeTarget, ImeRuntimeDiagnostics>>(emptyMap())
     val diagnostics: StateFlow<Map<ImeTarget, ImeRuntimeDiagnostics>> = _diagnostics.asStateFlow()
+
+    private val _installedRemoteFastPath = MutableStateFlow<List<FastPathTargetBundle>>(emptyList())
+    val installedRemoteFastPath: StateFlow<List<FastPathTargetBundle>> = _installedRemoteFastPath.asStateFlow()
 
     private val remotePrefsListener = SharedPreferences.OnSharedPreferenceChangeListener { prefs, _ ->
         synchronized(configLock) {
@@ -81,6 +92,7 @@ object XposedServiceManager {
         override fun onServiceBind(service: XposedService) {
             xposedService = service
             val rPrefs = runCatching { service.getRemotePreferences(ConfigContract.REMOTE_PREFS_NAME) }.getOrNull()
+            val fpPrefs = runCatching { service.getRemotePreferences(ConfigContract.REMOTE_FASTPATH_PREFS_NAME) }.getOrNull()
             synchronized(configLock) {
                 if (remotePrefs !== rPrefs) {
                     runCatching { remotePrefs?.unregisterOnSharedPreferenceChangeListener(remotePrefsListener) }
@@ -88,6 +100,10 @@ object XposedServiceManager {
                     if (rPrefs != null) {
                         runCatching { rPrefs.registerOnSharedPreferenceChangeListener(remotePrefsListener) }
                     }
+                }
+                remoteFastPathPrefs = fpPrefs
+                if (fpPrefs != null) {
+                    syncMirrorFastPathToRemoteLocked(fpPrefs)
                 }
                 if (rPrefs != null) {
                     val remote = runCatching { PrivacyConfig.fromSharedPreferences(rPrefs) }.getOrDefault(PrivacyConfig())
@@ -111,6 +127,7 @@ object XposedServiceManager {
                 synchronized(configLock) {
                     runCatching { remotePrefs?.unregisterOnSharedPreferenceChangeListener(remotePrefsListener) }
                     remotePrefs = null
+                    remoteFastPathPrefs = null
                 }
                 xposedService = null
                 _serviceState.value = ServiceUiState(isServiceBound = false)
@@ -125,11 +142,14 @@ object XposedServiceManager {
 
         val mPrefs = appCtx.getSharedPreferences(ConfigContract.MIRROR_PREFS_NAME, Context.MODE_PRIVATE)
         val dPrefs = appCtx.getSharedPreferences(ConfigContract.DIAGNOSTICS_PREFS_NAME, Context.MODE_PRIVATE)
+        val fpMirror = appCtx.getSharedPreferences(ConfigContract.MIRROR_FASTPATH_PREFS_NAME, Context.MODE_PRIVATE)
         mirrorPrefs = mPrefs
         diagnosticsPrefs = dPrefs
+        fastPathMirrorPrefs = fpMirror
 
         synchronized(configLock) {
             _config.value = PrivacyConfig.fromSharedPreferences(mPrefs)
+            _installedRemoteFastPath.value = readFastPathBundles(fpMirror)
         }
         synchronized(diagLock) {
             val restored = buildMap {
@@ -240,6 +260,93 @@ object XposedServiceManager {
             return "已清除 ${target.displayName} 符号缓存，下次启动时重新分析"
         }
         return "已清除 ${target.displayName} 符号缓存，正在重新分析…"
+    }
+
+    fun saveRemoteFastPathBundles(bundles: List<FastPathTargetBundle>): Int {
+        if (bundles.isEmpty()) return 0
+        synchronized(configLock) {
+            writeFastPathBundlesToPrefs(fastPathMirrorPrefs, bundles)
+            writeFastPathBundlesToPrefs(remoteFastPathPrefs, bundles)
+            _installedRemoteFastPath.value = readFastPathBundles(fastPathMirrorPrefs)
+        }
+        updateConfig { current ->
+            val stamp = PrivacyConfig.nextTimestamp(maxOf(current.updatedAtMs, current.fastPathUpdatedAtMs))
+            current.copy(fastPathUpdatedAtMs = stamp, updatedAtMs = stamp)
+        }
+        return bundles.size
+    }
+
+    fun clearRemoteFastPathBundles(packageName: String? = null): Int {
+        val removedCount: Int
+        synchronized(configLock) {
+            removedCount = removeFastPathBundlesFromPrefs(fastPathMirrorPrefs, packageName)
+            removeFastPathBundlesFromPrefs(remoteFastPathPrefs, packageName)
+            _installedRemoteFastPath.value = readFastPathBundles(fastPathMirrorPrefs)
+        }
+        if (removedCount > 0) {
+            updateConfig { current ->
+                val stamp = PrivacyConfig.nextTimestamp(maxOf(current.updatedAtMs, current.fastPathUpdatedAtMs))
+                current.copy(fastPathUpdatedAtMs = stamp, updatedAtMs = stamp)
+            }
+        }
+        return removedCount
+    }
+
+    private fun readFastPathBundles(prefs: SharedPreferences?): List<FastPathTargetBundle> {
+        if (prefs == null) return emptyList()
+        return runCatching {
+            prefs.all.entries.mapNotNull { (key, value) ->
+                if (FastPathBundleCodec.parseRemotePrefsKey(key) == null) return@mapNotNull null
+                val raw = value as? String ?: return@mapNotNull null
+                FastPathBundleCodec.decodeTargetBundle(raw)
+            }.sortedWith(compareBy({ it.packageName }, { it.versionCode }))
+        }.getOrDefault(emptyList())
+    }
+
+    private fun writeFastPathBundlesToPrefs(prefs: SharedPreferences?, bundles: List<FastPathTargetBundle>) {
+        if (prefs == null) return
+        runCatching {
+            val editor = prefs.edit()
+            for (bundle in bundles) {
+                val key = FastPathBundleCodec.remotePrefsKey(bundle.packageName, bundle.versionCode)
+                editor.putString(key, bundle.toJson())
+            }
+            editor.apply()
+        }
+    }
+
+    private fun removeFastPathBundlesFromPrefs(prefs: SharedPreferences?, packageName: String?): Int {
+        if (prefs == null) return 0
+        return runCatching {
+            val keysToRemove = prefs.all.keys.filter { key ->
+                val parsed = FastPathBundleCodec.parseRemotePrefsKey(key) ?: return@filter false
+                packageName == null || parsed.first == packageName
+            }
+            if (keysToRemove.isNotEmpty()) {
+                val editor = prefs.edit()
+                keysToRemove.forEach { editor.remove(it) }
+                editor.apply()
+            }
+            keysToRemove.size
+        }.getOrDefault(0)
+    }
+
+    private fun syncMirrorFastPathToRemoteLocked(remoteFpPrefs: SharedPreferences) {
+        val bundles = readFastPathBundles(fastPathMirrorPrefs)
+        runCatching {
+            val existingKeys = remoteFpPrefs.all.keys.filter { FastPathBundleCodec.parseRemotePrefsKey(it) != null }
+            val desiredMap = bundles.associateBy { FastPathBundleCodec.remotePrefsKey(it.packageName, it.versionCode) }
+            val editor = remoteFpPrefs.edit()
+            for (oldKey in existingKeys) {
+                if (oldKey !in desiredMap) {
+                    editor.remove(oldKey)
+                }
+            }
+            for ((key, bundle) in desiredMap) {
+                editor.putString(key, bundle.toJson())
+            }
+            editor.apply()
+        }
     }
 
     fun requestScopeForAll(onResult: ((approved: Boolean, message: String) -> Unit)? = null) {

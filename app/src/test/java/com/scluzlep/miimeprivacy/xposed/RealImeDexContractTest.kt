@@ -45,8 +45,8 @@ class RealImeDexContractTest {
                 xml.contains("""package="${target.packageName}"""")
             )
             assertTrue(
-                "VersionCode mismatch in $folder manifest; expected ${target.expectedVersionCode}",
-                xml.contains("""android:versionCode="${target.expectedVersionCode}"""")
+                "VersionCode mismatch in $folder manifest; expected one of ${target.testedVersionCodes}",
+                target.testedVersionCodes.any { vc -> xml.contains("""android:versionCode="$vc"""") }
             )
             assertClassExists(folder, target.imeServiceClassName)
         }

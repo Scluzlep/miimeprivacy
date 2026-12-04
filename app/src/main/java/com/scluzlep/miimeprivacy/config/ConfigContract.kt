@@ -12,6 +12,9 @@ object ConfigContract {
     const val DIAGNOSTICS_PREFS_NAME = "miimeprivacy_diagnostics"
     const val LOCAL_OVERRIDE_PREFS_NAME = "miimeprivacy_local_override"
     const val SYMBOL_CACHE_PREFS_NAME = "miimeprivacy_symbol_cache"
+    const val REMOTE_FASTPATH_PREFS_NAME = "miimeprivacy_fastpath"
+    const val MIRROR_FASTPATH_PREFS_NAME = "miimeprivacy_fastpath_mirror"
+    const val APP_UPDATE_PREFS_NAME = "miimeprivacy_app_update"
 
     const val SYNC_AUTHORITY = "com.scluzlep.miimeprivacy.sync"
     const val SYNC_CONTENT_URI = "content://$SYNC_AUTHORITY"

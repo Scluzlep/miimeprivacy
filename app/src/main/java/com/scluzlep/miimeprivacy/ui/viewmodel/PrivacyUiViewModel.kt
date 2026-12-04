@@ -18,10 +18,18 @@ import com.scluzlep.miimeprivacy.model.HookRuleSpec
 import com.scluzlep.miimeprivacy.model.ImeRuntimeDiagnostics
 import com.scluzlep.miimeprivacy.model.ImeTarget
 import com.scluzlep.miimeprivacy.model.RuleCategory
+import com.scluzlep.miimeprivacy.update.AppReleaseInfo
+import com.scluzlep.miimeprivacy.update.AppUpdateManager
+import com.scluzlep.miimeprivacy.xposed.FastPathTargetBundle
 import io.github.libxposed.service.HookedTarget
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import org.json.JSONObject
 
 enum class MainTab(val title: String) {
@@ -64,7 +72,7 @@ data class InstalledImeInfo(
     val versionCode: Long = 0L
 ) {
     val isBaselineVersion: Boolean
-        get() = installed && versionCode == target.expectedVersionCode
+        get() = installed && versionCode in target.testedVersionCodes
 
     fun formattedVersion(): String {
         if (!installed) return "未安装"
@@ -220,6 +228,19 @@ data class RuleDisplayItem(
     val targetManaged: Boolean = true
 )
 
+data class UpdateUiState(
+    val mirrorPrefix: String = "",
+    val isCheckingAppUpdate: Boolean = false,
+    val isDownloadingApk: Boolean = false,
+    val apkDownloadProgress: Int = 0,
+    val latestRelease: AppReleaseInfo? = null,
+    val hasAppUpdate: Boolean = false,
+    val appUpdateMessage: String = "",
+    val isSyncingFastPath: Boolean = false,
+    val fastPathMessage: String = "",
+    val installedRemoteFastPath: List<FastPathTargetBundle> = emptyList()
+)
+
 data class PrivacyUiState(
     val config: PrivacyConfig = PrivacyConfig(),
     val serviceState: ServiceUiState = ServiceUiState(),
@@ -231,7 +252,8 @@ data class PrivacyUiState(
     val totalTargetCount: Int = ImeTarget.entries.size,
     val isScopeRequesting: Boolean = false,
     val isHotReloading: Boolean = false,
-    val actionFeedback: String = ""
+    val actionFeedback: String = "",
+    val updateState: UpdateUiState = UpdateUiState()
 )
 
 object PrivacyUiStateBuilder {
@@ -277,7 +299,7 @@ object PrivacyUiStateBuilder {
         val catalogRules = HookRuleCatalog.rulesFor(target)
         val versionMismatch = installedInfo.installed &&
             installedInfo.versionCode > 0L &&
-            installedInfo.versionCode != target.expectedVersionCode
+            installedInfo.versionCode !in target.testedVersionCodes
 
         if (diagnostics == null) {
             val headline = when {
@@ -375,7 +397,9 @@ object PrivacyUiStateBuilder {
         runningTargetsOverride: List<RunningTargetInfo>? = null,
         isScopeRequesting: Boolean = false,
         isHotReloading: Boolean = false,
-        actionFeedback: String = ""
+        actionFeedback: String = "",
+        updateState: UpdateUiState = UpdateUiState(),
+        installedRemoteFastPath: List<FastPathTargetBundle> = emptyList()
     ): PrivacyUiState {
         val runningTargets = runningTargetsOverride
             ?: serviceState.runningTargets.map { RunningTargetInfo.fromHookedTarget(it) }
@@ -460,7 +484,8 @@ object PrivacyUiStateBuilder {
             totalTargetCount = ImeTarget.entries.size,
             isScopeRequesting = isScopeRequesting,
             isHotReloading = isHotReloading,
-            actionFeedback = actionFeedback
+            actionFeedback = actionFeedback,
+            updateState = updateState.copy(installedRemoteFastPath = installedRemoteFastPath)
         )
     }
 
@@ -514,18 +539,29 @@ internal fun ruleCategoryExpandKey(target: ImeTarget, category: RuleCategory): S
  */
 class PrivacyUiController private constructor(
     private val appContext: Context?,
-    initBridge: Boolean
+    initBridge: Boolean,
+    private val updateManager: AppUpdateManager = AppUpdateManager()
 ) {
 
     constructor(context: Context) : this(
         appContext = context.applicationContext ?: context,
-        initBridge = true
+        initBridge = true,
+        updateManager = AppUpdateManager()
     )
 
     internal constructor() : this(
         appContext = null,
-        initBridge = false
+        initBridge = false,
+        updateManager = AppUpdateManager()
     )
+
+    internal constructor(updateManager: AppUpdateManager) : this(
+        appContext = null,
+        initBridge = false,
+        updateManager = updateManager
+    )
+
+    private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 
     private val _selectedTab = MutableStateFlow(MainTab.OVERVIEW)
     val selectedTab: StateFlow<MainTab> = _selectedTab.asStateFlow()
@@ -557,10 +593,16 @@ class PrivacyUiController private constructor(
     private val _actionFeedback = MutableStateFlow("")
     val actionFeedback: StateFlow<String> = _actionFeedback.asStateFlow()
 
+    private val _updateState = MutableStateFlow(UpdateUiState())
+    val updateState: StateFlow<UpdateUiState> = _updateState.asStateFlow()
+
     init {
         if (initBridge && appContext != null) {
             XposedServiceManager.init(appContext)
             refreshInstalledImes()
+            _updateState.value = _updateState.value.copy(
+                mirrorPrefix = AppUpdateManager.loadMirrorPrefix(appContext)
+            )
         }
     }
 
@@ -773,6 +815,164 @@ class PrivacyUiController private constructor(
 
     fun setPaletteStyle(style: MonetPaletteStyle) {
         XposedServiceManager.updateConfig { it.copy(paletteStyle = style) }
+    }
+
+    fun setUpdateMirrorPrefix(rawPrefix: String): Boolean {
+        val normalized = runCatching {
+            val clean = AppUpdateManager.normalizeMirrorPrefix(rawPrefix)
+            appContext?.let { AppUpdateManager.saveMirrorPrefix(it, clean) }
+            clean
+        }.getOrElse { err ->
+            val msg = err.message ?: "镜像地址无效"
+            _updateState.value = _updateState.value.copy(appUpdateMessage = msg)
+            _actionFeedback.value = msg
+            return false
+        }
+        _updateState.value = _updateState.value.copy(
+            mirrorPrefix = normalized,
+            appUpdateMessage = if (normalized.isEmpty()) "已切换为 GitHub 直连" else "已设置下载镜像：$normalized"
+        )
+        return true
+    }
+
+    fun checkAppUpdate(currentVersionName: String, currentVersionCode: Int) {
+        if (_updateState.value.isCheckingAppUpdate || _updateState.value.isDownloadingApk) return
+        _updateState.value = _updateState.value.copy(
+            isCheckingAppUpdate = true,
+            appUpdateMessage = "正在检查模块更新…"
+        )
+        ioScope.launch {
+            checkAppUpdateInternal(currentVersionName, currentVersionCode)
+        }
+    }
+
+    internal suspend fun checkAppUpdateInternal(
+        currentVersionName: String,
+        currentVersionCode: Int
+    ) {
+        val result = updateManager.checkAppUpdate(currentVersionName, currentVersionCode)
+        result.onSuccess { checked ->
+            _updateState.value = _updateState.value.copy(
+                isCheckingAppUpdate = false,
+                latestRelease = checked.latestRelease,
+                hasAppUpdate = checked.hasUpdate,
+                appUpdateMessage = checked.message
+            )
+        }.onFailure { err ->
+            _updateState.value = _updateState.value.copy(
+                isCheckingAppUpdate = false,
+                appUpdateMessage = "检查更新失败：${err.message ?: err.javaClass.simpleName}"
+            )
+        }
+    }
+
+    fun downloadAndInstallAppUpdate(context: Context) {
+        val release = _updateState.value.latestRelease
+        if (release == null) {
+            _updateState.value = _updateState.value.copy(appUpdateMessage = "请先检查更新")
+            return
+        }
+        if (_updateState.value.isDownloadingApk || _updateState.value.isCheckingAppUpdate) return
+        val appCtx = context.applicationContext ?: context
+        _updateState.value = _updateState.value.copy(
+            isDownloadingApk = true,
+            apkDownloadProgress = 0,
+            appUpdateMessage = "正在下载 ${release.apkName}…"
+        )
+        ioScope.launch {
+            val result = updateManager.downloadAndVerifyApk(
+                cacheDir = appCtx.cacheDir,
+                release = release,
+                mirrorPrefix = _updateState.value.mirrorPrefix,
+                onProgress = { pct ->
+                    _updateState.value = _updateState.value.copy(apkDownloadProgress = pct)
+                }
+            )
+            withContext(Dispatchers.Main.immediate) {
+                result.onSuccess { apkFile ->
+                    if (!AppUpdateManager.canRequestPackageInstalls(appCtx)) {
+                        _updateState.value = _updateState.value.copy(
+                            isDownloadingApk = false,
+                            apkDownloadProgress = 100,
+                            appUpdateMessage = "APK SHA-256 校验通过；请授予“安装未知应用”权限后再次点击安装"
+                        )
+                        runCatching {
+                            appCtx.startActivity(AppUpdateManager.buildInstallPermissionSettingsIntent(appCtx))
+                        }
+                    } else {
+                        _updateState.value = _updateState.value.copy(
+                            isDownloadingApk = false,
+                            apkDownloadProgress = 100,
+                            appUpdateMessage = "SHA-256 校验通过，正在拉起系统安装器…"
+                        )
+                        runCatching {
+                            appCtx.startActivity(AppUpdateManager.buildInstallApkIntent(appCtx, apkFile))
+                        }.onFailure { launchErr ->
+                            _updateState.value = _updateState.value.copy(
+                                appUpdateMessage = "无法拉起安装器：${launchErr.message ?: launchErr.javaClass.simpleName}"
+                            )
+                        }
+                    }
+                }.onFailure { err ->
+                    _updateState.value = _updateState.value.copy(
+                        isDownloadingApk = false,
+                        apkDownloadProgress = 0,
+                        appUpdateMessage = "下载或校验失败：${err.message ?: err.javaClass.simpleName}"
+                    )
+                }
+            }
+        }
+    }
+
+    fun syncRemoteFastPathBundles() {
+        if (_updateState.value.isSyncingFastPath) return
+        if (appContext != null) {
+            refreshInstalledImes()
+        }
+        _updateState.value = _updateState.value.copy(
+            isSyncingFastPath = true,
+            fastPathMessage = "正在获取 FastPath 清单…"
+        )
+        ioScope.launch {
+            syncRemoteFastPathBundlesInternal()
+        }
+    }
+
+    internal suspend fun syncRemoteFastPathBundlesInternal(
+        installedOverride: Map<ImeTarget, InstalledImeInfo>? = null,
+        onPersistBundles: ((List<FastPathTargetBundle>) -> Int)? = null
+    ) {
+        val installed = installedOverride ?: _installedImes.value
+        val result = updateManager.syncFastPathBundles(
+            installedImes = installed,
+            mirrorPrefix = _updateState.value.mirrorPrefix
+        )
+        result.onSuccess { synced ->
+            if (synced.bundles.isNotEmpty()) {
+                onPersistBundles?.invoke(synced.bundles)
+                    ?: XposedServiceManager.saveRemoteFastPathBundles(synced.bundles)
+            }
+            _updateState.value = _updateState.value.copy(
+                isSyncingFastPath = false,
+                fastPathMessage = synced.message
+            )
+        }.onFailure { err ->
+            _updateState.value = _updateState.value.copy(
+                isSyncingFastPath = false,
+                fastPathMessage = "FastPath 同步失败：${err.message ?: err.javaClass.simpleName}"
+            )
+        }
+    }
+
+    fun clearRemoteFastPathBundles() {
+        val removed = XposedServiceManager.clearRemoteFastPathBundles()
+        _updateState.value = _updateState.value.copy(
+            fastPathMessage = if (removed > 0) {
+                "已清除 $removed 份云端 FastPath 规则包，将回退内置规则或 DexKit"
+            } else {
+                "本地暂无已下载的云端 FastPath 规则包"
+            }
+        )
     }
 
     @Suppress("DEPRECATION")

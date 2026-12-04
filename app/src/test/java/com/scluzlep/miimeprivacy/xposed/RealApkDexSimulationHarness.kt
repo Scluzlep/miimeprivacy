@@ -61,15 +61,36 @@ object RealApkDexSimulationHarness {
         ImeTarget.XIAOAI to "超级小爱输入法_0.2.1363.60772063.apk"
     )
 
-    private val databaseCache = ConcurrentHashMap<String, ApkDexDatabase>()
+    val APK_FILENAMES_BY_VERSION: Map<Pair<ImeTarget, Long>, String> = mapOf(
+        (ImeTarget.SOGOU to 20160L) to "搜狗输入法小米版_10.32.21.202609081832.apk",
+        (ImeTarget.BAIDU to 7108L) to "百度输入法小米版_10.6.125.158.apk",
+        (ImeTarget.BAIDU to 7111L) to "百度输入法小米版_10.6.125.171.apk",
+        (ImeTarget.XIAOAI to 21363L) to "超级小爱输入法_0.2.1363.60772063.apk",
+        (ImeTarget.XIAOAI to 21448L) to "超级小爱输入法_0.2.1448.5cf769fe.apk"
+    )
+
+    private val databaseCache = ConcurrentHashMap<String, java.lang.ref.SoftReference<ApkDexDatabase>>()
 
     fun apkFileFor(target: ImeTarget, apkDir: File = DEFAULT_APK_DIR): File =
         File(apkDir, APK_FILENAMES.getValue(target))
 
+    fun apkFileFor(target: ImeTarget, versionCode: Long, apkDir: File = DEFAULT_APK_DIR): File =
+        File(apkDir, APK_FILENAMES_BY_VERSION.getValue(target to versionCode))
+
+    fun clearDatabaseCache() {
+        databaseCache.clear()
+    }
+
     fun loadDatabase(apkFile: File): ApkDexDatabase {
         require(apkFile.isFile) { "Missing APK file: ${apkFile.absolutePath}" }
         val key = "${apkFile.absolutePath}:${apkFile.length()}:${apkFile.lastModified()}"
-        return databaseCache.computeIfAbsent(key) { ApkDexDatabase.parseApk(apkFile) }
+        databaseCache[key]?.get()?.let { return it }
+        synchronized(databaseCache) {
+            databaseCache[key]?.get()?.let { return it }
+            val parsed = ApkDexDatabase.parseApk(apkFile)
+            databaseCache[key] = java.lang.ref.SoftReference(parsed)
+            return parsed
+        }
     }
 
     fun openSimulation(
@@ -77,9 +98,12 @@ object RealApkDexSimulationHarness {
         apkDir: File = DEFAULT_APK_DIR,
         resolveMode: SymbolResolveMode = SymbolResolveMode.AUTO,
         config: PrivacyConfig = PrivacyConfig(),
-        prefs: SharedPreferences = InMemorySharedPreferences()
+        prefs: SharedPreferences = InMemorySharedPreferences(),
+        apkFile: File = apkFileFor(target, apkDir),
+        packageVersionCode: Long = target.expectedVersionCode,
+        remoteFastPathPrefs: SharedPreferences? = null,
+        remoteFastPathBundle: FastPathTargetBundle? = null
     ): SimulationSession {
-        val apkFile = apkFileFor(target, apkDir)
         val db = loadDatabase(apkFile)
         val classLoader = DexBackedClassLoader(db, RealApkDexSimulationHarness::class.java.classLoader)
         val executor = ApkBytecodeDexKitExecutor(db)
@@ -98,7 +122,12 @@ object RealApkDexSimulationHarness {
         effectiveConfig.toSharedPreferences(remotePrefs, commitSync = true)
         val xposed = RecordingXposedInterface(
             moduleAppInfo = appInfo,
-            remotePrefsMap = mapOf(ConfigContract.REMOTE_PREFS_NAME to remotePrefs)
+            remotePrefsMap = buildMap {
+                put(ConfigContract.REMOTE_PREFS_NAME, remotePrefs)
+                if (remoteFastPathPrefs != null) {
+                    put(ConfigContract.REMOTE_FASTPATH_PREFS_NAME, remoteFastPathPrefs)
+                }
+            }
         )
         ConfigBridge.detach()
         ConfigBridge.attachRemote(xposed)
@@ -107,13 +136,15 @@ object RealApkDexSimulationHarness {
             xposed = xposed,
             target = target,
             appInfo = appInfo,
-            packageVersionCode = target.expectedVersionCode,
+            packageVersionCode = packageVersionCode,
             packageVersionName = "",
             processName = target.packageName,
             oldById = null,
             dexKitExecutorOverride = executor,
             symbolPrefsOverride = prefs,
-            onResolveTrace = { trace -> resolutionTraces.add(trace) }
+            onResolveTrace = { trace -> resolutionTraces.add(trace) },
+            remoteFastPathPrefsOverride = remoteFastPathPrefs,
+            remoteFastPathBundleOverride = remoteFastPathBundle
         )
         return SimulationSession(
             target = target,
@@ -414,10 +445,8 @@ class ParsedClassDef(
     val staticNumbers: LongArray
 ) {
     val allUsingStrings: Set<String> by lazy(LazyThreadSafetyMode.PUBLICATION) {
+        // Native libdexkit ClassMatcher.usingStrings searches method const-string opcodes, not static_values_off.
         val out = LinkedHashSet<String>()
-        for (sid in staticStringIds) {
-            out.add(dex.strings[sid])
-        }
         for (m in methods) {
             for (sid in m.usingStringIds) {
                 out.add(dex.strings[sid])

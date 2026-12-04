@@ -32,7 +32,8 @@ data class ResolveResult<T>(
     val value: T?,
     val source: ResolveSource,
     val descriptor: String = "",
-    val detail: String = ""
+    val detail: String = "",
+    val fromRemoteFastPath: Boolean = false
 ) {
     val isSuccess: Boolean get() = value != null
 }
@@ -41,7 +42,8 @@ data class SymbolResolutionTrace(
     val kind: String,
     val cacheKey: String,
     val source: ResolveSource,
-    val descriptor: String
+    val descriptor: String,
+    val fromRemoteFastPath: Boolean = false
 )
 
 data class DexTypeDescriptor(
@@ -166,7 +168,8 @@ class SymbolResolver(
     val requiredCacheResetAtMs: Long = 0L,
     internal val prefsOverride: SharedPreferences? = null,
     internal val dexKitExecutorOverride: DexKitExecutor? = null,
-    internal val onResolveTrace: ((SymbolResolutionTrace) -> Unit)? = null
+    internal val onResolveTrace: ((SymbolResolutionTrace) -> Unit)? = null,
+    internal val remoteFastPathBundle: FastPathTargetBundle? = null
 ) : AutoCloseable {
 
     private val prefs: SharedPreferences? = prefsOverride ?: context?.let { ctx ->
@@ -191,6 +194,7 @@ class SymbolResolver(
         kind: String,
         cacheKey: String,
         preferDynamic: Boolean,
+        tryRemoteFastPath: () -> ResolveResult<T>?,
         tryFastPath: () -> ResolveResult<T>?,
         tryCache: () -> ResolveResult<T>?,
         tryDexKit: () -> ResolveResult<T>?,
@@ -199,7 +203,7 @@ class SymbolResolver(
         val attempts = if (preferDynamic) {
             listOf(tryCache, tryDexKit, tryStructural)
         } else {
-            listOf(tryFastPath, tryCache, tryDexKit, tryStructural)
+            listOf(tryRemoteFastPath, tryFastPath, tryCache, tryDexKit, tryStructural)
         }
         var result: ResolveResult<T>? = null
         for (attempt in attempts) {
@@ -215,15 +219,29 @@ class SymbolResolver(
                 kind = kind,
                 cacheKey = cacheKey,
                 source = finalResult.source,
-                descriptor = finalResult.descriptor
+                descriptor = finalResult.descriptor,
+                fromRemoteFastPath = finalResult.fromRemoteFastPath
             )
         )
         return finalResult
     }
 
+    private inline fun <T : Any> resolveFromRemoteBundle(
+        kind: String,
+        cacheKey: String,
+        resolver: (String) -> T?
+    ): Pair<T, String>? {
+        val bundle = remoteFastPathBundle ?: return null
+        if (bundle.versionCode != versionCode) return null
+        val descriptor = bundle.findDescriptor(kind, cacheKey) ?: return null
+        val resolved = runCatching { resolver(descriptor) }.getOrNull() ?: return null
+        return resolved to descriptor
+    }
+
     fun resolveClass(
         cacheKey: String,
         fastPathCandidates: List<String> = emptyList(),
+        fastPathPredicate: ((Class<*>) -> Boolean)? = null,
         dexKitFinder: ((DexKitExecutor) -> String?)? = null,
         structuralFallback: ((ClassLoader) -> Class<*>?)? = null
     ): ResolveResult<Class<*>> {
@@ -233,11 +251,26 @@ class SymbolResolver(
             kind = "class",
             cacheKey = cacheKey,
             preferDynamic = preferDynamic,
+            tryRemoteFastPath = {
+                resolveFromRemoteBundle("class", cacheKey) { desc ->
+                    DexClass.deserialize(desc).getInstance(classLoader)
+                }?.let { (resolved, descriptor) ->
+                    ResolveResult(
+                        resolved,
+                        ResolveSource.FAST_PATH,
+                        descriptor,
+                        resolved.name,
+                        fromRemoteFastPath = true
+                    )
+                }
+            },
             tryFastPath = {
                 var fastResult: ResolveResult<Class<*>>? = null
                 for (name in fastPathCandidates) {
                     val hit = loadClassOrNull(name, classLoader)
-                    if (hit != null) {
+                    if (hit != null &&
+                        (fastPathPredicate == null || runCatching { fastPathPredicate(hit) }.getOrDefault(false))
+                    ) {
                         fastResult = ResolveResult(hit, ResolveSource.FAST_PATH, DexClass(hit).toString(), name)
                         break
                     }
@@ -306,7 +339,13 @@ class SymbolResolver(
         )
         val method = execResult.value as? Method
         return if (method != null) {
-            ResolveResult(method, execResult.source, execResult.descriptor, execResult.detail)
+            ResolveResult(
+                method,
+                execResult.source,
+                execResult.descriptor,
+                execResult.detail,
+                fromRemoteFastPath = execResult.fromRemoteFastPath
+            )
         } else {
             ResolveResult(null, ResolveSource.MISS)
         }
@@ -324,6 +363,19 @@ class SymbolResolver(
             kind = "executable",
             cacheKey = cacheKey,
             preferDynamic = preferDynamic,
+            tryRemoteFastPath = {
+                resolveFromRemoteBundle("executable", cacheKey) { desc ->
+                    descriptorToExecutable(desc, classLoader)
+                }?.let { (resolved, descriptor) ->
+                    ResolveResult(
+                        resolved,
+                        ResolveSource.FAST_PATH,
+                        descriptor,
+                        formatExecutable(resolved),
+                        fromRemoteFastPath = true
+                    )
+                }
+            },
             tryFastPath = {
                 if (fastPath == null) {
                     null
@@ -393,6 +445,19 @@ class SymbolResolver(
             kind = "field",
             cacheKey = cacheKey,
             preferDynamic = preferDynamic,
+            tryRemoteFastPath = {
+                resolveFromRemoteBundle("field", cacheKey) { desc ->
+                    DexField.deserialize(desc).getFieldInstance(classLoader)
+                }?.let { (resolved, descriptor) ->
+                    ResolveResult(
+                        resolved,
+                        ResolveSource.FAST_PATH,
+                        descriptor,
+                        "${resolved.declaringClass.name}#${resolved.name}",
+                        fromRemoteFastPath = true
+                    )
+                }
+            },
             tryFastPath = {
                 if (fastPath == null) {
                     null

@@ -235,6 +235,7 @@ class MiImePrivacyModule : XposedModule() {
             val ctx = registry.attachedContext ?: currentApplicationByReflection()?.let { it.applicationContext ?: it }
             val modeChanged = oldCfg.resolveModeFor(target) != newCfg.resolveModeFor(target)
             val cacheResetRequested = newCfg.cacheResetAtMsFor(target) > oldCfg.cacheResetAtMsFor(target)
+            val fastPathUpdated = newCfg.fastPathUpdatedAtMs > oldCfg.fastPathUpdatedAtMs
             val installGatedChanged = HookRuleCatalog.rulesFor(target).any { spec ->
                 spec.installGated && oldCfg.isRuleEnabled(spec.ruleId) != newCfg.isRuleEnabled(spec.ruleId)
             }
@@ -261,7 +262,7 @@ class MiImePrivacyModule : XposedModule() {
                         }
                     }
                 }
-            } else if (modeChanged || cacheResetRequested || installGatedChanged) {
+            } else if (modeChanged || cacheResetRequested || fastPathUpdated || installGatedChanged) {
                 if (ctx != null) {
                     val epoch = lifecycleEpoch.get()
                     reanalyzeExecutor.execute {

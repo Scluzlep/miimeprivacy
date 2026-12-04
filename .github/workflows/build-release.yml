@@ -159,8 +159,8 @@ jobs:
           gradle_text = pathlib.Path("app/build.gradle.kts").read_text(encoding="utf-8")
           code_match = re.search(r'MIIME_VERSION_CODE[^\n]*\?:\s*(\d+)', gradle_text)
           name_match = re.search(r'MIIME_VERSION_NAME[^\n]*\?:\s*"([^"]+)"', gradle_text)
-          assert code_match and code_match.group(1) == "3000001", f"versionCode default must be 3000001, got {code_match.group(1) if code_match else None}"
-          assert name_match and name_match.group(1) == "3.0", f"versionName default must be '3.0', got {name_match.group(1) if name_match else None}"
+          assert code_match and code_match.group(1) == "3001001", f"versionCode default must be 3001001, got {code_match.group(1) if code_match else None}"
+          assert name_match and name_match.group(1) == "3.1", f"versionName default must be '3.1', got {name_match.group(1) if name_match else None}"
           github_ref = os.environ.get("GITHUB_REF", "")
           if github_ref.startswith("refs/tags/v"):
               tag_ver = github_ref[len("refs/tags/v"):]
@@ -563,7 +563,7 @@ jobs:
           ## miimeprivacy ${TAG}
 
           - Xposed API: libxposed API 102
-          - Targets: com.sohu.inputmethod.sogou.xiaomi (20160) / com.baidu.input_mi (7108) / com.xiaomi.type (21363)
+          - Targets: com.sohu.inputmethod.sogou.xiaomi (20160) / com.baidu.input_mi (7108, 7111) / com.xiaomi.type (21363, 21448)
           - APK: \`${{ steps.sign.outputs.apk_name }}\`
           - Signer SHA-256: \`${{ steps.sign.outputs.cert_sha256 }}\`
 

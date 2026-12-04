@@ -444,7 +444,12 @@ object XiaoAiHookPack : ImeHookPack {
         val ruleId = HookRuleCatalog.RULE_XIAOAI_GATE_UNLOCK_DEGRADE_BYPASS
         val helperClass = resolver.resolveClass(
             cacheKey = "xiaoai.degrade_helper_cls",
-            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_VOICEASSIST_LAUNCH),
+            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_VOICEASSIST_LAUNCH, "r5.d"),
+            fastPathPredicate = { cls ->
+                imeServiceClass == null || listOf("t", "l").any { m ->
+                    SymbolResolver.findDeclaredMethodOrNull(cls, m, imeServiceClass)?.returnType?.isEnum == true
+                }
+            },
             dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.DEGRADE_HELPER_STRINGS) }
         ).value
         val degradeEnumClass = resolver.resolveClass(
@@ -461,13 +466,14 @@ object XiaoAiHookPack : ImeHookPack {
             }
         ).value
 
-        val degradeEvalMethod = resolveMethodOnClass(
+        val degradeEvalMethod = resolveMethodOnClassCandidates(
             resolver = resolver,
             classLoader = classLoader,
             cacheKey = "xiaoai.unlock_degrade_eval",
             targetClass = helperClass,
-            fastPathName = "t",
+            fastPathNames = listOf("t", "l"),
             paramTypes = if (imeServiceClass != null) arrayOf(imeServiceClass) else emptyArray(),
+            expectedReturnType = degradeEnumClass,
             dexKitMatcher = if (imeServiceClass != null && degradeEnumClass != null) {
                 { cls ->
                     MethodMatcher.create()
@@ -532,14 +538,15 @@ object XiaoAiHookPack : ImeHookPack {
             chain.proceed()
         }
 
-        // Duplicate degrade evaluator lambda passed to fb.j1: initializeManagers$lambda$106(MiInputMethodService):t7.e
-        val degradeLambdaMethod = resolveMethodOnClass(
+        // Duplicate degrade evaluator lambda passed to fb.j1: initializeManagers$lambda$106 (21448: lambda$112)
+        val degradeLambdaMethod = resolveMethodOnClassCandidates(
             resolver = resolver,
             classLoader = classLoader,
             cacheKey = "xiaoai.unlock_degrade_lambda_106",
             targetClass = imeServiceClass,
-            fastPathName = "initializeManagers\$lambda\$106",
+            fastPathNames = listOf("initializeManagers\$lambda\$106", "initializeManagers\$lambda\$112"),
             paramTypes = if (imeServiceClass != null) arrayOf(imeServiceClass) else emptyArray(),
+            expectedReturnType = degradeEnumClass,
             dexKitMatcher = if (imeServiceClass != null && degradeEnumClass != null) {
                 { cls ->
                     MethodMatcher.create()
@@ -967,7 +974,9 @@ object XiaoAiHookPack : ImeHookPack {
                     "com.xiaomi.phonenum.procedure.AccountPhoneNumberSourceFlag",
                     cl
                 ) ?: return@resolveMethod null
-                SymbolResolver.findDeclaredMethodOrNull(cls, "c", Context::class.java, String::class.java, flagCls)
+                listOf("c", "b").firstNotNullOfOrNull { name ->
+                    SymbolResolver.findDeclaredMethodOrNull(cls, name, Context::class.java, String::class.java, flagCls)
+                }
             },
             dexKitFinder = { bridge ->
                 val cls = cfPhoneClass ?: return@resolveMethod null
@@ -2066,22 +2075,32 @@ object XiaoAiHookPack : ImeHookPack {
     ) {
         val jankRuleId = HookRuleCatalog.RULE_XIAOAI_TELEMETRY_TAIYI_AND_JANK
 
-        // kb.e#P(int) -> JankReporter
+        // kb.e#P(int) (21448: j5.s#D(int)) -> JankReporter
         val jankClass = resolver.resolveClass(
             cacheKey = "xiaoai.jank_reporter",
-            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_JANK_REPORTER),
+            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_JANK_REPORTER, "j5.s"),
+            fastPathPredicate = { cls ->
+                listOf("P", "D").any { name ->
+                    SymbolResolver.findDeclaredMethodOrNull(cls, name, Int::class.javaPrimitiveType!!)?.returnType == Void.TYPE
+                }
+            },
             dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.JANK_REPORTER_STRINGS) }
         ).value
-        val jankReportMethod = resolveMethodOnClass(
-            resolver, classLoader, "xiaoai.jank_report_p", jankClass, "P",
-            arrayOf(Int::class.javaPrimitiveType!!),
+        val jankReportMethod = resolveMethodOnClassCandidates(
+            resolver = resolver,
+            classLoader = classLoader,
+            cacheKey = "xiaoai.jank_report_p",
+            targetClass = jankClass,
+            fastPathNames = listOf("P", "D"),
+            paramTypes = arrayOf(Int::class.javaPrimitiveType!!),
+            expectedReturnType = Void.TYPE,
             dexKitMatcher = { cls ->
                 MethodMatcher.create().declaredClass(cls.name).usingStrings(XiaoAiAnchors.JANK_REPORTER_STRINGS)
                     .paramTypes(Int::class.javaPrimitiveType!!).returnType(Void.TYPE)
             },
             structuralFallback = { cls ->
                 safeDeclaredMethods(cls).firstOrNull {
-                    it.name == "P" && Modifier.isStatic(it.modifiers) &&
+                    it.name in setOf("P", "D") && Modifier.isStatic(it.modifiers) &&
                         it.parameterTypes.contentEquals(arrayOf(Int::class.javaPrimitiveType!!)) && it.returnType == Void.TYPE
                 }
             }
@@ -2323,22 +2342,33 @@ object XiaoAiHookPack : ImeHookPack {
             chain.proceed()
         }
 
-        // 2. VoiceAssist ACTION_ASSIST launcher (rh.b#L)
+        // 2. VoiceAssist ACTION_ASSIST launcher (rh.b#L, 21448: rb.c#e0)
         val assistLaunchClass = resolver.resolveClass(
             cacheKey = "xiaoai.voiceassist_launcher_cls",
-            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_VOICEASSIST_LAUNCH),
+            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_VOICEASSIST_LAUNCH, "rb.c"),
+            fastPathPredicate = { cls ->
+                listOf("L", "e0").any { name ->
+                    SymbolResolver.findDeclaredMethodOrNull(cls, name, Context::class.java)
+                        ?.returnType == Boolean::class.javaPrimitiveType
+                }
+            },
             dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.VOICEASSIST_ASSIST_STRINGS) }
         ).value
-        val assistLaunchMethod = resolveMethodOnClass(
-            resolver, classLoader, "xiaoai.voiceassist_launch", assistLaunchClass, "L",
-            arrayOf(Context::class.java),
+        val assistLaunchMethod = resolveMethodOnClassCandidates(
+            resolver = resolver,
+            classLoader = classLoader,
+            cacheKey = "xiaoai.voiceassist_launch",
+            targetClass = assistLaunchClass,
+            fastPathNames = listOf("L", "e0"),
+            paramTypes = arrayOf(Context::class.java),
+            expectedReturnType = Boolean::class.javaPrimitiveType,
             dexKitMatcher = { cls ->
                 MethodMatcher.create().declaredClass(cls.name).usingStrings(XiaoAiAnchors.VOICEASSIST_ASSIST_STRINGS)
                     .paramTypes(Context::class.java).returnType(Boolean::class.javaPrimitiveType!!)
             },
             structuralFallback = { cls ->
                 safeDeclaredMethods(cls).firstOrNull {
-                    it.name == "L" && Modifier.isStatic(it.modifiers) && it.parameterTypes.contentEquals(arrayOf(Context::class.java))
+                    it.name in setOf("L", "e0") && Modifier.isStatic(it.modifiers) && it.parameterTypes.contentEquals(arrayOf(Context::class.java))
                 }
             }
         )
@@ -2355,12 +2385,7 @@ object XiaoAiHookPack : ImeHookPack {
             chain.proceed()
         }
 
-        // 3. rb.c#W(MiInputMethodService, z8.a) (SpeechQueryService handoff)
-        val queryHelperClass = resolver.resolveClass(
-            cacheKey = "xiaoai.voiceassist_query_cls",
-            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_VOICEASSIST_QUERY_HELPER),
-            dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.VOICEASSIST_QUERY_STRINGS) }
-        ).value
+        // 3. rb.c#W(MiInputMethodService, z8.a) (21448: pd.a#i0) (SpeechQueryService handoff)
         val stateClass = resolver.resolveClass(
             cacheKey = "xiaoai.voiceassist_state_cls",
             fastPathCandidates = listOf(XiaoAiAnchors.CLASS_VOICEASSIST_STATE),
@@ -2371,9 +2396,24 @@ object XiaoAiHookPack : ImeHookPack {
                 )
             }
         ).value
-        val queryLaunchMethod = resolveMethodOnClass(
-            resolver, classLoader, "xiaoai.voiceassist_query_launch", queryHelperClass, "W",
-            if (imeServiceClass != null && stateClass != null) arrayOf(imeServiceClass, stateClass) else emptyArray(),
+        val queryHelperClass = resolver.resolveClass(
+            cacheKey = "xiaoai.voiceassist_query_cls",
+            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_VOICEASSIST_QUERY_HELPER, "pd.a"),
+            fastPathPredicate = { cls ->
+                imeServiceClass == null || stateClass == null || listOf("W", "i0").any { name ->
+                    SymbolResolver.findDeclaredMethodOrNull(cls, name, imeServiceClass, stateClass)?.returnType == Void.TYPE
+                }
+            },
+            dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.VOICEASSIST_QUERY_STRINGS) }
+        ).value
+        val queryLaunchMethod = resolveMethodOnClassCandidates(
+            resolver = resolver,
+            classLoader = classLoader,
+            cacheKey = "xiaoai.voiceassist_query_launch",
+            targetClass = queryHelperClass,
+            fastPathNames = listOf("W", "i0"),
+            paramTypes = if (imeServiceClass != null && stateClass != null) arrayOf(imeServiceClass, stateClass) else emptyArray(),
+            expectedReturnType = Void.TYPE,
             dexKitMatcher = { cls ->
                 MethodMatcher.create().declaredClass(cls.name)
                     .usingStrings(XiaoAiAnchors.VOICEASSIST_QUERY_STRINGS)
@@ -2381,7 +2421,7 @@ object XiaoAiHookPack : ImeHookPack {
             },
             structuralFallback = { cls ->
                 safeDeclaredMethods(cls).firstOrNull {
-                    it.name == "W" && Modifier.isStatic(it.modifiers) && it.parameterCount == 2
+                    it.name in setOf("W", "i0") && Modifier.isStatic(it.modifiers) && it.parameterCount == 2
                 }
             }
         )
@@ -2772,7 +2812,11 @@ object XiaoAiHookPack : ImeHookPack {
         val ruleId = HookRuleCatalog.RULE_XIAOAI_CLOUD_SPEECH_ASR
         val speechClass = resolver.resolveClass(
             cacheKey = "xiaoai.speech_asr",
-            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_SPEECH_ASR_MANAGER),
+            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_SPEECH_ASR_MANAGER, "m8.g"),
+            fastPathPredicate = { cls ->
+                SymbolResolver.findDeclaredMethodOrNull(cls, "m", String::class.java, Boolean::class.javaPrimitiveType!!)
+                    ?.returnType == Void.TYPE
+            },
             dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.SPEECH_ASR_STRINGS) }
         ).value
 
@@ -2878,10 +2922,13 @@ object XiaoAiHookPack : ImeHookPack {
             chain.proceed()
         }
 
-        // 4. mb.k3#h(Object) (hotwordsJson lambda case 11 inside SpeechAsrManager)
+        // 4. mb.k3#h(Object) (21448: mb.v1#h(Object)) (hotwordsJson lambda case 11 inside SpeechAsrManager)
         val hotwordClosureClass = resolver.resolveClass(
             cacheKey = "xiaoai.hotword_closure_cls",
-            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_HOTWORD_CLOSURE),
+            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_HOTWORD_CLOSURE, "mb.v1"),
+            fastPathPredicate = { cls ->
+                SymbolResolver.findDeclaredMethodOrNull(cls, "h", Any::class.java)?.returnType == Any::class.java
+            },
             dexKitFinder = { bridge ->
                 bridge.findClass(
                     FindClass.create().matcher(
@@ -3092,10 +3139,15 @@ object XiaoAiHookPack : ImeHookPack {
             chain.proceed()
         }
 
-        // 2. pd.a#x(MiInputMethodService) -> host app label resolution
+        // 2. pd.a#x(MiInputMethodService) (21448: kb.e#d0) -> host app label resolution
         val appLabelClass = resolver.resolveClass(
             cacheKey = "xiaoai.app_label_helper",
-            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_APP_LABEL_HELPER),
+            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_APP_LABEL_HELPER, "kb.e"),
+            fastPathPredicate = { cls ->
+                imeServiceClass == null || listOf("x", "d0").any { name ->
+                    SymbolResolver.findDeclaredMethodOrNull(cls, name, imeServiceClass)?.returnType == String::class.java
+                }
+            },
             dexKitFinder = { bridge ->
                 imeServiceClass?.let { imeCls ->
                     bridge.findClass(
@@ -3112,9 +3164,14 @@ object XiaoAiHookPack : ImeHookPack {
                 }
             }
         ).value
-        val appLabelMethod = resolveMethodOnClass(
-            resolver, classLoader, "xiaoai.app_label_x", appLabelClass, "x",
-            if (imeServiceClass != null) arrayOf(imeServiceClass) else emptyArray(),
+        val appLabelMethod = resolveMethodOnClassCandidates(
+            resolver = resolver,
+            classLoader = classLoader,
+            cacheKey = "xiaoai.app_label_x",
+            targetClass = appLabelClass,
+            fastPathNames = listOf("x", "d0"),
+            paramTypes = if (imeServiceClass != null) arrayOf(imeServiceClass) else emptyArray(),
+            expectedReturnType = String::class.java,
             dexKitMatcher = if (imeServiceClass != null) {
                 { cls ->
                     MethodMatcher.create().declaredClass(cls.name)
@@ -3126,7 +3183,7 @@ object XiaoAiHookPack : ImeHookPack {
                 safeDeclaredMethods(cls).firstOrNull {
                     Modifier.isStatic(it.modifiers) && it.parameterCount == 1 &&
                         (imeServiceClass == null || it.parameterTypes[0] == imeServiceClass) &&
-                        it.returnType == String::class.java && it.name == "x"
+                        it.returnType == String::class.java && it.name in setOf("x", "d0")
                 }
             }
         )
@@ -3138,14 +3195,18 @@ object XiaoAiHookPack : ImeHookPack {
             chain.proceed()
         }
 
-        // 3. MiInputMethodService#smartReplyCoordinatorLazy$lambda$29$lambda$28(MiInputMethodService):String
-        val smartReplyTopActivityMethod = resolveMethodOnClass(
+        // 3. MiInputMethodService#smartReplyCoordinatorLazy$lambda$29$lambda$28 (21448: lambda$35$lambda$34)
+        val smartReplyTopActivityMethod = resolveMethodOnClassCandidates(
             resolver = resolver,
             classLoader = classLoader,
             cacheKey = "xiaoai.ime_smart_reply_top_activity",
             targetClass = imeServiceClass,
-            fastPathName = "smartReplyCoordinatorLazy\$lambda\$29\$lambda\$28",
+            fastPathNames = listOf(
+                "smartReplyCoordinatorLazy\$lambda\$29\$lambda\$28",
+                "smartReplyCoordinatorLazy\$lambda\$35\$lambda\$34"
+            ),
             paramTypes = if (imeServiceClass != null) arrayOf(imeServiceClass) else emptyArray(),
+            expectedReturnType = String::class.java,
             dexKitMatcher = if (imeServiceClass != null) {
                 { cls ->
                     MethodMatcher.create()
@@ -3174,7 +3235,11 @@ object XiaoAiHookPack : ImeHookPack {
         val ruleId = HookRuleCatalog.RULE_XIAOAI_CLIP_BACKGROUND_GUARD
         val clipboardMonitorClass = resolver.resolveClass(
             cacheKey = "xiaoai.clipboard_monitor",
-            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_CLIPBOARD_MONITOR),
+            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_CLIPBOARD_MONITOR, "fb.b0"),
+            fastPathPredicate = { cls ->
+                SymbolResolver.findDeclaredMethodOrNull(cls, "c")
+                    ?.let { !Modifier.isStatic(it.modifiers) && it.returnType == Void.TYPE } == true
+            },
             dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.CLIPBOARD_MONITOR_STRINGS) }
         ).value
 
@@ -3355,20 +3420,27 @@ object XiaoAiHookPack : ImeHookPack {
             chain.proceed()
         }
 
-        // 2. ca.u#s(Object) case 0 (HotwordRemoteClient init coroutine)
+        // 2. ca.u#s(Object) (21448: ca.u#r) case 0 (HotwordRemoteClient init coroutine)
         val hotwordInitTaskClass = resolver.resolveClass(
             cacheKey = "xiaoai.hotword_init_task",
             fastPathCandidates = listOf(XiaoAiAnchors.CLASS_HOTWORD_INIT_TASK),
             dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.HOTWORD_INIT_TASK_STRINGS) }
         ).value
-        val hotwordInitTaskMethod = resolveMethodOnClass(
-            resolver, classLoader, "xiaoai.hotword_init_task_s", hotwordInitTaskClass, "s", arrayOf(Any::class.java),
+        val hotwordInitTaskMethod = resolveMethodOnClassCandidates(
+            resolver = resolver,
+            classLoader = classLoader,
+            cacheKey = "xiaoai.hotword_init_task_s",
+            targetClass = hotwordInitTaskClass,
+            fastPathNames = listOf("s", "r"),
+            paramTypes = arrayOf(Any::class.java),
             dexKitMatcher = { cls ->
                 MethodMatcher.create().declaredClass(cls.name)
                     .usingStrings(listOf("HotwordRemoteClient init done: supported="))
                     .paramTypes(Any::class.java)
             },
-            structuralFallback = { cls -> SymbolResolver.findDeclaredMethodOrNull(cls, "s", Any::class.java) }
+            structuralFallback = { cls ->
+                listOf("s", "r").firstNotNullOfOrNull { SymbolResolver.findDeclaredMethodOrNull(cls, it, Any::class.java) }
+            }
         )
         registry.hookExecutable(ruleId, "hotword_init_task", hotwordInitTaskMethod) { chain ->
             if (isHotwordLambdaCase(chain.thisObject, 0) &&
@@ -3447,10 +3519,14 @@ object XiaoAiHookPack : ImeHookPack {
             }
         }
 
-        // 4. fb.y5#{a, b, c} (VoiceHotwordCache)
+        // 4. fb.y5#{a, b, c} (21448: fb.a6) (VoiceHotwordCache)
         val voiceHotwordCacheClass = resolver.resolveClass(
             cacheKey = "xiaoai.voice_hotword_cache",
-            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_VOICE_HOTWORD_CACHE),
+            fastPathCandidates = listOf(XiaoAiAnchors.CLASS_VOICE_HOTWORD_CACHE, "fb.a6"),
+            fastPathPredicate = { cls ->
+                SymbolResolver.findDeclaredMethodOrNull(cls, "c", String::class.java, String::class.java)
+                    ?.returnType == String::class.java
+            },
             dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.VOICE_HOTWORD_CACHE_STRINGS) }
         ).value
         val y5MethodA = resolveMethodOnClass(
@@ -3571,19 +3647,26 @@ object XiaoAiHookPack : ImeHookPack {
             chain.proceed()
         }
 
-        // 2. o8.b#s(Object)
+        // 2. o8.b#s(Object) (21448: o8.b#r)
         val cloudFlowClass = resolver.resolveClass(
             cacheKey = "xiaoai.cloud_control_flow",
             fastPathCandidates = listOf(XiaoAiAnchors.CLASS_CLOUD_CONTROL_FLOW),
             dexKitFinder = { bridge -> findClassDescriptorByStrings(bridge, XiaoAiAnchors.CLOUD_CONTROL_FLOW_STRINGS) }
         ).value
-        val cloudFlowMethod = resolveMethodOnClass(
-            resolver, classLoader, "xiaoai.cloud_control_flow_s", cloudFlowClass, "s", arrayOf(Any::class.java),
+        val cloudFlowMethod = resolveMethodOnClassCandidates(
+            resolver = resolver,
+            classLoader = classLoader,
+            cacheKey = "xiaoai.cloud_control_flow_s",
+            targetClass = cloudFlowClass,
+            fastPathNames = listOf("s", "r"),
+            paramTypes = arrayOf(Any::class.java),
             dexKitMatcher = { cls ->
                 MethodMatcher.create().declaredClass(cls.name).usingStrings(XiaoAiAnchors.CLOUD_CONTROL_FLOW_STRINGS)
                     .paramTypes(Any::class.java)
             },
-            structuralFallback = { cls -> SymbolResolver.findDeclaredMethodOrNull(cls, "s", Any::class.java) }
+            structuralFallback = { cls ->
+                listOf("s", "r").firstNotNullOfOrNull { SymbolResolver.findDeclaredMethodOrNull(cls, it, Any::class.java) }
+            }
         )
         registry.hookExecutable(ruleId, "cloud_control_flow", cloudFlowMethod) { chain ->
             if (ConfigBridge.isPointEnabled(targetPkg, HookRuleCatalog.RULE_XIAOAI_NET_SYSTEM_CLOUD_CONTROL)) {
@@ -4016,13 +4099,14 @@ object XiaoAiHookPack : ImeHookPack {
         )
     }
 
-    private fun resolveMethodOnClass(
+    private fun resolveMethodOnClassCandidates(
         resolver: SymbolResolver,
         classLoader: ClassLoader,
         cacheKey: String,
         targetClass: Class<*>?,
-        fastPathName: String,
+        fastPathNames: List<String>,
         paramTypes: Array<Class<*>>,
+        expectedReturnType: Class<*>? = null,
         dexKitMatcher: ((Class<*>) -> MethodMatcher)?,
         structuralFallback: ((Class<*>) -> Method?)?,
         customFastPath: ((Class<*>, String) -> Method?)? = null
@@ -4033,8 +4117,11 @@ object XiaoAiHookPack : ImeHookPack {
                 val cls = targetClass ?: return@resolveMethod null
                 val resolvedCls = if (cls.classLoader === cl) cls else SymbolResolver.loadClassOrNull(cls.name, cl)
                     ?: return@resolveMethod null
-                customFastPath?.invoke(resolvedCls, fastPathName)
-                    ?: SymbolResolver.findDeclaredMethodOrNull(resolvedCls, fastPathName, *paramTypes)
+                fastPathNames.firstNotNullOfOrNull { candidateName ->
+                    val found = customFastPath?.invoke(resolvedCls, candidateName)
+                        ?: SymbolResolver.findDeclaredMethodOrNull(resolvedCls, candidateName, *paramTypes)
+                    found?.takeIf { expectedReturnType == null || it.returnType == expectedReturnType }
+                }
             },
             dexKitFinder = dexKitMatcher?.let { matcherFactory ->
                 finder@{ bridge ->
@@ -4051,6 +4138,29 @@ object XiaoAiHookPack : ImeHookPack {
             }
         )
     }
+
+    private fun resolveMethodOnClass(
+        resolver: SymbolResolver,
+        classLoader: ClassLoader,
+        cacheKey: String,
+        targetClass: Class<*>?,
+        fastPathName: String,
+        paramTypes: Array<Class<*>>,
+        dexKitMatcher: ((Class<*>) -> MethodMatcher)?,
+        structuralFallback: ((Class<*>) -> Method?)?,
+        customFastPath: ((Class<*>, String) -> Method?)? = null
+    ): ResolveResult<Method> = resolveMethodOnClassCandidates(
+        resolver = resolver,
+        classLoader = classLoader,
+        cacheKey = cacheKey,
+        targetClass = targetClass,
+        fastPathNames = listOf(fastPathName),
+        paramTypes = paramTypes,
+        expectedReturnType = null,
+        dexKitMatcher = dexKitMatcher,
+        structuralFallback = structuralFallback,
+        customFastPath = customFastPath
+    )
 
     private fun safeDeclaredMethods(clazz: Class<*>): List<Method> =
         XiaoAiOneTrackGuard.safeDeclaredMethods(clazz)

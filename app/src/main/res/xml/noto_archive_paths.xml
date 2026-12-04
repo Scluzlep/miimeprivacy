@@ -3,4 +3,7 @@
     <files-path
         name="noto-archive"
         path="noto-archive/" />
+    <cache-path
+        name="apk-updates"
+        path="updates/" />
 </paths>

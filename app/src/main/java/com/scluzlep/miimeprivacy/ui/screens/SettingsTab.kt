@@ -50,6 +50,8 @@ import com.scluzlep.miimeprivacy.ui.theme.MiThemeExtras
 import com.scluzlep.miimeprivacy.ui.theme.paletteStyleDescription
 import com.scluzlep.miimeprivacy.ui.theme.paletteStyleLabel
 import com.scluzlep.miimeprivacy.ui.theme.themeModeLabel
+import com.scluzlep.miimeprivacy.model.ImeTarget
+import com.scluzlep.miimeprivacy.update.UpdateMirrorPreset
 import com.scluzlep.miimeprivacy.ui.viewmodel.PrivacyUiController
 import com.scluzlep.miimeprivacy.ui.viewmodel.PrivacyUiState
 import top.yukonga.miuix.kmp.basic.BasicComponent
@@ -83,6 +85,8 @@ fun SettingsTab(
     val context = LocalContext.current
 
     var showImportDialog by remember { mutableStateOf(false) }
+    var showMirrorDialog by remember { mutableStateOf(false) }
+    var customMirrorInput by remember { mutableStateOf("") }
     var importText by remember { mutableStateOf("") }
     var importError by remember { mutableStateOf("") }
 
@@ -351,6 +355,234 @@ fun SettingsTab(
             }
         }
 
+        item(key = "update_fastpath_title") {
+            SmallTitle(
+                text = "更新与 FastPath 规则包",
+                insideMargin = PaddingValues(horizontal = 4.dp, vertical = 4.dp)
+            )
+        }
+
+        item(key = "update_fastpath_card") {
+            val upd = state.updateState
+            val mirrorPresets = UpdateMirrorPreset.entries
+            val selectedPresetIndex = mirrorPresets.indexOfFirst { it.prefix == upd.mirrorPrefix }
+            val currentMirrorLabel = when {
+                upd.mirrorPrefix.isBlank() -> "GitHub 直连"
+                selectedPresetIndex >= 0 -> mirrorPresets[selectedPresetIndex].label
+                else -> "自定义镜像（${upd.mirrorPrefix}）"
+            }
+
+            Card(modifier = Modifier.fillMaxWidth()) {
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(16.dp),
+                    verticalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(
+                            modifier = Modifier.weight(1f),
+                            verticalArrangement = Arrangement.spacedBy(2.dp)
+                        ) {
+                            Text(
+                                text = "下载线路",
+                                style = MiuixTheme.textStyles.body1,
+                                fontWeight = FontWeight.Medium,
+                                color = colors.onSurfaceContainer
+                            )
+                            Text(
+                                text = currentMirrorLabel,
+                                style = MiuixTheme.textStyles.footnote1,
+                                color = colors.onSurfaceVariantSummary
+                            )
+                        }
+                        TextButton(
+                            text = "自定义镜像",
+                            onClick = {
+                                customMirrorInput = upd.mirrorPrefix
+                                showMirrorDialog = true
+                            }
+                        )
+                    }
+
+                    MiSegmentedControl(
+                        options = mirrorPresets.map { it.label },
+                        selectedIndex = selectedPresetIndex.coerceAtLeast(0),
+                        onSelected = { idx ->
+                            controller.setUpdateMirrorPrefix(mirrorPresets[idx].prefix)
+                        }
+                    )
+
+                    HorizontalDivider(
+                        thickness = 0.5.dp,
+                        color = colors.dividerLine
+                    )
+
+                    Text(
+                        text = "模块版本更新",
+                        style = MiuixTheme.textStyles.body1,
+                        fontWeight = FontWeight.Medium,
+                        color = colors.onSurfaceContainer
+                    )
+                    val releaseSummary = upd.latestRelease?.let { rel ->
+                        val base = "最新版本 ${rel.tagName}（code ${rel.versionCode}）"
+                        if (rel.notes.isNotBlank()) {
+                            "$base\n${rel.notes.lineSequence().take(4).joinToString("\n")}"
+                        } else {
+                            base
+                        }
+                    } ?: "当前版本 v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})，仅从应用进程请求 GitHub Releases"
+                    Text(
+                        text = releaseSummary,
+                        style = MiuixTheme.textStyles.footnote1,
+                        color = colors.onSurfaceVariantSummary
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Button(
+                            onClick = {
+                                controller.checkAppUpdate(
+                                    currentVersionName = BuildConfig.VERSION_NAME,
+                                    currentVersionCode = BuildConfig.VERSION_CODE
+                                )
+                            },
+                            enabled = !upd.isCheckingAppUpdate && !upd.isDownloadingApk,
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColors(
+                                color = colors.secondaryContainer,
+                                contentColor = colors.onSecondaryContainer
+                            )
+                        ) {
+                            Text(
+                                text = if (upd.isCheckingAppUpdate) "检查中…" else "检查模块更新",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = colors.onSecondaryContainer
+                            )
+                        }
+                        if (upd.hasAppUpdate && upd.latestRelease != null) {
+                            Button(
+                                onClick = { controller.downloadAndInstallAppUpdate(context) },
+                                enabled = !upd.isDownloadingApk,
+                                modifier = Modifier.weight(1f),
+                                colors = ButtonDefaults.buttonColorsPrimary()
+                            ) {
+                                Text(
+                                    text = if (upd.isDownloadingApk) {
+                                        "下载校验 ${upd.apkDownloadProgress}%"
+                                    } else {
+                                        "下载并安装 ${upd.latestRelease.tagName}"
+                                    },
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = colors.onPrimary
+                                )
+                            }
+                        }
+                    }
+
+                    if (upd.appUpdateMessage.isNotBlank()) {
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MiInnerShape,
+                            color = statusColors.infoContainer
+                        ) {
+                            Text(
+                                text = upd.appUpdateMessage,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                style = MiuixTheme.textStyles.footnote1,
+                                color = statusColors.onInfoContainer
+                            )
+                        }
+                    }
+
+                    HorizontalDivider(
+                        thickness = 0.5.dp,
+                        color = colors.dividerLine
+                    )
+
+                    Text(
+                        text = "FastPath 按需符号规则包",
+                        style = MiuixTheme.textStyles.body1,
+                        fontWeight = FontWeight.Medium,
+                        color = colors.onSurfaceContainer
+                    )
+                    val remoteListText = if (upd.installedRemoteFastPath.isEmpty()) {
+                        "本地未载入云端规则包（将使用内置 FastPath 或 DexKit）"
+                    } else {
+                        upd.installedRemoteFastPath.joinToString("\n") { bundle ->
+                            val targetName = ImeTarget.fromPackage(bundle.packageName)?.displayName ?: bundle.packageName
+                            "• $targetName (${bundle.versionCode})：${bundle.entries.size} 项符号"
+                        }
+                    }
+                    Text(
+                        text = remoteListText,
+                        style = MiuixTheme.textStyles.footnote1,
+                        color = colors.onSurfaceVariantSummary
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        Button(
+                            onClick = { controller.syncRemoteFastPathBundles() },
+                            enabled = !upd.isSyncingFastPath,
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColorsPrimary()
+                        ) {
+                            Text(
+                                text = if (upd.isSyncingFastPath) "同步中…" else "拉取匹配规则包",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = colors.onPrimary
+                            )
+                        }
+                        if (upd.installedRemoteFastPath.isNotEmpty()) {
+                            Button(
+                                onClick = { controller.clearRemoteFastPathBundles() },
+                                enabled = !upd.isSyncingFastPath,
+                                modifier = Modifier.weight(1f),
+                                colors = ButtonDefaults.buttonColors(
+                                    color = colors.secondaryContainer,
+                                    contentColor = colors.onSecondaryContainer
+                                )
+                            ) {
+                                Text(
+                                    text = "清除云端规则",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = colors.onSecondaryContainer
+                                )
+                            }
+                        }
+                    }
+
+                    if (upd.fastPathMessage.isNotBlank()) {
+                        Surface(
+                            modifier = Modifier.fillMaxWidth(),
+                            shape = MiInnerShape,
+                            color = statusColors.infoContainer
+                        ) {
+                            Text(
+                                text = upd.fastPathMessage,
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+                                style = MiuixTheme.textStyles.footnote1,
+                                color = statusColors.onInfoContainer
+                            )
+                        }
+                    }
+                }
+            }
+        }
+
         item(key = "about_title") {
             SmallTitle(
                 text = "关于",
@@ -521,6 +753,112 @@ fun SettingsTab(
                     ) {
                         Text(
                             text = "确认导入",
+                            fontSize = 13.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = colors.onPrimary
+                        )
+                    }
+                }
+            }
+        }
+    }
+
+    if (showMirrorDialog) {
+        var mirrorError by remember { mutableStateOf("") }
+        val dismissMirrorDialog = { showMirrorDialog = false }
+        Dialog(onDismissRequest = dismissMirrorDialog) {
+            Surface(
+                modifier = Modifier.fillMaxWidth(),
+                shape = RoundedCornerShape(CardDefaults.CornerRadius),
+                color = colors.surfaceContainer,
+                border = BorderStroke(0.5.dp, colors.dividerLine)
+            ) {
+                Column(
+                    modifier = Modifier.padding(18.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    Text(
+                        text = "自定义 GitHub 下载镜像前缀",
+                        style = MiuixTheme.textStyles.title4,
+                        fontWeight = FontWeight.SemiBold,
+                        color = colors.onSurfaceContainer
+                    )
+                    Text(
+                        text = "留空即恢复 GitHub 直连；填写须以 https:// 开头（例如 https://ghfast.top/）",
+                        style = MiuixTheme.textStyles.footnote1,
+                        color = colors.onSurfaceVariantSummary
+                    )
+                    Surface(
+                        modifier = Modifier.fillMaxWidth(),
+                        shape = MiInnerShape,
+                        color = colors.surfaceVariant,
+                        border = BorderStroke(0.5.dp, colors.dividerLine)
+                    ) {
+                        Box(modifier = Modifier.padding(12.dp)) {
+                            if (customMirrorInput.isEmpty()) {
+                                Text(
+                                    text = "https://ghfast.top/",
+                                    style = MiuixTheme.textStyles.footnote1,
+                                    fontFamily = FontFamily.Monospace,
+                                    color = colors.onSurfaceVariantSummary
+                                )
+                            }
+                            BasicTextField(
+                                value = customMirrorInput,
+                                onValueChange = {
+                                    customMirrorInput = it
+                                    mirrorError = ""
+                                },
+                                singleLine = true,
+                                textStyle = MiuixTheme.textStyles.footnote1.copy(
+                                    fontFamily = FontFamily.Monospace,
+                                    color = colors.onSurfaceContainer
+                                ),
+                                cursorBrush = SolidColor(colors.primary),
+                                modifier = Modifier.fillMaxWidth()
+                            )
+                        }
+                    }
+                    if (mirrorError.isNotBlank()) {
+                        Text(
+                            text = mirrorError,
+                            style = MiuixTheme.textStyles.footnote1,
+                            color = statusColors.error
+                        )
+                    }
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        TextButton(
+                            text = "清空直连",
+                            onClick = {
+                                customMirrorInput = ""
+                                controller.setUpdateMirrorPrefix("")
+                                showMirrorDialog = false
+                            },
+                            insideMargin = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                        )
+                        Box(modifier = Modifier.weight(1f))
+                        TextButton(
+                            text = "取消",
+                            onClick = dismissMirrorDialog,
+                            insideMargin = PaddingValues(horizontal = 10.dp, vertical = 8.dp)
+                        )
+                    }
+                    Button(
+                        onClick = {
+                            if (controller.setUpdateMirrorPrefix(customMirrorInput)) {
+                                showMirrorDialog = false
+                            } else {
+                                mirrorError = "镜像地址必须以 https:// 开头或留空"
+                            }
+                        },
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = ButtonDefaults.buttonColorsPrimary()
+                    ) {
+                        Text(
+                            text = "保存镜像",
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
                             color = colors.onPrimary

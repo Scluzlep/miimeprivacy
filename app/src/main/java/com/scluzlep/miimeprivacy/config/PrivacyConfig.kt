@@ -89,6 +89,7 @@ data class PrivacyConfig(
     val sogouCacheResetAtMs: Long = 0L,
     val baiduCacheResetAtMs: Long = 0L,
     val xiaoaiCacheResetAtMs: Long = 0L,
+    val fastPathUpdatedAtMs: Long = 0L,
     val ruleOverrides: Map<String, Boolean> = emptyMap(),
     val updatedAtMs: Long = 0L
 ) {
@@ -283,6 +284,7 @@ data class PrivacyConfig(
             sogouCacheResetAtMs = sogouCacheResetAtMs.coerceAtLeast(0L),
             baiduCacheResetAtMs = baiduCacheResetAtMs.coerceAtLeast(0L),
             xiaoaiCacheResetAtMs = xiaoaiCacheResetAtMs.coerceAtLeast(0L),
+            fastPathUpdatedAtMs = fastPathUpdatedAtMs.coerceAtLeast(0L),
             ruleOverrides = cleanOverrides,
             updatedAtMs = updatedAtMs.coerceAtLeast(0L)
         )
@@ -332,6 +334,7 @@ data class PrivacyConfig(
             put(KEY_SOGOU_CACHE_RESET_AT_MS, clean.sogouCacheResetAtMs)
             put(KEY_BAIDU_CACHE_RESET_AT_MS, clean.baiduCacheResetAtMs)
             put(KEY_XIAOAI_CACHE_RESET_AT_MS, clean.xiaoaiCacheResetAtMs)
+            put(KEY_FASTPATH_UPDATED_AT_MS, clean.fastPathUpdatedAtMs)
             put(KEY_RULE_OVERRIDES, overridesToJsonObject(clean.ruleOverrides))
             put(KEY_UPDATED_AT_MS, clean.updatedAtMs)
         }
@@ -383,6 +386,7 @@ data class PrivacyConfig(
         editor.putLong(KEY_SOGOU_CACHE_RESET_AT_MS, clean.sogouCacheResetAtMs)
         editor.putLong(KEY_BAIDU_CACHE_RESET_AT_MS, clean.baiduCacheResetAtMs)
         editor.putLong(KEY_XIAOAI_CACHE_RESET_AT_MS, clean.xiaoaiCacheResetAtMs)
+        editor.putLong(KEY_FASTPATH_UPDATED_AT_MS, clean.fastPathUpdatedAtMs)
         editor.putString(KEY_RULE_OVERRIDES, overridesToJsonObject(clean.ruleOverrides).toString())
         if (commitSync) {
             editor.commit()
@@ -440,6 +444,7 @@ data class PrivacyConfig(
         const val KEY_SOGOU_CACHE_RESET_AT_MS = "sogouCacheResetAtMs"
         const val KEY_BAIDU_CACHE_RESET_AT_MS = "baiduCacheResetAtMs"
         const val KEY_XIAOAI_CACHE_RESET_AT_MS = "xiaoaiCacheResetAtMs"
+        const val KEY_FASTPATH_UPDATED_AT_MS = "fastPathUpdatedAtMs"
         const val KEY_UPDATED_AT_MS = "updatedAtMs"
 
         fun nextTimestamp(previousMs: Long = 0L): Long {
@@ -572,6 +577,7 @@ data class PrivacyConfig(
                 sogouCacheResetAtMs = obj.optLong(KEY_SOGOU_CACHE_RESET_AT_MS, defaults.sogouCacheResetAtMs),
                 baiduCacheResetAtMs = obj.optLong(KEY_BAIDU_CACHE_RESET_AT_MS, defaults.baiduCacheResetAtMs),
                 xiaoaiCacheResetAtMs = obj.optLong(KEY_XIAOAI_CACHE_RESET_AT_MS, defaults.xiaoaiCacheResetAtMs),
+                fastPathUpdatedAtMs = obj.optLong(KEY_FASTPATH_UPDATED_AT_MS, defaults.fastPathUpdatedAtMs),
                 ruleOverrides = resolvedOverrides,
                 updatedAtMs = obj.optLong(KEY_UPDATED_AT_MS, defaults.updatedAtMs)
             ).sanitized()
@@ -690,6 +696,7 @@ data class PrivacyConfig(
                 sogouCacheResetAtMs = prefs.getLong(KEY_SOGOU_CACHE_RESET_AT_MS, defaults.sogouCacheResetAtMs),
                 baiduCacheResetAtMs = prefs.getLong(KEY_BAIDU_CACHE_RESET_AT_MS, defaults.baiduCacheResetAtMs),
                 xiaoaiCacheResetAtMs = prefs.getLong(KEY_XIAOAI_CACHE_RESET_AT_MS, defaults.xiaoaiCacheResetAtMs),
+                fastPathUpdatedAtMs = prefs.getLong(KEY_FASTPATH_UPDATED_AT_MS, defaults.fastPathUpdatedAtMs),
                 ruleOverrides = resolvedOverrides,
                 updatedAtMs = prefs.getLong(ConfigContract.KEY_UPDATED_AT_MS, defaults.updatedAtMs)
             ).sanitized()

@@ -3,7 +3,9 @@ package com.scluzlep.miimeprivacy.xposed
 import android.content.Context
 import android.content.SharedPreferences
 import android.content.pm.ApplicationInfo
+import android.os.ParcelFileDescriptor
 import android.util.Log
+import com.scluzlep.miimeprivacy.config.ConfigContract
 import com.scluzlep.miimeprivacy.model.HookMatchStatus
 import com.scluzlep.miimeprivacy.model.HookRuleCatalog
 import com.scluzlep.miimeprivacy.model.HookRuleReport
@@ -29,7 +31,9 @@ class HookRegistry(
     private val oldById: MutableMap<String, XposedInterface.HookHandle>? = null,
     internal val dexKitExecutorOverride: DexKitExecutor? = null,
     internal val symbolPrefsOverride: SharedPreferences? = null,
-    internal val onResolveTrace: ((SymbolResolutionTrace) -> Unit)? = null
+    internal val onResolveTrace: ((SymbolResolutionTrace) -> Unit)? = null,
+    internal val remoteFastPathPrefsOverride: SharedPreferences? = null,
+    internal val remoteFastPathBundleOverride: FastPathTargetBundle? = null
 ) {
     private val activeHandles = linkedMapOf<String, XposedInterface.HookHandle>()
     private val ruleReports = ConcurrentHashMap<String, HookRuleReport>()
@@ -422,22 +426,10 @@ class HookRegistry(
     fun activeHookCount(): Int = activeHandles.size
 
     fun createSymbolResolver(): SymbolResolver {
-        val moduleLibDir = runCatching { xposed.moduleApplicationInfo.nativeLibraryDir }.getOrNull()
-        val cfg = ConfigBridge.current
-        return SymbolResolver(
-            context = attachedContext,
-            classLoader = appInfo.className?.let { attachedContext?.classLoader }
-                ?: attachedContext?.classLoader
-                ?: ClassLoader.getSystemClassLoader(),
-            appInfo = appInfo,
-            versionCode = packageVersionCode,
-            moduleNativeLibDir = moduleLibDir,
-            resolveMode = cfg.resolveModeFor(target),
-            requiredCacheResetAtMs = cfg.cacheResetAtMsFor(target),
-            prefsOverride = symbolPrefsOverride,
-            dexKitExecutorOverride = dexKitExecutorOverride,
-            onResolveTrace = onResolveTrace
-        )
+        val defaultClassLoader = appInfo.className?.let { attachedContext?.classLoader }
+            ?: attachedContext?.classLoader
+            ?: ClassLoader.getSystemClassLoader()
+        return createSymbolResolver(defaultClassLoader)
     }
 
     fun createSymbolResolver(classLoader: ClassLoader): SymbolResolver {
@@ -453,8 +445,36 @@ class HookRegistry(
             requiredCacheResetAtMs = cfg.cacheResetAtMsFor(target),
             prefsOverride = symbolPrefsOverride,
             dexKitExecutorOverride = dexKitExecutorOverride,
-            onResolveTrace = onResolveTrace
+            onResolveTrace = onResolveTrace,
+            remoteFastPathBundle = resolveRemoteFastPathBundle()
         )
+    }
+
+    private fun resolveRemoteFastPathBundle(): FastPathTargetBundle? {
+        remoteFastPathBundleOverride?.let { override ->
+            return override.takeIf {
+                it.packageName == target.packageName && it.versionCode == packageVersionCode
+            }
+        }
+        val key = FastPathBundleCodec.remotePrefsKey(target.packageName, packageVersionCode)
+        val remotePrefs = remoteFastPathPrefsOverride
+            ?: runCatching { xposed.getRemotePreferences(ConfigContract.REMOTE_FASTPATH_PREFS_NAME) }.getOrNull()
+        val prefsRaw = runCatching { remotePrefs?.getString(key, null) }.getOrNull()
+        if (!prefsRaw.isNullOrBlank()) {
+            FastPathBundleCodec.decodeTargetBundle(prefsRaw)?.let { decoded ->
+                if (decoded.packageName == target.packageName && decoded.versionCode == packageVersionCode) {
+                    return decoded
+                }
+            }
+        }
+        val fileName = FastPathBundleCodec.bundleFileName(target.packageName, packageVersionCode)
+        val pfd = runCatching { xposed.openRemoteFile(fileName) }.getOrNull() ?: return null
+        val fileRaw = runCatching {
+            ParcelFileDescriptor.AutoCloseInputStream(pfd).bufferedReader(Charsets.UTF_8).use { it.readText() }
+        }.getOrNull() ?: return null
+        return FastPathBundleCodec.decodeTargetBundle(fileRaw)?.takeIf {
+            it.packageName == target.packageName && it.versionCode == packageVersionCode
+        }
     }
 
     fun logInfo(message: String) {

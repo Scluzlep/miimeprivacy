@@ -192,10 +192,14 @@ object BaiduHookPack : ImeHookPack {
                 blockedResult = { false }
             )
 
-            // dj0.y#h(int):boolean & #A(int, boolean):void -> neutralize bit 1839 default-agree bypass.
+            // dj0.y#h(int):boolean & #A(int, boolean):void (7111: dj0.z) -> neutralize bit 1839 default-agree bypass.
             val settingsClass = resolver.resolveClass(
                 cacheKey = "baidu:dj0_y_settings",
-                fastPathCandidates = listOf("dj0.y"),
+                fastPathCandidates = listOf("dj0.y", "dj0.z"),
+                fastPathPredicate = { cls ->
+                    SymbolResolver.findDeclaredMethodOrNull(cls, "h", Int::class.javaPrimitiveType!!)?.returnType == Boolean::class.javaPrimitiveType &&
+                        SymbolResolver.findDeclaredMethodOrNull(cls, "A", Int::class.javaPrimitiveType!!, Boolean::class.javaPrimitiveType!!)?.returnType == Void.TYPE
+                },
                 dexKitFinder = { bridge ->
                     bridge.findClass {
                         matcher {
@@ -425,7 +429,6 @@ object BaiduHookPack : ImeHookPack {
                             }
                             usingStrings("key_server_log")
                             paramCount(1)
-                            returnType("pe1.x")
                         }
                     }.singleOrNull()?.descriptor
                 }
@@ -482,7 +485,11 @@ object BaiduHookPack : ImeHookPack {
         registry.installRuleIfEnabled(oaidRuleId) {
             val wc1Class = resolver.resolveClass(
                 cacheKey = "baidu:wc1_a_class",
-                fastPathCandidates = listOf("wc1.a"),
+                fastPathCandidates = listOf("wc1.a", "xc1.a"),
+                fastPathPredicate = { cls ->
+                    SymbolResolver.findDeclaredMethodOrNull(cls, "a", Context::class.java)?.returnType == String::class.java &&
+                        SymbolResolver.findDeclaredMethodOrNull(cls, "b")?.returnType == Boolean::class.javaPrimitiveType
+                },
                 dexKitFinder = { bridge ->
                     bridge.findClass {
                         matcher {
@@ -551,16 +558,17 @@ object BaiduHookPack : ImeHookPack {
                 resolveResult = resolver.resolveMethod(
                     cacheKey = "baidu:b51_g_oaid",
                     fastPath = { cl ->
-                        val gCls = SymbolResolver.loadClassOrNull("b51.g", cl) ?: return@resolveMethod null
                         val faCls = SymbolResolver.loadClassOrNull("fa.a", cl) ?: return@resolveMethod null
-                        SymbolResolver.findDeclaredMethodOrNull(gCls, "a", Context::class.java, faCls)
+                        findFirstDeclaredMethod(
+                            cl = cl,
+                            candidates = listOf("b51.g" to "a", "c51.g" to "e"),
+                            paramTypes = arrayOf(Context::class.java, faCls),
+                            expectedReturnType = Void.TYPE
+                        )
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
                             matcher {
-                                declaredClass {
-                                    usingStrings("/data/local/su", "/data/local/bin/su")
-                                }
                                 usingStrings("com.android.id.impl.IdProviderImpl", "getOAID")
                                 paramCount(2)
                                 returnType("void")
@@ -866,8 +874,11 @@ object BaiduHookPack : ImeHookPack {
                 resolveResult = resolver.resolveMethod(
                     cacheKey = "baidu:wi0_a_android_id",
                     fastPath = { cl ->
-                        val tk1Cls = SymbolResolver.loadClassOrNull("tk1.c", cl) ?: return@resolveMethod null
-                        wi0Class?.let { SymbolResolver.findDeclaredMethodOrNull(it, "b", tk1Cls) }
+                        val cls = wi0Class ?: return@resolveMethod null
+                        listOf("tk1.c", "uk1.c").firstNotNullOfOrNull { paramName ->
+                            val tk1Cls = SymbolResolver.loadClassOrNull(paramName, cl) ?: return@firstNotNullOfOrNull null
+                            SymbolResolver.findDeclaredMethodOrNull(cls, "b", tk1Cls)
+                        }
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -893,8 +904,11 @@ object BaiduHookPack : ImeHookPack {
                 resolveResult = resolver.resolveMethod(
                     cacheKey = "baidu:wi0_a_mac_bssid",
                     fastPath = { cl ->
-                        val tk1Cls = SymbolResolver.loadClassOrNull("tk1.c", cl) ?: return@resolveMethod null
-                        wi0Class?.let { SymbolResolver.findDeclaredMethodOrNull(it, "d", tk1Cls) }
+                        val cls = wi0Class ?: return@resolveMethod null
+                        listOf("tk1.c", "uk1.c").firstNotNullOfOrNull { paramName ->
+                            val tk1Cls = SymbolResolver.loadClassOrNull(paramName, cl) ?: return@firstNotNullOfOrNull null
+                            SymbolResolver.findDeclaredMethodOrNull(cls, "d", tk1Cls)
+                        }
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -921,8 +935,12 @@ object BaiduHookPack : ImeHookPack {
                 resolveResult = resolver.resolveMethod(
                     cacheKey = "baidu:kq0_c_device_id",
                     fastPath = { cl ->
-                        SymbolResolver.loadClassOrNull("kq0.c", cl)
-                            ?.let { SymbolResolver.findDeclaredMethodOrNull(it, "d", Context::class.java, String::class.java) }
+                        findFirstDeclaredMethod(
+                            cl = cl,
+                            candidates = listOf("kq0.c" to "d", "k01.h" to "c"),
+                            paramTypes = arrayOf(Context::class.java, String::class.java),
+                            expectedReturnType = String::class.java
+                        )
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -998,12 +1016,16 @@ object BaiduHookPack : ImeHookPack {
                 onFailureStatus = HookMatchStatus.DEGRADED
             )
 
-            // dj0.g0#e(String[]) + dj0.p#v sanitization
+            // dj0.g0#e(String[]) (7111: dj0.h0) + dj0.p#v sanitization
             val g0eResult = resolver.resolveMethod(
                 cacheKey = "baidu:dj0_g0_e_device_info",
                 fastPath = { cl ->
-                    SymbolResolver.loadClassOrNull("dj0.g0", cl)
-                        ?.let { SymbolResolver.findDeclaredMethodOrNull(it, "e", Array<String>::class.java) }
+                    findFirstDeclaredMethod(
+                        cl = cl,
+                        candidates = listOf("dj0.g0" to "e", "dj0.h0" to "e"),
+                        paramTypes = arrayOf(Array<String>::class.java),
+                        expectedReturnType = Void.TYPE
+                    )
                 },
                 dexKitFinder = { bridge ->
                     bridge.findMethod {
@@ -1264,8 +1286,12 @@ object BaiduHookPack : ImeHookPack {
                 resolveResult = resolver.resolveMethod(
                     cacheKey = "baidu:p4_a_sappinfos",
                     fastPath = { cl ->
-                        SymbolResolver.loadClassOrNull("p4.a", cl)
-                            ?.let { SymbolResolver.findDeclaredMethodOrNull(it, "F", Context::class.java) }
+                        findFirstDeclaredMethod(
+                            cl = cl,
+                            candidates = listOf("p4.a" to "F", "p4.a" to "A"),
+                            paramTypes = arrayOf(Context::class.java),
+                            expectedReturnType = JSONArray::class.java
+                        )
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -1307,7 +1333,13 @@ object BaiduHookPack : ImeHookPack {
         registry.installRuleIfEnabled(realtimeRuleId) {
             val ayGClass = resolver.resolveClass(
                 cacheKey = "baidu:ay_g_class",
-                fastPathCandidates = listOf("ay.g"),
+                fastPathCandidates = listOf("ay.g", "ay.f"),
+                fastPathPredicate = { cls ->
+                    listOf("e", "f").any { mName ->
+                        SymbolResolver.findDeclaredMethodOrNull(cls, mName, Int::class.javaPrimitiveType!!)
+                            ?.returnType == Boolean::class.javaPrimitiveType
+                    }
+                },
                 dexKitFinder = { bridge ->
                     bridge.findClass {
                         matcher {
@@ -1321,12 +1353,13 @@ object BaiduHookPack : ImeHookPack {
                 registry = registry,
                 ruleId = realtimeRuleId,
                 hookId = "baidu.telemetry.ay_g_e",
-                resolveResult = resolveMethodOnClass(
+                resolveResult = resolveMethodOnClassCandidates(
                     resolver = resolver,
                     cacheKey = "baidu:ay_g_e",
                     clazz = ayGClass,
-                    methodName = "e",
-                    Int::class.javaPrimitiveType!!,
+                    methodNames = listOf("e", "f"),
+                    paramTypes = arrayOf(Int::class.javaPrimitiveType!!),
+                    expectedReturnType = Boolean::class.javaPrimitiveType,
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
                             matcher {
@@ -1349,7 +1382,12 @@ object BaiduHookPack : ImeHookPack {
                 cacheKey = "baidu:ay_g_a",
                 fastPath = { cl ->
                     val bCls = SymbolResolver.loadClassOrNull("gz0.b", cl) ?: return@resolveMethod null
-                    ayGClass?.let { SymbolResolver.findDeclaredMethodOrNull(it, "a", ByteArray::class.java, bCls) }
+                    findFirstMethodOnClass(
+                        clazz = ayGClass,
+                        methodNames = listOf("a", "d"),
+                        paramTypes = arrayOf(ByteArray::class.java, bCls),
+                        expectedReturnType = Void.TYPE
+                    )
                 },
                 dexKitFinder = { bridge ->
                     bridge.findMethod {
@@ -1384,7 +1422,12 @@ object BaiduHookPack : ImeHookPack {
                     val cls = SymbolResolver.loadClassOrNull("com.baidu.stats.impl.StatsUploader", cl)
                         ?: return@resolveMethod null
                     val bCls = SymbolResolver.loadClassOrNull("gz0.b", cl) ?: return@resolveMethod null
-                    SymbolResolver.findDeclaredMethodOrNull(cls, "a", ByteArray::class.java, bCls)
+                    findFirstMethodOnClass(
+                        clazz = cls,
+                        methodNames = listOf("a", "d"),
+                        paramTypes = arrayOf(ByteArray::class.java, bCls),
+                        expectedReturnType = Void.TYPE
+                    )
                 },
                 dexKitFinder = { bridge ->
                     bridge.findMethod {
@@ -1468,8 +1511,10 @@ object BaiduHookPack : ImeHookPack {
                     cacheKey = "baidu:stats_realtime_f",
                     fastPath = { cl ->
                         val cls = realtimeClass ?: return@resolveMethod null
-                        val cbCls = SymbolResolver.loadClassOrNull("sf1.a", cl) ?: return@resolveMethod null
-                        SymbolResolver.findDeclaredMethodOrNull(cls, "f", cbCls)
+                        listOf("sf1.a", "tf1.a").firstNotNullOfOrNull { paramName ->
+                            val cbCls = SymbolResolver.loadClassOrNull(paramName, cl) ?: return@firstNotNullOfOrNull null
+                            SymbolResolver.findDeclaredMethodOrNull(cls, "f", cbCls)
+                        }
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -1478,10 +1523,10 @@ object BaiduHookPack : ImeHookPack {
                                 declaredClass {
                                     usingStrings("ime_stats.stats_impl.realtimedurationreportservice.duration_draft_cache_v1")
                                 }
-                                paramTypes("sf1.a")
+                                paramCount(1)
                                 returnType("void")
                             }
-                        }.singleOrNull()?.descriptor
+                        }.singleOrNull { !it.descriptor.contains("(Lcom/baidu/stats/realtime/a;)V") }?.descriptor
                     }
                 ),
                 shouldBlock = { isPointEnabled(realtimeRuleId) },
@@ -1984,6 +2029,7 @@ object BaiduHookPack : ImeHookPack {
             )
 
             // com.baidu.speech.utils.analysis.AnalysisUpload (slp/upload_monitor speech telemetry)
+            // Note: upload_monitor URL is a static field initializer (not in method const-string); match method strings.
             val speechAnalysisClass = resolver.resolveClass(
                 cacheKey = "baidu:speech_analysis_upload_class",
                 fastPathCandidates = listOf("com.baidu.speech.utils.analysis.AnalysisUpload"),
@@ -1991,7 +2037,7 @@ object BaiduHookPack : ImeHookPack {
                     bridge.findClass {
                         searchPackages("com.baidu.speech.utils.analysis")
                         matcher {
-                            usingStrings("https://upl.baidu.com/slp/upload_monitor?log_sn=")
+                            usingStrings("upload_permission", "debug_permission", "data-collect-version")
                         }
                     }.singleOrNull()?.descriptor
                 }
@@ -2010,7 +2056,7 @@ object BaiduHookPack : ImeHookPack {
                             searchPackages("com.baidu.speech.utils.analysis")
                             matcher {
                                 declaredClass {
-                                    usingStrings("https://upl.baidu.com/slp/upload_monitor?log_sn=")
+                                    usingStrings("upload_permission", "debug_permission", "data-collect-version")
                                 }
                                 name = "checkIsUpload"
                                 paramCount(0)
@@ -2037,7 +2083,7 @@ object BaiduHookPack : ImeHookPack {
                             searchPackages("com.baidu.speech.utils.analysis")
                             matcher {
                                 declaredClass {
-                                    usingStrings("https://upl.baidu.com/slp/upload_monitor?log_sn=")
+                                    usingStrings("upload_permission", "debug_permission", "data-collect-version")
                                 }
                                 name = "getUploadPermission"
                                 paramCount(0)
@@ -2068,7 +2114,7 @@ object BaiduHookPack : ImeHookPack {
                             searchPackages("com.baidu.speech.utils.analysis")
                             matcher {
                                 declaredClass {
-                                    usingStrings("https://upl.baidu.com/slp/upload_monitor?log_sn=")
+                                    usingStrings("upload_permission", "debug_permission", "data-collect-version")
                                 }
                                 name = "dataCallBack"
                                 paramTypes("int", "byte[]", "int", "boolean")
@@ -2219,8 +2265,12 @@ object BaiduHookPack : ImeHookPack {
             val rj0AMethodResult = resolver.resolveMethod(
                 cacheKey = "baidu:rj0_a_b",
                 fastPath = { cl ->
-                    SymbolResolver.loadClassOrNull("rj0.a", cl)
-                        ?.let { SymbolResolver.findDeclaredMethodOrNull(it, "b") }
+                    findFirstDeclaredMethod(
+                        cl = cl,
+                        candidates = listOf("rj0.a" to "b", "rj0.a" to "c"),
+                        paramTypes = emptyArray(),
+                        expectedReturnType = Void.TYPE
+                    )
                 },
                 dexKitFinder = { bridge ->
                     bridge.findMethod {
@@ -2310,8 +2360,10 @@ object BaiduHookPack : ImeHookPack {
                     cacheKey = "baidu:xcrash_b_a",
                     fastPath = { cl ->
                         val bCls = SymbolResolver.loadClassOrNull("xcrash.b", cl) ?: return@resolveMethod null
-                        val fCls = SymbolResolver.loadClassOrNull("zl1.f", cl) ?: return@resolveMethod null
-                        SymbolResolver.findDeclaredMethodOrNull(bCls, "a", Application::class.java, fCls)
+                        listOf("zl1.f", "am1.f").firstNotNullOfOrNull { paramName ->
+                            val fCls = SymbolResolver.loadClassOrNull(paramName, cl) ?: return@firstNotNullOfOrNull null
+                            SymbolResolver.findDeclaredMethodOrNull(bCls, "a", Application::class.java, fCls)
+                        }
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -3033,13 +3085,17 @@ object BaiduHookPack : ImeHookPack {
                 onFailureStatus = HookMatchStatus.DEGRADED
             )
 
-            // c2.d#k(pe1.m): case 26 direct ClipboardManager reader spawned by ff.s#c()
+            // c2.d#k(pe1.m) (7111: h(qe1.m)): case 26 direct ClipboardManager reader spawned by ff.s#c()
             val c2DKMethodResult = resolver.resolveMethod(
                 cacheKey = "baidu:c2_d_k",
                 fastPath = { cl ->
                     val dCls = SymbolResolver.loadClassOrNull("c2.d", cl) ?: return@resolveMethod null
-                    val mCls = SymbolResolver.loadClassOrNull("pe1.m", cl) ?: return@resolveMethod null
-                    SymbolResolver.findDeclaredMethodOrNull(dCls, "k", mCls)
+                    val variants = listOf("k" to "pe1.m", "h" to "qe1.m")
+                    variants.firstNotNullOfOrNull { (methodName, paramName) ->
+                        val mCls = SymbolResolver.loadClassOrNull(paramName, cl) ?: return@firstNotNullOfOrNull null
+                        SymbolResolver.findDeclaredMethodOrNull(dCls, methodName, mCls)
+                            ?.takeIf { it.returnType == Void.TYPE }
+                    }
                 },
                 dexKitFinder = { bridge ->
                     bridge.findMethod {
@@ -3560,8 +3616,12 @@ object BaiduHookPack : ImeHookPack {
                 resolveResult = resolver.resolveMethod(
                     cacheKey = "baidu:wg0_b_u",
                     fastPath = { cl ->
-                        SymbolResolver.loadClassOrNull("wg0.b", cl)
-                            ?.let { SymbolResolver.findDeclaredMethodOrNull(it, "u", ContextWrapper::class.java) }
+                        findFirstDeclaredMethod(
+                            cl = cl,
+                            candidates = listOf("wg0.b" to "u", "dh0.o" to "D"),
+                            paramTypes = arrayOf(ContextWrapper::class.java),
+                            expectedReturnType = CharSequence::class.java
+                        )
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -3601,10 +3661,14 @@ object BaiduHookPack : ImeHookPack {
                 resolveResult = resolver.resolveMethod(
                     cacheKey = "baidu:wg0_b_b",
                     fastPath = { cl ->
-                        val wg0Cls = SymbolResolver.loadClassOrNull("wg0.b", cl) ?: return@resolveMethod null
                         val imeCls = SymbolResolver.loadClassOrNull("com.baidu.input_mi.ImeService", cl)
                             ?: return@resolveMethod null
-                        SymbolResolver.findDeclaredMethodOrNull(wg0Cls, "B", imeCls)
+                        findFirstDeclaredMethod(
+                            cl = cl,
+                            candidates = listOf("wg0.b" to "B", "dh0.o" to "K"),
+                            paramTypes = arrayOf(imeCls),
+                            expectedReturnType = Void.TYPE
+                        )
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -3794,8 +3858,12 @@ object BaiduHookPack : ImeHookPack {
                 resolveResult = resolver.resolveMethod(
                     cacheKey = "baidu:v6_i_contacts_j",
                     fastPath = { cl ->
-                        SymbolResolver.loadClassOrNull("v6.i", cl)
-                            ?.let { SymbolResolver.findDeclaredMethodOrNull(it, "j", Context::class.java) }
+                        findFirstDeclaredMethod(
+                            cl = cl,
+                            candidates = listOf("v6.i" to "j", "td0.e" to "b"),
+                            paramTypes = arrayOf(Context::class.java),
+                            expectedReturnType = java.util.HashMap::class.java
+                        )
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -3824,8 +3892,12 @@ object BaiduHookPack : ImeHookPack {
                 methodResult = resolver.resolveMethod(
                     cacheKey = "baidu:rj0_b_b",
                     fastPath = { cl ->
-                        SymbolResolver.loadClassOrNull("rj0.b", cl)
-                            ?.let { SymbolResolver.findDeclaredMethodOrNull(it, "b") }
+                        findFirstDeclaredMethod(
+                            cl = cl,
+                            candidates = listOf("rj0.b" to "b", "rj0.b" to "c"),
+                            paramTypes = emptyArray(),
+                            expectedReturnType = Void.TYPE
+                        )
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -3912,9 +3984,13 @@ object BaiduHookPack : ImeHookPack {
                 resolveResult = resolver.resolveMethod(
                     cacheKey = "baidu:l11_b_f1",
                     fastPath = { cl ->
-                        val l11bClass = SymbolResolver.loadClassOrNull("l11.b", cl) ?: return@resolveMethod null
                         val zg0eClass = SymbolResolver.loadClassOrNull("zg0.e", cl) ?: return@resolveMethod null
-                        SymbolResolver.findDeclaredMethodOrNull(l11bClass, "f1", zg0eClass)
+                        findFirstDeclaredMethod(
+                            cl = cl,
+                            candidates = listOf("l11.b" to "f1", "l11.c" to "G"),
+                            paramTypes = arrayOf(zg0eClass),
+                            expectedReturnType = Void.TYPE
+                        )
                     },
                     dexKitFinder = { bridge ->
                         bridge.findMethod {
@@ -5953,6 +6029,31 @@ object BaiduHookPack : ImeHookPack {
     private fun readPrivacyAgreed(privacyAgreedMethod: Method?): Boolean =
         runCatching { privacyAgreedMethod?.invoke(null) as? Boolean }.getOrNull() ?: false
 
+    private fun findFirstMethodOnClass(
+        clazz: Class<*>?,
+        methodNames: List<String>,
+        paramTypes: Array<Class<*>>,
+        expectedReturnType: Class<*>? = null
+    ): Method? {
+        clazz ?: return null
+        return methodNames.firstNotNullOfOrNull { name ->
+            SymbolResolver.findDeclaredMethodOrNull(clazz, name, *paramTypes)
+                ?.takeIf { expectedReturnType == null || it.returnType == expectedReturnType }
+        }
+    }
+
+    private fun findFirstDeclaredMethod(
+        cl: ClassLoader,
+        candidates: List<Pair<String, String>>,
+        paramTypes: Array<Class<*>>,
+        expectedReturnType: Class<*>? = null
+    ): Method? = candidates.firstNotNullOfOrNull { (className, methodName) ->
+        SymbolResolver.loadClassOrNull(className, cl)?.let { cls ->
+            SymbolResolver.findDeclaredMethodOrNull(cls, methodName, *paramTypes)
+                ?.takeIf { expectedReturnType == null || it.returnType == expectedReturnType }
+        }
+    }
+
     private fun resolveMethodOnClass(
         resolver: SymbolResolver,
         cacheKey: String,
@@ -5965,6 +6066,23 @@ object BaiduHookPack : ImeHookPack {
             cacheKey = cacheKey,
             fastPath = { _ ->
                 clazz?.let { SymbolResolver.findDeclaredMethodOrNull(it, methodName, *paramTypes) }
+            },
+            dexKitFinder = dexKitFinder
+        )
+
+    private fun resolveMethodOnClassCandidates(
+        resolver: SymbolResolver,
+        cacheKey: String,
+        clazz: Class<*>?,
+        methodNames: List<String>,
+        paramTypes: Array<Class<*>>,
+        expectedReturnType: Class<*>? = null,
+        dexKitFinder: ((DexKitExecutor) -> String?)? = null
+    ): ResolveResult<Method> =
+        resolver.resolveMethod(
+            cacheKey = cacheKey,
+            fastPath = { _ ->
+                findFirstMethodOnClass(clazz, methodNames, paramTypes, expectedReturnType)
             },
             dexKitFinder = dexKitFinder
         )
