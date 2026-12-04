@@ -6,6 +6,7 @@ import android.content.pm.ApplicationInfo
 import android.os.ParcelFileDescriptor
 import android.util.Log
 import com.scluzlep.miimeprivacy.config.ConfigContract
+import com.scluzlep.miimeprivacy.config.SymbolResolveMode
 import com.scluzlep.miimeprivacy.model.HookMatchStatus
 import com.scluzlep.miimeprivacy.model.HookRuleCatalog
 import com.scluzlep.miimeprivacy.model.HookRuleReport
@@ -33,7 +34,9 @@ class HookRegistry(
     internal val symbolPrefsOverride: SharedPreferences? = null,
     internal val onResolveTrace: ((SymbolResolutionTrace) -> Unit)? = null,
     internal val remoteFastPathPrefsOverride: SharedPreferences? = null,
-    internal val remoteFastPathBundleOverride: FastPathTargetBundle? = null
+    internal val remoteFastPathBundleOverride: FastPathTargetBundle? = null,
+    internal val skipHookRegistration: Boolean = false,
+    internal val resolveModeOverride: SymbolResolveMode? = null
 ) {
     private val activeHandles = linkedMapOf<String, XposedInterface.HookHandle>()
     private val ruleReports = ConcurrentHashMap<String, HookRuleReport>()
@@ -58,6 +61,7 @@ class HookRegistry(
         priority: Int = XposedInterface.PRIORITY_DEFAULT,
         hooker: XposedInterface.Hooker
     ): XposedInterface.HookHandle? {
+        if (skipHookRegistration) return null
         activeHandles[hookId]?.let { return it }
         val oldHandle = oldById?.remove(hookId)
         val handle = if (oldHandle != null) {
@@ -434,19 +438,26 @@ class HookRegistry(
 
     fun createSymbolResolver(classLoader: ClassLoader): SymbolResolver {
         val moduleLibDir = runCatching { xposed.moduleApplicationInfo.nativeLibraryDir }.getOrNull()
-        val cfg = ConfigBridge.current
+        val cfg = ConfigBridge.activeConfig
+        val effectiveMode = resolveModeOverride ?: cfg.resolveModeFor(target)
+        val effectiveResetMs = if (skipHookRegistration) 0L else cfg.cacheResetAtMsFor(target)
+        val remoteBundle = if (skipHookRegistration && effectiveMode == SymbolResolveMode.DYNAMIC) {
+            null
+        } else {
+            resolveRemoteFastPathBundle()
+        }
         return SymbolResolver(
             context = attachedContext,
             classLoader = classLoader,
             appInfo = appInfo,
             versionCode = packageVersionCode,
             moduleNativeLibDir = moduleLibDir,
-            resolveMode = cfg.resolveModeFor(target),
-            requiredCacheResetAtMs = cfg.cacheResetAtMsFor(target),
+            resolveMode = effectiveMode,
+            requiredCacheResetAtMs = effectiveResetMs,
             prefsOverride = symbolPrefsOverride,
             dexKitExecutorOverride = dexKitExecutorOverride,
             onResolveTrace = onResolveTrace,
-            remoteFastPathBundle = resolveRemoteFastPathBundle()
+            remoteFastPathBundle = remoteBundle
         )
     }
 

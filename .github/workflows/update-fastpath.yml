@@ -1,21 +1,7 @@
-name: Update FastPath Bundles
+name: Sync Maintained FastPath Bundles
 
 on:
   workflow_dispatch:
-    inputs:
-      apk_urls:
-        description: "Whitespace or comma-separated HTTPS APK download URLs for target IMEs"
-        required: false
-        default: ""
-      apk_dir:
-        description: "Optional runner-local directory containing already staged *.apk files"
-        required: false
-        default: ""
-      preserve_existing_manifest:
-        description: "Merge newly exported targets into existing fastpath-latest manifest"
-        type: boolean
-        required: false
-        default: true
 
 permissions:
   contents: write
@@ -25,168 +11,75 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  export-and-publish:
+  publish-fastpath:
     runs-on: ubuntu-latest
-    env:
-      GRADLE_USER_HOME: ${{ github.workspace }}/.gradle-cache
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: "21"
-
-      - name: Set up Android SDK build-tools
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK platforms;android-36 & build-tools
-        run: sdkmanager "platforms;android-36" "build-tools;35.0.0"
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          gradle-version: "9.7.0"
-          cache-read-only: false
-
-      - name: Acquire target APKs (pluggable stage)
-        id: acquire
+      - name: Validate checked-in FastPath bundles and checksums
         shell: bash
         run: |
           set -euo pipefail
-          STAGE_DIR="$RUNNER_TEMP/fastpath_apks"
-          mkdir -p "$STAGE_DIR"
+          python3 - <<'PY'
+          import hashlib, json, pathlib
 
-          RAW_URLS="${{ github.event.inputs.apk_urls }}"
-          if [[ -n "${RAW_URLS// /}" ]]; then
-            idx=0
-            for raw_url in $(printf '%s' "$RAW_URLS" | tr ',' ' '); do
-              [[ -z "$raw_url" ]] && continue
-              if [[ "$raw_url" != https://* ]]; then
-                echo "::error::Only HTTPS APK URLs are accepted: $raw_url"
-                exit 1
-              fi
-              idx=$((idx + 1))
-              out_apk="$STAGE_DIR/input_${idx}.apk"
-              echo "Downloading $raw_url -> $out_apk"
-              curl -fsSL --retry 3 --max-time 180 -o "$out_apk" "$raw_url"
-            done
-          fi
+          fp_dir = pathlib.Path("fastpath")
+          assert fp_dir.is_dir(), "Missing fastpath/ directory"
+          manifest_path = fp_dir / "fastpath-manifest.json"
+          sums_path = fp_dir / "SHA256SUMS.txt"
+          assert manifest_path.is_file(), "Missing fastpath/fastpath-manifest.json"
+          assert sums_path.is_file(), "Missing fastpath/SHA256SUMS.txt"
 
-          INPUT_DIR="${{ github.event.inputs.apk_dir }}"
-          if [[ -n "$INPUT_DIR" && -d "$INPUT_DIR" ]]; then
-            find "$INPUT_DIR" -maxdepth 2 -type f -name '*.apk' -exec cp -f {} "$STAGE_DIR"/ \;
-          fi
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          assert manifest.get("schemaVersion") == 1, f"Unsupported manifest schemaVersion: {manifest.get('schemaVersion')}"
+          targets = manifest.get("targets") or []
+          assert targets, "Manifest targets list is empty"
 
-          APK_COUNT="$(find "$STAGE_DIR" -maxdepth 1 -type f -name '*.apk' | wc -l | tr -d ' ')"
-          if [[ "$APK_COUNT" == "0" ]]; then
-            echo "::error::No APKs provided via apk_urls or apk_dir. Automated scraper hook can be plugged into this step."
-            exit 1
-          fi
+          sums = {}
+          for line in sums_path.read_text(encoding="utf-8").splitlines():
+              parts = line.strip().split()
+              if len(parts) >= 2:
+                  sums[parts[1].lstrip("*")] = parts[0].lower()
 
-          BUILD_TOOLS="$(find "$ANDROID_HOME/build-tools" -mindepth 1 -maxdepth 1 -type d | sort -V | tail -n 1)"
-          TARGETS_JSON="$RUNNER_TEMP/targets.json"
-          python3 - "$STAGE_DIR" "$BUILD_TOOLS/aapt2" "$TARGETS_JSON" <<'PY'
-          import json, pathlib, re, subprocess, sys
+          for target in targets:
+              fname = target["fileName"]
+              fpath = fp_dir / fname
+              assert fpath.is_file(), f"Missing bundle file referenced in manifest: {fpath}"
+              digest = hashlib.sha256(fpath.read_bytes()).hexdigest()
+              assert digest == target["sha256"].lower(), f"Manifest SHA-256 mismatch for {fname}"
+              assert sums.get(fname) == digest, f"SHA256SUMS.txt mismatch for {fname}"
+              bundle = json.loads(fpath.read_text(encoding="utf-8"))
+              assert bundle.get("schemaVersion") == 1
+              assert bundle.get("packageName") == target["packageName"]
+              assert bundle.get("versionCode") == target["versionCode"]
+              assert bundle.get("entries"), f"Empty entries in {fname}"
 
-          stage_dir = pathlib.Path(sys.argv[1])
-          aapt2 = sys.argv[2]
-          out_json = pathlib.Path(sys.argv[3])
-          allowed_pkgs = {
-              "com.sohu.inputmethod.sogou.xiaomi",
-              "com.baidu.input_mi",
-              "com.xiaomi.type",
-          }
-          items = []
-          for apk in sorted(stage_dir.glob("*.apk")):
-              badging = subprocess.check_output(
-                  [aapt2, "dump", "badging", str(apk)],
-                  text=True,
-                  encoding="utf-8",
-                  errors="replace",
-              )
-              first_line = badging.splitlines()[0] if badging else ""
-              pkg_m = re.search(r"name='([^']+)'", first_line)
-              vc_m = re.search(r"versionCode='(\d+)'", first_line)
-              vn_m = re.search(r"versionName='([^']*)'", first_line)
-              assert pkg_m and vc_m, f"Failed to parse badging for {apk}: {first_line}"
-              pkg = pkg_m.group(1)
-              assert pkg in allowed_pkgs, f"Unsupported APK package {pkg} in {apk.name}"
-              items.append({
-                  "packageName": pkg,
-                  "versionCode": int(vc_m.group(1)),
-                  "versionName": vn_m.group(1) if vn_m else "",
-                  "apkPath": str(apk.resolve()),
-              })
-          out_json.write_text(json.dumps(items, indent=2), encoding="utf-8")
-          print(f"Prepared {len(items)} APK specs for FastPath export.")
+          manifest_digest = hashlib.sha256(manifest_path.read_bytes()).hexdigest()
+          assert sums.get("fastpath-manifest.json") == manifest_digest, "SHA256SUMS.txt mismatch for fastpath-manifest.json"
+          print(f"Validated {len(targets)} maintained FastPath bundles successfully.")
           PY
 
-          echo "targets_json=$TARGETS_JSON" >> "$GITHUB_OUTPUT"
-
-      - name: Pull existing fastpath-latest bundles (if preserving manifest)
-        id: prev
+      - name: Publish maintained FastPath assets to rolling release fastpath-latest
         env:
           GH_TOKEN: ${{ github.token }}
         shell: bash
         run: |
           set -euo pipefail
-          OUT_DIR="$RUNNER_TEMP/fastpath_dist"
-          MANIFEST_PATH="$RUNNER_TEMP/existing_manifest.json"
-          mkdir -p "$OUT_DIR"
-
-          if [[ "${{ github.event.inputs.preserve_existing_manifest }}" == "true" ]]; then
-            if gh release view fastpath-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
-              gh release download fastpath-latest \
-                --repo "$GITHUB_REPOSITORY" \
-                --dir "$OUT_DIR" \
-                --pattern "fastpath-*.json" \
-                --clobber || true
-              if [[ -f "$OUT_DIR/fastpath-manifest.json" ]]; then
-                cp "$OUT_DIR/fastpath-manifest.json" "$MANIFEST_PATH"
-              fi
-            fi
-          fi
-          echo "out_dir=$OUT_DIR" >> "$GITHUB_OUTPUT"
-          echo "existing_manifest=$MANIFEST_PATH" >> "$GITHUB_OUTPUT"
-
-      - name: Export validated FastPath bundles (DYNAMIC DexKit mode)
-        run: |
-          gradle :app:testDebugUnitTest \
-            --tests "com.scluzlep.miimeprivacy.xposed.FastPathBundleExporterTest.exportFastPathBundlesIfRequested" \
-            --rerun-tasks \
-            -Dmiime.exportFastPath=true \
-            -Dmiime.targetsJson="${{ steps.acquire.outputs.targets_json }}" \
-            -Dmiime.outDir="${{ steps.prev.outputs.out_dir }}" \
-            -Dmiime.existingManifest="${{ steps.prev.outputs.existing_manifest }}" \
-            --stacktrace --no-daemon
-
-      - name: Publish rolling release fastpath-latest
-        env:
-          GH_TOKEN: ${{ github.token }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          OUT_DIR="${{ steps.prev.outputs.out_dir }}"
-          test -s "$OUT_DIR/fastpath-manifest.json"
-          test -s "$OUT_DIR/SHA256SUMS.txt"
-
           FILES=()
-          for f in "$OUT_DIR"/fastpath-*.json "$OUT_DIR"/SHA256SUMS.txt; do
+          for f in fastpath/fastpath-*.json fastpath/SHA256SUMS.txt; do
             [[ -f "$f" ]] && FILES+=("$f")
           done
 
           cat > "$RUNNER_TEMP/fastpath_notes.md" <<EOF
-          ## FastPath Rolling Symbol Bundles (`fastpath-latest`)
+          ## FastPath Maintained Symbol Bundles (`fastpath-latest`)
 
-          Generated in `SymbolResolveMode.DYNAMIC` via `RealApkDexSimulationHarness` (zero `MISS` / zero `STRUCTURAL_FALLBACK`).
+          Verified manually maintained FastPath descriptor bundles from \`fastpath/\`.
 
           ### Checksums
           \`\`\`text
-          $(cat "$OUT_DIR/SHA256SUMS.txt")
+          $(cat fastpath/SHA256SUMS.txt)
           \`\`\`
           EOF
 

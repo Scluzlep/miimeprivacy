@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": 1796349731312,
+  "targets": [
+    {
+      "fileName": "fastpath-com.baidu.input_mi-7108.json",
+      "entryCount": 239,
+      "sha256": "4522b3a3b97b2b4f9465dad7451ab248749dd260a7ab4f280abe01cdf6358fc8",
+      "generatedAt": 1796349731312,
+      "packageName": "com.baidu.input_mi",
+      "versionName": "10.6.125.158",
+      "versionCode": 7108
+    },
+    {
+      "fileName": "fastpath-com.baidu.input_mi-7111.json",
+      "entryCount": 239,
+      "sha256": "b13b96eaec64a966d1aaa63bd0c54b4f54d6879b0f8b54441860a81cd2a3b30e",
+      "generatedAt": 1796349731312,
+      "packageName": "com.baidu.input_mi",
+      "versionName": "10.6.125.171",
+      "versionCode": 7111
+    },
+    {
+      "fileName": "fastpath-com.sohu.inputmethod.sogou.xiaomi-20160.json",
+      "entryCount": 243,
+      "sha256": "9b534f159162f42cf56d15d55406dff6b6ed1efe19e08e366c3f8fc264191ea3",
+      "generatedAt": 1796349731312,
+      "packageName": "com.sohu.inputmethod.sogou.xiaomi",
+      "versionName": "10.32.21.202609081832",
+      "versionCode": 20160
+    },
+    {
+      "fileName": "fastpath-com.xiaomi.type-21363.json",
+      "entryCount": 230,
+      "sha256": "fc14fb2c300f4e81f7a9be824e824eca48eb1454f116c429bda09ec7d9576027",
+      "generatedAt": 1796349731312,
+      "packageName": "com.xiaomi.type",
+      "versionName": "0.2.1363.60772063",
+      "versionCode": 21363
+    },
+    {
+      "fileName": "fastpath-com.xiaomi.type-21448.json",
+      "entryCount": 230,
+      "sha256": "81e025752e239aa29fa06c1804ecdf6dfc97c1b6db1c39884c0655b93601d921",
+      "generatedAt": 1796349731312,
+      "packageName": "com.xiaomi.type",
+      "versionName": "0.2.1448.5cf769fe",
+      "versionCode": 21448
+    }
+  ]
+}

@@ -514,12 +514,29 @@ fun SettingsTab(
                         fontWeight = FontWeight.Medium,
                         color = colors.onSurfaceContainer
                     )
-                    val remoteListText = if (upd.installedRemoteFastPath.isEmpty()) {
-                        "本地未载入云端规则包（将使用内置 FastPath 或 DexKit）"
-                    } else {
-                        upd.installedRemoteFastPath.joinToString("\n") { bundle ->
-                            val targetName = ImeTarget.fromPackage(bundle.packageName)?.displayName ?: bundle.packageName
-                            "• $targetName (${bundle.versionCode})：${bundle.entries.size} 项符号"
+                    val remoteListText = buildString {
+                        val cards = state.imeCards.filter { it.installedInfo.installed }
+                        if (cards.isEmpty()) {
+                            append("未检测到已安装的目标输入法")
+                        } else {
+                            cards.forEachIndexed { idx, card ->
+                                if (idx > 0) append('\n')
+                                val vc = card.installedInfo.versionCode
+                                val ext = upd.installedRemoteFastPath.firstOrNull {
+                                    it.packageName == card.target.packageName && it.versionCode == vc
+                                }
+                                val tag = when {
+                                    ext != null && ext.origin == com.scluzlep.miimeprivacy.xposed.FastPathBundleCodec.ORIGIN_LOCAL_PREWARM ->
+                                        "本机预热 (${ext.entries.size} 项)"
+                                    ext != null ->
+                                        "云端规则 (${ext.entries.size} 项)"
+                                    card.installedInfo.isBaselineVersion ->
+                                        "内置规则已支持"
+                                    else ->
+                                        "未覆盖此版本（可拉取云端或本机预热）"
+                                }
+                                append("• ${card.target.displayName} ($vc)：$tag")
+                            }
                         }
                     }
                     Text(
@@ -534,21 +551,43 @@ fun SettingsTab(
                     ) {
                         Button(
                             onClick = { controller.syncRemoteFastPathBundles() },
-                            enabled = !upd.isSyncingFastPath,
+                            enabled = !upd.isSyncingFastPath && !upd.isAnalyzingLocalApks,
                             modifier = Modifier.weight(1f),
                             colors = ButtonDefaults.buttonColorsPrimary()
                         ) {
                             Text(
-                                text = if (upd.isSyncingFastPath) "同步中…" else "拉取匹配规则包",
+                                text = if (upd.isSyncingFastPath) "同步中…" else "拉取云端规则",
                                 fontSize = 13.sp,
                                 fontWeight = FontWeight.Medium,
                                 color = colors.onPrimary
                             )
                         }
-                        if (upd.installedRemoteFastPath.isNotEmpty()) {
+                        Button(
+                            onClick = { controller.analyzeLocalApksForFastPath(onlyUnmatched = false) },
+                            enabled = !upd.isSyncingFastPath && !upd.isAnalyzingLocalApks,
+                            modifier = Modifier.weight(1f),
+                            colors = ButtonDefaults.buttonColors(
+                                color = colors.secondaryContainer,
+                                contentColor = colors.onSecondaryContainer
+                            )
+                        ) {
+                            Text(
+                                text = if (upd.isAnalyzingLocalApks) "本机分析中…" else "本机分析预热",
+                                fontSize = 13.sp,
+                                fontWeight = FontWeight.Medium,
+                                color = colors.onSecondaryContainer
+                            )
+                        }
+                    }
+
+                    if (upd.installedRemoteFastPath.isNotEmpty()) {
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
                             Button(
-                                onClick = { controller.clearRemoteFastPathBundles() },
-                                enabled = !upd.isSyncingFastPath,
+                                onClick = { controller.exportInstalledFastPathBundles(context) },
+                                enabled = !upd.isSyncingFastPath && !upd.isAnalyzingLocalApks,
                                 modifier = Modifier.weight(1f),
                                 colors = ButtonDefaults.buttonColors(
                                     color = colors.secondaryContainer,
@@ -556,7 +595,23 @@ fun SettingsTab(
                                 )
                             ) {
                                 Text(
-                                    text = "清除云端规则",
+                                    text = "导出规则 JSON",
+                                    fontSize = 13.sp,
+                                    fontWeight = FontWeight.Medium,
+                                    color = colors.onSecondaryContainer
+                                )
+                            }
+                            Button(
+                                onClick = { controller.clearRemoteFastPathBundles() },
+                                enabled = !upd.isSyncingFastPath && !upd.isAnalyzingLocalApks,
+                                modifier = Modifier.weight(1f),
+                                colors = ButtonDefaults.buttonColors(
+                                    color = colors.secondaryContainer,
+                                    contentColor = colors.onSecondaryContainer
+                                )
+                            ) {
+                                Text(
+                                    text = "清除扩展规则",
                                     fontSize = 13.sp,
                                     fontWeight = FontWeight.Medium,
                                     color = colors.onSecondaryContainer

@@ -1,8 +1,13 @@
 package com.scluzlep.miimeprivacy.ui.viewmodel
 
+import android.content.ClipData
+import android.content.ClipboardManager
 import android.content.Context
+import android.content.Intent
 import android.content.pm.PackageManager
+import android.net.Uri
 import android.os.Build
+import androidx.core.content.FileProvider
 import com.scluzlep.miimeprivacy.bridge.ServiceUiState
 import com.scluzlep.miimeprivacy.bridge.XposedServiceManager
 import com.scluzlep.miimeprivacy.config.CloudOverride
@@ -20,7 +25,10 @@ import com.scluzlep.miimeprivacy.model.ImeTarget
 import com.scluzlep.miimeprivacy.model.RuleCategory
 import com.scluzlep.miimeprivacy.update.AppReleaseInfo
 import com.scluzlep.miimeprivacy.update.AppUpdateManager
+import com.scluzlep.miimeprivacy.xposed.FastPathBundleCodec
 import com.scluzlep.miimeprivacy.xposed.FastPathTargetBundle
+import com.scluzlep.miimeprivacy.xposed.LocalAnalysisReport
+import com.scluzlep.miimeprivacy.xposed.LocalApkFastPathAnalyzer
 import io.github.libxposed.service.HookedTarget
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -237,7 +245,9 @@ data class UpdateUiState(
     val hasAppUpdate: Boolean = false,
     val appUpdateMessage: String = "",
     val isSyncingFastPath: Boolean = false,
+    val isAnalyzingLocalApks: Boolean = false,
     val fastPathMessage: String = "",
+    val localAnalysisReports: List<LocalAnalysisReport> = emptyList(),
     val installedRemoteFastPath: List<FastPathTargetBundle> = emptyList()
 )
 
@@ -562,6 +572,7 @@ class PrivacyUiController private constructor(
     )
 
     private val ioScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val attemptedAutoPrewarmVersions = java.util.Collections.synchronizedSet(mutableSetOf<Pair<String, Long>>())
 
     private val _selectedTab = MutableStateFlow(MainTab.OVERVIEW)
     val selectedTab: StateFlow<MainTab> = _selectedTab.asStateFlow()
@@ -688,6 +699,19 @@ class PrivacyUiController private constructor(
             result[target] = queryPackageInfo(pm, target)
         }
         _installedImes.value = result
+        maybeAutoPrewarmMissingFastPath(result)
+    }
+
+    private fun maybeAutoPrewarmMissingFastPath(installed: Map<ImeTarget, InstalledImeInfo>) {
+        if (appContext == null || _updateState.value.isAnalyzingLocalApks) return
+        val existingBundles = XposedServiceManager.installedRemoteFastPath.value
+        val needsPrewarm = installed.values.filter { info ->
+            LocalApkFastPathAnalyzer.needsLocalFastPathPrewarm(info, existingBundles) &&
+                attemptedAutoPrewarmVersions.add(info.target.packageName to info.versionCode)
+        }
+        if (needsPrewarm.isNotEmpty()) {
+            analyzeLocalApksForFastPath(onlyUnmatched = true)
+        }
     }
 
     fun requestScopeForAll() {
@@ -968,11 +992,134 @@ class PrivacyUiController private constructor(
         val removed = XposedServiceManager.clearRemoteFastPathBundles()
         _updateState.value = _updateState.value.copy(
             fastPathMessage = if (removed > 0) {
-                "已清除 $removed 份云端 FastPath 规则包，将回退内置规则或 DexKit"
+                "已清除 $removed 份扩展 FastPath 规则包，将回退内置规则或 DexKit"
             } else {
-                "本地暂无已下载的云端 FastPath 规则包"
+                "本地暂无已载入的云端/预热 FastPath 规则包"
             }
         )
+    }
+
+    fun analyzeLocalApksForFastPath(onlyUnmatched: Boolean = false) {
+        val ctx = appContext
+        if (ctx == null) {
+            _updateState.value = _updateState.value.copy(
+                fastPathMessage = "缺少应用上下文，无法读取本地输入法 APK"
+            )
+            return
+        }
+        if (_updateState.value.isAnalyzingLocalApks || _updateState.value.isSyncingFastPath) return
+        refreshInstalledImesInternalOnly()
+        val existingBundles = XposedServiceManager.installedRemoteFastPath.value
+        val targetsToAnalyze = _installedImes.value.values.filter { info ->
+            info.installed && info.versionCode > 0L &&
+                (!onlyUnmatched || LocalApkFastPathAnalyzer.needsLocalFastPathPrewarm(info, existingBundles))
+        }
+        if (targetsToAnalyze.isEmpty()) {
+            _updateState.value = _updateState.value.copy(
+                fastPathMessage = if (onlyUnmatched) {
+                    "已安装的输入法均已有内置基线或扩展 FastPath 规则覆盖"
+                } else {
+                    "当前未检测到已安装的目标输入法"
+                }
+            )
+            return
+        }
+        _updateState.value = _updateState.value.copy(
+            isAnalyzingLocalApks = true,
+            fastPathMessage = "正在本机分析 ${targetsToAnalyze.joinToString("、") { it.target.displayName }} base.apk…"
+        )
+        ioScope.launch {
+            val reports = mutableListOf<LocalAnalysisReport>()
+            val errors = mutableListOf<String>()
+            val bundlesToSave = mutableListOf<FastPathTargetBundle>()
+            for (info in targetsToAnalyze) {
+                attemptedAutoPrewarmVersions.add(info.target.packageName to info.versionCode)
+                LocalApkFastPathAnalyzer.analyzeInstalledTarget(ctx, info.target)
+                    .onSuccess { report ->
+                        reports.add(report)
+                        report.bundle?.let { bundlesToSave.add(it) }
+                    }
+                    .onFailure { err ->
+                        errors.add("${info.target.displayName}: ${err.message ?: err.javaClass.simpleName}")
+                    }
+            }
+            if (bundlesToSave.isNotEmpty()) {
+                XposedServiceManager.saveRemoteFastPathBundles(bundlesToSave)
+            }
+            val summaryLines = buildList {
+                reports.forEach { add(it.formatSummary()) }
+                errors.forEach { add("分析失败：$it") }
+            }
+            _updateState.value = _updateState.value.copy(
+                isAnalyzingLocalApks = false,
+                localAnalysisReports = reports,
+                fastPathMessage = summaryLines.joinToString("\n").ifBlank { "本机 FastPath 分析完成" }
+            )
+        }
+    }
+
+    fun exportInstalledFastPathBundles(context: Context) {
+        val bundles = XposedServiceManager.installedRemoteFastPath.value
+        if (bundles.isEmpty()) {
+            _updateState.value = _updateState.value.copy(
+                fastPathMessage = "暂无可导出的规则包；请先点击“本机分析预热”生成当前输入法的 FastPath JSON"
+            )
+            return
+        }
+        val appCtx = context.applicationContext ?: context
+        val exportedFiles = mutableListOf<java.io.File>()
+        for (bundle in bundles) {
+            LocalApkFastPathAnalyzer.exportBundleToAppStorage(appCtx, bundle)
+                .onSuccess { exportedFiles.add(it) }
+                .onFailure { err ->
+                    _updateState.value = _updateState.value.copy(
+                        fastPathMessage = "导出失败：${err.message ?: err.javaClass.simpleName}"
+                    )
+                    return
+                }
+        }
+        val clipboard = appCtx.getSystemService(Context.CLIPBOARD_SERVICE) as? ClipboardManager
+        val firstJson = bundles.last().copy(origin = FastPathBundleCodec.ORIGIN_REMOTE).toJson()
+        clipboard?.setPrimaryClip(ClipData.newPlainText("fastpath_bundle", firstJson))
+
+        val uris = exportedFiles.mapNotNull { file ->
+            runCatching {
+                FileProvider.getUriForFile(appCtx, "${appCtx.packageName}.archiveprovider", file)
+            }.getOrNull()
+        }
+        if (uris.isNotEmpty()) {
+            val shareIntent = if (uris.size == 1) {
+                Intent(Intent.ACTION_SEND).apply {
+                    type = "application/json"
+                    putExtra(Intent.EXTRA_STREAM, uris.first())
+                    putExtra(Intent.EXTRA_SUBJECT, exportedFiles.first().name)
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+            } else {
+                Intent(Intent.ACTION_SEND_MULTIPLE).apply {
+                    type = "application/json"
+                    putParcelableArrayListExtra(Intent.EXTRA_STREAM, ArrayList<Uri>(uris))
+                    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                }
+            }
+            val chooser = Intent.createChooser(shareIntent, "分享 FastPath 规则包 JSON").apply {
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+            }
+            runCatching { context.startActivity(chooser) }
+        }
+        val fileNames = exportedFiles.joinToString("、") { it.name }
+        _updateState.value = _updateState.value.copy(
+            fastPathMessage = "已保存并复制规则包（含 $fileNames），可直接提交至仓库 fastpath/ 目录"
+        )
+    }
+
+    private fun refreshInstalledImesInternalOnly() {
+        val pm = appContext?.packageManager ?: return
+        val result = linkedMapOf<ImeTarget, InstalledImeInfo>()
+        for (target in ImeTarget.entries) {
+            result[target] = queryPackageInfo(pm, target)
+        }
+        _installedImes.value = result
     }
 
     @Suppress("DEPRECATION")

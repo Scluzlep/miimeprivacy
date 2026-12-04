@@ -1,0 +1,1204 @@
+{
+  "entries": [
+    {
+      "cacheKey": "baidu:ay_g_class",
+      "kind": "class",
+      "descriptor": "Lay/f;"
+    },
+    {
+      "cacheKey": "baidu:bds_core_jni_interface",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/speech/core/BDSCoreJniInterface;"
+    },
+    {
+      "cacheKey": "baidu:bds_http_request_maker",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/speech/core/BDSHttpRequestMaker;"
+    },
+    {
+      "cacheKey": "baidu:bds_message_class",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/speech/core/BDSMessage;"
+    },
+    {
+      "cacheKey": "baidu:behavior_uploader",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/ubc/BehaviorUploader;"
+    },
+    {
+      "cacheKey": "baidu:bl_c_class",
+      "kind": "class",
+      "descriptor": "Lbl/c;"
+    },
+    {
+      "cacheKey": "baidu:business_product_cls",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/business/Product;"
+    },
+    {
+      "cacheKey": "baidu:cloud_info",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudInfo;"
+    },
+    {
+      "cacheKey": "baidu:connect_net_utils",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/android/util/connect/NetWorkUtils;"
+    },
+    {
+      "cacheKey": "baidu:cyberplayer_dp_uploader",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;"
+    },
+    {
+      "cacheKey": "baidu:cyberplayer_ubc_uploader",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/cyberplayer/sdk/statistics/UbcSessionUploader;"
+    },
+    {
+      "cacheKey": "baidu:device_id_legacy_cls",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/android/common/util/DeviceId;"
+    },
+    {
+      "cacheKey": "baidu:devices_net_utils",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;"
+    },
+    {
+      "cacheKey": "baidu:dj0_y_settings",
+      "kind": "class",
+      "descriptor": "Ldj0/z;"
+    },
+    {
+      "cacheKey": "baidu:fg_w_class",
+      "kind": "class",
+      "descriptor": "Lfg/w;"
+    },
+    {
+      "cacheKey": "baidu:helios_q9_b_class",
+      "kind": "class",
+      "descriptor": "Lq9/b;"
+    },
+    {
+      "cacheKey": "baidu:http_dns_cache",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/webkit/internal/daemon/HttpDnsCache;"
+    },
+    {
+      "cacheKey": "baidu:http_dns_cache_host",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/webkit/internal/daemon/HttpDnsCacheForHost;"
+    },
+    {
+      "cacheKey": "baidu:ime_env_callback",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/input/ime/newcore/ImeEnvCallback;"
+    },
+    {
+      "cacheKey": "baidu:ipt_core_interface",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/iptcore/IptCoreInterface;"
+    },
+    {
+      "cacheKey": "baidu:mobstat_log_sender",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/mobstat/LogSender;"
+    },
+    {
+      "cacheKey": "baidu:mobstat_v_class",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/mobstat/v;"
+    },
+    {
+      "cacheKey": "baidu:ocr_http_request_maker",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/speech/ocr/OcrHttpRequestMaker;"
+    },
+    {
+      "cacheKey": "baidu:ph0_e_class",
+      "kind": "class",
+      "descriptor": "Lph0/e;"
+    },
+    {
+      "cacheKey": "baidu:sapi_js_pasteboard",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/sapi2/SapiJsInterpreters$AddressManageGetPasteboard;"
+    },
+    {
+      "cacheKey": "baidu:sapi_js_sms_clip",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/sapi2/SapiJsInterpreters$ActionGetSmsCheckCodeFromClip;"
+    },
+    {
+      "cacheKey": "baidu:session_monitor_engine",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/webkit/internal/monitor/SessionMonitorEngine;"
+    },
+    {
+      "cacheKey": "baidu:simeji_upload_helper",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/simeji/dictionary/session/helper/UploadHelper;"
+    },
+    {
+      "cacheKey": "baidu:sofire_ac_f",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/sofire/ac/F;"
+    },
+    {
+      "cacheKey": "baidu:sofire_rp_report",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/sofire/rp/Report;"
+    },
+    {
+      "cacheKey": "baidu:speech_analysis_interceptor_cls",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;"
+    },
+    {
+      "cacheKey": "baidu:speech_analysis_upload_class",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/speech/utils/analysis/AnalysisUpload;"
+    },
+    {
+      "cacheKey": "baidu:stats_realtime_a",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/stats/realtime/a;"
+    },
+    {
+      "cacheKey": "baidu:t40_b_class",
+      "kind": "class",
+      "descriptor": "Lt40/b;"
+    },
+    {
+      "cacheKey": "baidu:talos_bridge_manager",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/talos/core/bridge/TalosBridgeManager;"
+    },
+    {
+      "cacheKey": "baidu:talos_location_module",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/talos/core/modules/location/LocationModule;"
+    },
+    {
+      "cacheKey": "baidu:talos_param_array",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/talos/core/data/ParamArray;"
+    },
+    {
+      "cacheKey": "baidu:turbonet_builder",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/turbonet/net/TurbonetEngine$Builder;"
+    },
+    {
+      "cacheKey": "baidu:turbonet_config",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/turbonet/net/TurbonetConfig;"
+    },
+    {
+      "cacheKey": "baidu:voice_trace_class",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/input/ime/voicerecognize/voicetrace/a;"
+    },
+    {
+      "cacheKey": "baidu:wc1_a_class",
+      "kind": "class",
+      "descriptor": "Lxc1/a;"
+    },
+    {
+      "cacheKey": "baidu:web_settings_global_blink",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/webkit/internal/blink/WebSettingsGlobalBlink;"
+    },
+    {
+      "cacheKey": "baidu:wenxin_uploader",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/input/aicard/impl/uploader/a;"
+    },
+    {
+      "cacheKey": "baidu:wi0_a_class",
+      "kind": "class",
+      "descriptor": "Lwi0/a;"
+    },
+    {
+      "cacheKey": "baidu:zeus_crash_handler",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/webkit/sdk/dumper/ZeusCrashHandler;"
+    },
+    {
+      "cacheKey": "baidu:zeus_log_uploader_cls",
+      "kind": "class",
+      "descriptor": "Lcom/baidu/zeus/jsr/statistics/LogUploader;"
+    },
+    {
+      "cacheKey": "baidu:aicard_impl_m1",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/aicard/impl/b;->M1(Z)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:ay_g_a",
+      "kind": "executable",
+      "descriptor": "Lay/f;->d([BLgz0/b;)V"
+    },
+    {
+      "cacheKey": "baidu:ay_g_e",
+      "kind": "executable",
+      "descriptor": "Lay/f;->f(I)Z"
+    },
+    {
+      "cacheKey": "baidu:b51_g_oaid",
+      "kind": "executable",
+      "descriptor": "Lc51/g;->e(Landroid/content/Context;Lfa/a;)V"
+    },
+    {
+      "cacheKey": "baidu:b7_c_w",
+      "kind": "executable",
+      "descriptor": "Lb7/c;->w(IIIILjava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:bds_core_post_message",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/core/BDSCoreJniInterface;->postMessage(Lcom/baidu/speech/core/BDSMessage;)I"
+    },
+    {
+      "cacheKey": "baidu:bds_core_post_native",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/core/BDSCoreJniInterface;->Post(Lcom/baidu/speech/core/BDSMessage;Ljava/lang/String;)I"
+    },
+    {
+      "cacheKey": "baidu:bds_http_make_request",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/core/BDSHttpRequestMaker;->makeRequest(Ljava/lang/String;[B[Ljava/lang/String;FI)Lcom/baidu/speech/core/BDSHTTPResponse;"
+    },
+    {
+      "cacheKey": "baidu:bds_http_send_data",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/core/BDSHttpRequestMaker;->sendData([BZ)I"
+    },
+    {
+      "cacheKey": "baidu:bds_http_setup_connection",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/core/BDSHttpRequestMaker;->setupConnection(Ljava/lang/String;[Ljava/lang/String;FIZ)I"
+    },
+    {
+      "cacheKey": "baidu:bl_c_k1",
+      "kind": "executable",
+      "descriptor": "Lbl/c;->K1()Lcom/baidu/input/inspiration_corpus/api/XiaoMiClipData;"
+    },
+    {
+      "cacheKey": "baidu:business_product_p",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/business/Product;->p(Landroid/content/Context;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:c2_d_k",
+      "kind": "executable",
+      "descriptor": "Lc2/d;->h(Lqe1/m;)V"
+    },
+    {
+      "cacheKey": "baidu:c9_f_crash_init",
+      "kind": "executable",
+      "descriptor": "Lc9/f;->a()V"
+    },
+    {
+      "cacheKey": "baidu:c9_i_crash_upload",
+      "kind": "executable",
+      "descriptor": "Lc9/i;->U(Ljava/lang/String;Z)V"
+    },
+    {
+      "cacheKey": "baidu:ch0_b_token_upload",
+      "kind": "executable",
+      "descriptor": "Lch0/b;->b()V"
+    },
+    {
+      "cacheKey": "baidu:clipboard_db_insert_j1",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/clipboard/datamanager/clipboard/a;->J1(Ljava/lang/String;Z)Lpj/a;"
+    },
+    {
+      "cacheKey": "baidu:clipboard_db_insert_y1",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/clipboard/datamanager/clipboard/a;->Y1(Ljava/util/List;Z)Ljava/util/List;"
+    },
+    {
+      "cacheKey": "baidu:clipboard_global_listener",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/clipboard/b;->onPrimaryClipChanged()V"
+    },
+    {
+      "cacheKey": "baidu:clipboard_manager_j",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/clipboard/manager/a;->j()Z"
+    },
+    {
+      "cacheKey": "baidu:cloud_info_city",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudInfo;->get_city()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:cloud_info_editor_id",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudInfo;->getEditorId()I"
+    },
+    {
+      "cacheKey": "baidu:cloud_info_getSugPackageInfo",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudInfo;->getSugPackageInfo()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:cloud_info_get_aid",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudInfo;->get_aid()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:cloud_info_get_app_name",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudInfo;->get_app_name()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:cloud_info_get_cuid",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudInfo;->get_cuid()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:cloud_info_get_oid",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudInfo;->get_oid()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:cloud_info_json_buf",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudInfo;->get_json_buf()[B"
+    },
+    {
+      "cacheKey": "baidu:cloud_log_pkg_name",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/cloudinput/CloudLog;->get_pkg_name()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:connect_net_bssid",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/connect/NetWorkUtils;->getBSSID(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:connect_net_getIPAddress",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/connect/NetWorkUtils;->getIPAddress(Landroid/content/Context;)I"
+    },
+    {
+      "cacheKey": "baidu:connect_net_getNetworkId",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/connect/NetWorkUtils;->getNetworkId(Landroid/content/Context;)I"
+    },
+    {
+      "cacheKey": "baidu:connect_net_getWifiInfo",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/connect/NetWorkUtils;->getWifiInfo(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:connect_net_getWifiName",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/connect/NetWorkUtils;->getWifiName(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:contacts_utils_query",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/util/ContactsUtils;->getContactsByContent(ILjava/lang/String;)Ljava/util/List;"
+    },
+    {
+      "cacheKey": "baidu:cyber_dp_lib_init",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;->uploadLibInitSession(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:cyber_dp_upload2",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;->upload(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:cyber_dp_upload3",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/cyberplayer/sdk/statistics/DpSessionDatasUploader;->upload(Ljava/lang/String;Ljava/lang/String;I)V"
+    },
+    {
+      "cacheKey": "baidu:cyber_ubc_str2",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/cyberplayer/sdk/statistics/UbcSessionUploader;->upload(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:cyber_ubc_str3",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/cyberplayer/sdk/statistics/UbcSessionUploader;->upload(Ljava/lang/String;Ljava/lang/String;I)V"
+    },
+    {
+      "cacheKey": "baidu:device_id_getCUID",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/common/util/DeviceId;->getCUID(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:device_id_getDeviceID",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/common/util/DeviceId;->getDeviceID(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getBSSID_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getBSSID()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getBSSID_ctx",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getBSSID(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getIPAddress_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getIPAddress()I"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getIPAddress_ctx",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getIPAddress(Landroid/content/Context;)I"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getMacAddress_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getMacAddress()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getMacAddress_ctx",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getMacAddress(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getNetworkId_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getNetworkId()I"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getNetworkId_ctx",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getNetworkId(Landroid/content/Context;)I"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getWifiInfo_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiInfo()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getWifiInfo_ctx",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiInfo(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getWifiName_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiName()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:devices_net_getWifiName_ctx",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/android/util/devices/NetWorkUtils;->getWifiName(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:dj0_g0_e_device_info",
+      "kind": "executable",
+      "descriptor": "Ldj0/h0;->e([Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:dj0_l_o",
+      "kind": "executable",
+      "descriptor": "Ldj0/l;->o()V"
+    },
+    {
+      "cacheKey": "baidu:dj0_y_A",
+      "kind": "executable",
+      "descriptor": "Ldj0/z;->A(IZ)V"
+    },
+    {
+      "cacheKey": "baidu:dj0_y_h",
+      "kind": "executable",
+      "descriptor": "Ldj0/z;->h(I)Z"
+    },
+    {
+      "cacheKey": "baidu:ff_s_clipboard_b",
+      "kind": "executable",
+      "descriptor": "Lff/s;->b()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:fg_w_b",
+      "kind": "executable",
+      "descriptor": "Lfg/w;->b(Lx6/a;)Lio/reactivex/Observable;"
+    },
+    {
+      "cacheKey": "baidu:fg_w_c",
+      "kind": "executable",
+      "descriptor": "Lfg/w;->c(Lkh0/j;)Lqe1/x;"
+    },
+    {
+      "cacheKey": "baidu:helios_fa_m_a",
+      "kind": "executable",
+      "descriptor": "Lfa/m;->a(Landroid/content/Context;Lfa/a;)V"
+    },
+    {
+      "cacheKey": "baidu:helios_ga_b_a",
+      "kind": "executable",
+      "descriptor": "Lga/b;->a(Landroid/content/Context;Lfa/a;)V"
+    },
+    {
+      "cacheKey": "baidu:helios_ga_d_a",
+      "kind": "executable",
+      "descriptor": "Lga/d;->a(Landroid/content/Context;Lfa/a;)V"
+    },
+    {
+      "cacheKey": "baidu:helios_ha_b_b",
+      "kind": "executable",
+      "descriptor": "Lha/b;->b()V"
+    },
+    {
+      "cacheKey": "baidu:helios_n9_c_b",
+      "kind": "executable",
+      "descriptor": "Ln9/c;->b(Ln9/e;)V"
+    },
+    {
+      "cacheKey": "baidu:helios_q9_b_o",
+      "kind": "executable",
+      "descriptor": "Lq9/b;->O(Ln7/a;)V"
+    },
+    {
+      "cacheKey": "baidu:helios_q9_b_s",
+      "kind": "executable",
+      "descriptor": "Lq9/b;->S(Landroid/os/Bundle;Ljava/lang/String;)Lys0/a;"
+    },
+    {
+      "cacheKey": "baidu:httpdns_blink_enabled",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/internal/blink/WebSettingsGlobalBlink;->getHttpDnsUpdateEnabled()Z"
+    },
+    {
+      "cacheKey": "baidu:httpdns_host_update",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/internal/daemon/HttpDnsCacheForHost;->tryToUpdateHttpDnsCacheHost(Ljava/lang/String;Z)V"
+    },
+    {
+      "cacheKey": "baidu:httpdns_restore_last_cache",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/internal/daemon/HttpDnsCache;->restoreLastCacheFromCfg()V"
+    },
+    {
+      "cacheKey": "baidu:httpdns_tryToUpdateHttpDnsCache",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/internal/daemon/HttpDnsCache;->tryToUpdateHttpDnsCache(Landroid/content/Context;)V"
+    },
+    {
+      "cacheKey": "baidu:httpdns_tryToUpdateHttpDnsCacheStaticIP",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/internal/daemon/HttpDnsCache;->tryToUpdateHttpDnsCacheStaticIP(Landroid/content/Context;)V"
+    },
+    {
+      "cacheKey": "baidu:httpdns_turbonet_builder",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/turbonet/net/TurbonetEngine$Builder;->enableBaiduDns(Z)Lcom/baidu/turbonet/net/TurbonetEngine$Builder;"
+    },
+    {
+      "cacheKey": "baidu:httpdns_turbonet_builder_apply_config",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/turbonet/net/TurbonetEngine$Builder;->applyBaiduConfiguration(Ljava/lang/String;)Lcom/baidu/turbonet/net/TurbonetEngine$Builder;"
+    },
+    {
+      "cacheKey": "baidu:httpdns_turbonet_builder_bce",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/turbonet/net/TurbonetEngine$Builder;->enableBceHttpDns(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Lcom/baidu/turbonet/net/TurbonetEngine$Builder;"
+    },
+    {
+      "cacheKey": "baidu:httpdns_turbonet_builder_bce_backup",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/turbonet/net/TurbonetEngine$Builder;->enableBceHttpDnsBackupIP(Z)Lcom/baidu/turbonet/net/TurbonetEngine$Builder;"
+    },
+    {
+      "cacheKey": "baidu:httpdns_turbonet_builder_bdns_backup",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/turbonet/net/TurbonetEngine$Builder;->addBdnsBackupHosts(Ljava/lang/String;)Lcom/baidu/turbonet/net/TurbonetEngine$Builder;"
+    },
+    {
+      "cacheKey": "baidu:httpdns_turbonet_config",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/turbonet/net/TurbonetConfig;->enableBaiduDns(Z)V"
+    },
+    {
+      "cacheKey": "baidu:ime_common_param_upload",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/util/ImeCommonParam;->uploadIdentifiers(Landroid/content/Context;)V"
+    },
+    {
+      "cacheKey": "baidu:ime_env_allow_cloud_ad_show",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->isAllowCloudAdShow()Z"
+    },
+    {
+      "cacheKey": "baidu:ime_env_find_app",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->findApp([Lcom/baidu/iptcore/info/IptAppMsgInfo;)I"
+    },
+    {
+      "cacheKey": "baidu:ime_env_getEditAfterCursor",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->getEditAfterCursor(I)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:ime_env_getEditBeforeCursor",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->getEditBeforeCursor(I)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:ime_env_getEditSelection",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->getEditSelection(I)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:ime_env_getEditTextDialogue",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->getEditTextDialogue(I)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:ime_env_has_install_app",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->hasInstallApp(Ljava/lang/String;)Z"
+    },
+    {
+      "cacheKey": "baidu:input_b_device_info",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/b;->b()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:ipt_cloud_stream_send",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/iptcore/net/IptCloudStream;->send(I[BI)I"
+    },
+    {
+      "cacheKey": "baidu:iptcore_request_url_resource",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/newcore/ImeEnvCallback;->requestUrlResource([Ljava/lang/String;JI)Z"
+    },
+    {
+      "cacheKey": "baidu:iptcore_send_location_event",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/iptcore/IptCoreInterface;->sendLocationEvent(FF)V"
+    },
+    {
+      "cacheKey": "baidu:iptcore_set_upl_data_address",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/iptcore/IptCoreInterface;->setUplDataAddress(Ljava/lang/String;I)V"
+    },
+    {
+      "cacheKey": "baidu:iptcore_user_trace_write",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/iptcore/IptCoreInterface;->userTraceWrite(II[B)V"
+    },
+    {
+      "cacheKey": "baidu:iptcore_user_voice_input_log",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/iptcore/IptCoreInterface;->userVoiceInputLog(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:js_a_h",
+      "kind": "executable",
+      "descriptor": "Ljs/a;->h()V"
+    },
+    {
+      "cacheKey": "baidu:ju_a_k0",
+      "kind": "executable",
+      "descriptor": "Lju/a;->k0()V"
+    },
+    {
+      "cacheKey": "baidu:kq0_c_device_id",
+      "kind": "executable",
+      "descriptor": "Lk01/h;->c(Landroid/content/Context;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:l11_b_f1",
+      "kind": "executable",
+      "descriptor": "Ll11/c;->G(Lzg0/e;)V"
+    },
+    {
+      "cacheKey": "baidu:location_get_current_position",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/talos/core/modules/location/LocationModule;->getCurrentPosition(Lcom/baidu/talos/core/data/ParamMap;Lxz0/a;Lxz0/a;)V"
+    },
+    {
+      "cacheKey": "baidu:location_start_observing",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/talos/core/modules/location/LocationModule;->startObserving(Lcom/baidu/talos/core/data/ParamMap;)V"
+    },
+    {
+      "cacheKey": "baidu:mh_v_js_inject",
+      "kind": "executable",
+      "descriptor": "Lmh/v;->onPageFinished(Lcom/baidu/browser/sailor/BdSailorWebView;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:mobstat_save_log_data",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/mobstat/LogSender;->saveLogData(Landroid/content/Context;Ljava/lang/String;Z)V"
+    },
+    {
+      "cacheKey": "baidu:mobstat_v_h",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/mobstat/v;->h(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:mobstat_v_i",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/mobstat/v;->i(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:mobstat_v_k",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/mobstat/v;->k(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:ocr_make_request",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/ocr/OcrHttpRequestMaker;->makeRequest(Ljava/lang/String;[B[Ljava/lang/String;FI)Lcom/baidu/speech/ocr/BDSHTTPResponse;"
+    },
+    {
+      "cacheKey": "baidu:oj0_c_contacts",
+      "kind": "executable",
+      "descriptor": "Loj0/c;->a()V"
+    },
+    {
+      "cacheKey": "baidu:p4_a_sappinfos",
+      "kind": "executable",
+      "descriptor": "Lp4/a;->A(Landroid/content/Context;)Lorg/json/JSONArray;"
+    },
+    {
+      "cacheKey": "baidu:ph0_e_c",
+      "kind": "executable",
+      "descriptor": "Lph0/e;->c(Lkh0/j;)Lqe1/x;"
+    },
+    {
+      "cacheKey": "baidu:ph0_e_h",
+      "kind": "executable",
+      "descriptor": "Lph0/e;->h(Lkh0/j;)Lio/reactivex/internal/operators/single/a;"
+    },
+    {
+      "cacheKey": "baidu:ph0_e_n",
+      "kind": "executable",
+      "descriptor": "Lph0/e;->n(Lorg/json/JSONObject;)V"
+    },
+    {
+      "cacheKey": "baidu:pl_impl_a_load",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/pl/impl/a;->a(Loi0/g;)V"
+    },
+    {
+      "cacheKey": "baidu:privacy_agreed_2439",
+      "kind": "executable",
+      "descriptor": "Le20/g;->a()Z"
+    },
+    {
+      "cacheKey": "baidu:q30_d_on_change",
+      "kind": "executable",
+      "descriptor": "Lq30/d;->onChange(ZLandroid/net/Uri;)V"
+    },
+    {
+      "cacheKey": "baidu:q30_e_o",
+      "kind": "executable",
+      "descriptor": "Lq30/e;->o()Z"
+    },
+    {
+      "cacheKey": "baidu:q30_f_run",
+      "kind": "executable",
+      "descriptor": "Lq30/f;->run()V"
+    },
+    {
+      "cacheKey": "baidu:rh0_a_ad_notif",
+      "kind": "executable",
+      "descriptor": "Lrh0/a;->a()V"
+    },
+    {
+      "cacheKey": "baidu:rj0_a_b",
+      "kind": "executable",
+      "descriptor": "Lrj0/a;->c()V"
+    },
+    {
+      "cacheKey": "baidu:rj0_b_b",
+      "kind": "executable",
+      "descriptor": "Lrj0/b;->c()V"
+    },
+    {
+      "cacheKey": "baidu:sapi_js_pasteboard_interpret",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sapi2/SapiJsInterpreters$AddressManageGetPasteboard;->interpret(Lcom/baidu/sapi2/SapiWebView$Command;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:sapi_js_sms_clip_interpret",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sapi2/SapiJsInterpreters$ActionGetSmsCheckCodeFromClip;->interpret(Lcom/baidu/sapi2/SapiWebView$Command;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:simeji_check_if_upload",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/simeji/dictionary/session/helper/UploadHelper;->checkIfUpload()V"
+    },
+    {
+      "cacheKey": "baidu:sj0_a_b",
+      "kind": "executable",
+      "descriptor": "Lsj0/a;->b()Z"
+    },
+    {
+      "cacheKey": "baidu:sofire_f_gom",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/ac/F;->gom(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:sofire_f_gzd",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/ac/F;->gzd(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:sofire_f_rf",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/ac/F;->rf(Landroid/content/Context;)V"
+    },
+    {
+      "cacheKey": "baidu:sofire_fr_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/rp/Report;->fr()V"
+    },
+    {
+      "cacheKey": "baidu:sofire_i_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/rp/Report;->i(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:sofire_n_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/rp/Report;->n()V"
+    },
+    {
+      "cacheKey": "baidu:sofire_r_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/rp/Report;->r(Z)V"
+    },
+    {
+      "cacheKey": "baidu:sofire_s_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/rp/Report;->s(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:sofire_s_1",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/rp/Report;->s(Ljava/lang/String;Z)V"
+    },
+    {
+      "cacheKey": "baidu:sofire_sr_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/rp/Report;->sr(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:sofire_w_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/sofire/rp/Report;->w(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:speech_analysis_check_is_upload",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->checkIsUpload()Z"
+    },
+    {
+      "cacheKey": "baidu:speech_analysis_data_callback",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->dataCallBack(I[BIZ)I"
+    },
+    {
+      "cacheKey": "baidu:speech_analysis_get_upload_permission",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/utils/analysis/AnalysisUpload;->getUploadPermission()Z"
+    },
+    {
+      "cacheKey": "baidu:speech_interceptor_init_asr",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;->initLocalAsrWpData(Ljava/lang/String;IZZZZZ)V"
+    },
+    {
+      "cacheKey": "baidu:speech_interceptor_set_callback",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;->setCallBack()V"
+    },
+    {
+      "cacheKey": "baidu:speech_interceptor_write_local",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/utils/analysis/AnalysisInterceptor;->writeLocalFile(Ljava/lang/String;II)V"
+    },
+    {
+      "cacheKey": "baidu:stats_realtime_c",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/stats/realtime/a;->c(Ljava/lang/String;JLcom/baidu/stats/realtime/PagePVSourceEnum;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:stats_realtime_f",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/stats/realtime/a;->f(Ltf1/a;)V"
+    },
+    {
+      "cacheKey": "baidu:stats_uploader_a",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/stats/impl/StatsUploader;->d([BLgz0/b;)V"
+    },
+    {
+      "cacheKey": "baidu:t40_b_a",
+      "kind": "executable",
+      "descriptor": "Lt40/b;->a()Ljava/util/HashMap;"
+    },
+    {
+      "cacheKey": "baidu:t40_b_d",
+      "kind": "executable",
+      "descriptor": "Lt40/b;->d(Llp0/c;Z)V"
+    },
+    {
+      "cacheKey": "baidu:talos_call_js_function",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/talos/core/bridge/TalosBridgeManager;->callJSFunction(Ljava/lang/String;Ljava/lang/String;Lcom/baidu/talos/core/data/ParamArray;)V"
+    },
+    {
+      "cacheKey": "baidu:talos_clipboard_get_string",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/talos/core/modules/clipboard/ClipboardModule;->getString(Lxz0/c;)V"
+    },
+    {
+      "cacheKey": "baidu:tls_bds_request_maker",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/core/BDSHttpRequestMaker$1;->verify(Ljava/lang/String;Ljavax/net/ssl/SSLSession;)Z"
+    },
+    {
+      "cacheKey": "baidu:tls_ocr_request_maker",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/speech/ocr/OcrHttpRequestMaker$1;->verify(Ljava/lang/String;Ljavax/net/ssl/SSLSession;)Z"
+    },
+    {
+      "cacheKey": "baidu:tls_t6_a_verify",
+      "kind": "executable",
+      "descriptor": "Lt6/a;->verify(Ljava/lang/String;Ljavax/net/ssl/SSLSession;)Z"
+    },
+    {
+      "cacheKey": "baidu:tn0_e_is_privacy_agreed",
+      "kind": "executable",
+      "descriptor": "Ltn0/e;->isPrivacyAgreed()Z"
+    },
+    {
+      "cacheKey": "baidu:turbonet_wifi_ssid",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/turbonet/net/NetworkChangeNotifierAutoDetect$WifiManagerDelegate;->getWifiSSID()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:ubc_helper_is_agree_privacy",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/ubc/UBCHelper;->isAgreePrivacy()Z"
+    },
+    {
+      "cacheKey": "baidu:ubc_obUploadDataRequest_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/ubc/BehaviorUploader;->obUploadDataRequest(Ljava/lang/String;[BLjava/util/Map;)Lcom/baidu/ubc/UBCResponseWrapper;"
+    },
+    {
+      "cacheKey": "baidu:ubc_obUploadDataRequest_1",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/ubc/BehaviorUploader;->obUploadDataRequest(Ljava/lang/String;Ljava/io/InputStream;Ljava/util/Map;)Lcom/baidu/ubc/UBCResponseWrapper;"
+    },
+    {
+      "cacheKey": "baidu:ubc_uploadDataRequest_0",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/ubc/BehaviorUploader;->uploadDataRequest(Ljava/lang/String;[BLjava/util/Map;)Lcom/baidu/ubc/UBCResponseWrapper;"
+    },
+    {
+      "cacheKey": "baidu:ubc_uploadDataRequest_1",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/ubc/BehaviorUploader;->uploadDataRequest(Ljava/lang/String;Ljava/io/InputStream;Ljava/util/Map;)Lcom/baidu/ubc/UBCResponseWrapper;"
+    },
+    {
+      "cacheKey": "baidu:v6_i_contacts_j",
+      "kind": "executable",
+      "descriptor": "Ltd0/e;->b(Landroid/content/Context;)Ljava/util/HashMap;"
+    },
+    {
+      "cacheKey": "baidu:v9_a_run",
+      "kind": "executable",
+      "descriptor": "Lv9/a;->run()V"
+    },
+    {
+      "cacheKey": "baidu:voice_trace_b",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/voicerecognize/voicetrace/a;->b(ILjava/lang/String;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V"
+    },
+    {
+      "cacheKey": "baidu:voice_trace_context",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/voicerecognize/voicetrace/a;->c(Ljava/lang/String;Ljava/lang/CharSequence;Ljava/lang/CharSequence;)V"
+    },
+    {
+      "cacheKey": "baidu:voice_trace_upload",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/ime/voicerecognize/voicetrace/a;->d(Lcom/baidu/input/ime/voicerecognize/voicetrace/TraceBean;)V"
+    },
+    {
+      "cacheKey": "baidu:wc1_a_oaid",
+      "kind": "executable",
+      "descriptor": "Lxc1/a;->a(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:wc1_a_supported",
+      "kind": "executable",
+      "descriptor": "Lxc1/a;->b()Z"
+    },
+    {
+      "cacheKey": "baidu:webkit_recordImmediately",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/internal/monitor/SessionMonitorEngine;->recordImmediately(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:webkit_uploadRealTimeDataToUBCForJSR",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/internal/monitor/SessionMonitorEngine;->uploadRealTimeDataToUBCForJSR(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:wenxin_context_210",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/aicard/impl/uploader/b;->b(Z)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:wenxin_uploader_g",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/aicard/impl/uploader/a;->g(Lpg/b;)V"
+    },
+    {
+      "cacheKey": "baidu:wenxin_uploader_h",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/input/aicard/impl/uploader/a;->h(Lpg/b;)V"
+    },
+    {
+      "cacheKey": "baidu:wg0_b_b",
+      "kind": "executable",
+      "descriptor": "Ldh0/o;->K(Lcom/baidu/input_mi/ImeService;)V"
+    },
+    {
+      "cacheKey": "baidu:wg0_b_u",
+      "kind": "executable",
+      "descriptor": "Ldh0/o;->D(Landroid/content/ContextWrapper;)Ljava/lang/CharSequence;"
+    },
+    {
+      "cacheKey": "baidu:wi0_a_android_id",
+      "kind": "executable",
+      "descriptor": "Lwi0/a;->b(Luk1/c;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "baidu:wi0_a_mac_bssid",
+      "kind": "executable",
+      "descriptor": "Lwi0/a;->d(Luk1/c;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "baidu:x00_b_c",
+      "kind": "executable",
+      "descriptor": "Lx00/b;->c()Z"
+    },
+    {
+      "cacheKey": "baidu:xcrash_b_a",
+      "kind": "executable",
+      "descriptor": "Lxcrash/b;->a(Landroid/app/Application;Lam1/f;)V"
+    },
+    {
+      "cacheKey": "baidu:zd_e_location",
+      "kind": "executable",
+      "descriptor": "Lzd/e;->n(Ljava/lang/String;)Landroid/location/Location;"
+    },
+    {
+      "cacheKey": "baidu:zeus_crash_init",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/sdk/dumper/ZeusCrashHandler;->init()V"
+    },
+    {
+      "cacheKey": "baidu:zeus_crash_log_ex",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/sdk/dumper/ZeusCrashHandler;->logException(Ljava/lang/Throwable;)V"
+    },
+    {
+      "cacheKey": "baidu:zeus_crash_upload_log",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/webkit/sdk/dumper/ZeusCrashHandler$ZeusCrashHandlerClient;->onUploadLogFile(Ljava/io/File;)V"
+    },
+    {
+      "cacheKey": "baidu:zeus_log_uploader_native_set",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/zeus/jsr/statistics/LogUploader;->nativeSetStatisticsTransmission()V"
+    },
+    {
+      "cacheKey": "baidu:zeus_log_uploader_upload",
+      "kind": "executable",
+      "descriptor": "Lcom/baidu/zeus/jsr/statistics/LogUploader;->uploadRealTimeData(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "baidu:bl_c_context_field",
+      "kind": "field",
+      "descriptor": "Ly7/a;->a:Landroid/content/ContextWrapper;"
+    },
+    {
+      "cacheKey": "baidu:c2_d_selector",
+      "kind": "field",
+      "descriptor": "Lc2/d;->a:I"
+    },
+    {
+      "cacheKey": "baidu:dj0_l_privacy_input_mode",
+      "kind": "field",
+      "descriptor": "Ldj0/l;->I1:Z"
+    },
+    {
+      "cacheKey": "baidu:dj0_p_device_info_field",
+      "kind": "field",
+      "descriptor": "Ldj0/p;->v:Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "baidu:fg_w_selector",
+      "kind": "field",
+      "descriptor": "Lfg/w;->a:I"
+    },
+    {
+      "cacheKey": "baidu:js_a_emitter_field",
+      "kind": "field",
+      "descriptor": "Ljs/a;->b:Lqe1/m;"
+    },
+    {
+      "cacheKey": "baidu:mh_v_selector",
+      "kind": "field",
+      "descriptor": "Lmh/v;->a:I"
+    },
+    {
+      "cacheKey": "baidu:ph0_e_selector",
+      "kind": "field",
+      "descriptor": "Lph0/e;->a:I"
+    },
+    {
+      "cacheKey": "baidu:rj0_a_selector",
+      "kind": "field",
+      "descriptor": "Lrj0/a;->d:I"
+    },
+    {
+      "cacheKey": "baidu:rj0_b_selector",
+      "kind": "field",
+      "descriptor": "Lrj0/b;->d:I"
+    },
+    {
+      "cacheKey": "baidu:sj0_a_selector",
+      "kind": "field",
+      "descriptor": "Lsj0/a;->b:I"
+    },
+    {
+      "cacheKey": "baidu:voice_trace_bean_field",
+      "kind": "field",
+      "descriptor": "Lcom/baidu/input/ime/voicerecognize/voicetrace/a;->d:Lcom/baidu/input/ime/voicerecognize/voicetrace/TraceBean;"
+    }
+  ],
+  "schemaVersion": 1,
+  "generatedAt": 1796349731312,
+  "packageName": "com.baidu.input_mi",
+  "versionName": "10.6.125.171",
+  "versionCode": 7111
+}

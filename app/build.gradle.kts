@@ -67,7 +67,7 @@ android {
     testOptions {
         unitTests.isReturnDefaultValues = true
         unitTests.all {
-            it.maxHeapSize = "2048m"
+            it.maxHeapSize = "3072m"
             System.getProperties().forEach { (k, v) ->
                 val key = k.toString()
                 if (key.startsWith("miime.")) {

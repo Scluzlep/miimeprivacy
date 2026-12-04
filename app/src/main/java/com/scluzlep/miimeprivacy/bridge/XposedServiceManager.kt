@@ -3,6 +3,7 @@ package com.scluzlep.miimeprivacy.bridge
 import android.content.ComponentName
 import android.content.Context
 import android.content.SharedPreferences
+import android.os.ParcelFileDescriptor
 import android.service.quicksettings.TileService
 import com.scluzlep.miimeprivacy.config.ConfigContract
 import com.scluzlep.miimeprivacy.config.PrivacyConfig
@@ -103,7 +104,9 @@ object XposedServiceManager {
                 }
                 remoteFastPathPrefs = fpPrefs
                 if (fpPrefs != null) {
-                    syncMirrorFastPathToRemoteLocked(fpPrefs)
+                    syncMirrorFastPathToRemoteLocked(fpPrefs, service)
+                } else {
+                    syncMirrorFastPathToRemoteFiles(service, readFastPathBundles(fastPathMirrorPrefs))
                 }
                 if (rPrefs != null) {
                     val remote = runCatching { PrivacyConfig.fromSharedPreferences(rPrefs) }.getOrDefault(PrivacyConfig())
@@ -267,6 +270,7 @@ object XposedServiceManager {
         synchronized(configLock) {
             writeFastPathBundlesToPrefs(fastPathMirrorPrefs, bundles)
             writeFastPathBundlesToPrefs(remoteFastPathPrefs, bundles)
+            xposedService?.let { writeFastPathBundlesToRemoteFiles(it, bundles) }
             _installedRemoteFastPath.value = readFastPathBundles(fastPathMirrorPrefs)
         }
         updateConfig { current ->
@@ -281,6 +285,7 @@ object XposedServiceManager {
         synchronized(configLock) {
             removedCount = removeFastPathBundlesFromPrefs(fastPathMirrorPrefs, packageName)
             removeFastPathBundlesFromPrefs(remoteFastPathPrefs, packageName)
+            xposedService?.let { removeFastPathRemoteFiles(it, packageName) }
             _installedRemoteFastPath.value = readFastPathBundles(fastPathMirrorPrefs)
         }
         if (removedCount > 0) {
@@ -331,7 +336,7 @@ object XposedServiceManager {
         }.getOrDefault(0)
     }
 
-    private fun syncMirrorFastPathToRemoteLocked(remoteFpPrefs: SharedPreferences) {
+    private fun syncMirrorFastPathToRemoteLocked(remoteFpPrefs: SharedPreferences, service: XposedService) {
         val bundles = readFastPathBundles(fastPathMirrorPrefs)
         runCatching {
             val existingKeys = remoteFpPrefs.all.keys.filter { FastPathBundleCodec.parseRemotePrefsKey(it) != null }
@@ -347,6 +352,46 @@ object XposedServiceManager {
             }
             editor.apply()
         }
+        syncMirrorFastPathToRemoteFiles(service, bundles)
+    }
+
+    private fun writeFastPathBundlesToRemoteFiles(service: XposedService, bundles: List<FastPathTargetBundle>) {
+        for (bundle in bundles) {
+            val fileName = FastPathBundleCodec.bundleFileName(bundle.packageName, bundle.versionCode)
+            runCatching {
+                runCatching { service.deleteRemoteFile(fileName) }
+                val pfd = service.openRemoteFile(fileName)
+                ParcelFileDescriptor.AutoCloseOutputStream(pfd).use { out ->
+                    out.write((bundle.toJson() + "\n").toByteArray(Charsets.UTF_8))
+                    out.flush()
+                }
+            }
+        }
+    }
+
+    private fun removeFastPathRemoteFiles(service: XposedService, packageName: String?) {
+        runCatching {
+            val files = service.listRemoteFiles().orEmpty()
+            val prefix = if (packageName.isNullOrBlank()) "fastpath-" else "fastpath-${packageName.trim()}-"
+            for (fileName in files) {
+                if (fileName.startsWith(prefix) && fileName.endsWith(".json")) {
+                    runCatching { service.deleteRemoteFile(fileName) }
+                }
+            }
+        }
+    }
+
+    private fun syncMirrorFastPathToRemoteFiles(service: XposedService, bundles: List<FastPathTargetBundle>) {
+        val desiredFileNames = bundles.map { FastPathBundleCodec.bundleFileName(it.packageName, it.versionCode) }.toSet()
+        runCatching {
+            val existing = service.listRemoteFiles().orEmpty()
+            for (fileName in existing) {
+                if (fileName.startsWith("fastpath-") && fileName.endsWith(".json") && fileName !in desiredFileNames) {
+                    runCatching { service.deleteRemoteFile(fileName) }
+                }
+            }
+        }
+        writeFastPathBundlesToRemoteFiles(service, bundles)
     }
 
     fun requestScopeForAll(onResult: ((approved: Boolean, message: String) -> Unit)? = null) {

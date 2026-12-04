@@ -1,0 +1,1224 @@
+{
+  "entries": [
+    {
+      "cacheKey": "sogou.BaseInputRequestInfo",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/sogou/cloud/data/BaseInputRequestInfo;"
+    },
+    {
+      "cacheKey": "sogou.BusinessQuickPortalManager",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/BusinessQuickPortal/BusinessQuickPortalManager;"
+    },
+    {
+      "cacheKey": "sogou.ClipboardLogHelper",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/ClipboardLogHelper;"
+    },
+    {
+      "cacheKey": "sogou.CloudWebSocketSender",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/input/CloudWebSocketSender;"
+    },
+    {
+      "cacheKey": "sogou.CopyAutoTranslateManager",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/autotranslate/CopyAutoTranslateManager;"
+    },
+    {
+      "cacheKey": "sogou.InputRequestsSender",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/input/InputRequestsSender;"
+    },
+    {
+      "cacheKey": "sogou.KouLingClipBoardManager",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/KouLingClipBoardManager;"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;"
+    },
+    {
+      "cacheKey": "sogou.SettingManager",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/bu/basic/settings/SettingManager;"
+    },
+    {
+      "cacheKey": "sogou.VpaClipboardManager",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/vpaclipboard/VpaClipboardManager;"
+    },
+    {
+      "cacheKey": "sogou.ai.AsrConfig",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/ai/nsrss/modules/conf/AsrConfig;"
+    },
+    {
+      "cacheKey": "sogou.ai.MtConfig",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/ai/nsrss/modules/conf/MtConfig;"
+    },
+    {
+      "cacheKey": "sogou.alive.a",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/alive/a;"
+    },
+    {
+      "cacheKey": "sogou.alive.install.e",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/alive/e;"
+    },
+    {
+      "cacheKey": "sogou.alive.strategy.b",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/alive/strategy/b;"
+    },
+    {
+      "cacheKey": "sogou.asyncpenetrate.c",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/asyncpenetrate/c;"
+    },
+    {
+      "cacheKey": "sogou.base.hotfix.b",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/base/hotfix/b;"
+    },
+    {
+      "cacheKey": "sogou.beacon.d",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/beacon/d;"
+    },
+    {
+      "cacheKey": "sogou.beacon.e",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/beacon/e;"
+    },
+    {
+      "cacheKey": "sogou.beaconbridge.c",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/beaconbridge/c;"
+    },
+    {
+      "cacheKey": "sogou.beaconbridge.c_a",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/beaconbridge/c$a;"
+    },
+    {
+      "cacheKey": "sogou.bigdata.c",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/bigdata/c;"
+    },
+    {
+      "cacheKey": "sogou.bigdata.internet.a",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/bigdata/internet/a;"
+    },
+    {
+      "cacheKey": "sogou.bigdata.mutual.c",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/bigdata/mutual/c;"
+    },
+    {
+      "cacheKey": "sogou.bigdata.so.a",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/bigdata/so/a;"
+    },
+    {
+      "cacheKey": "sogou.bu.InfoManager",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/bu/basic/util/InfoManager;"
+    },
+    {
+      "cacheKey": "sogou.bu.util.b",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/bu/basic/util/b;"
+    },
+    {
+      "cacheKey": "sogou.businessadvisement.b",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/businessadvisement/b;"
+    },
+    {
+      "cacheKey": "sogou.businessadvisement.d",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/businessadvisement/d;"
+    },
+    {
+      "cacheKey": "sogou.clipboard.p",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/p;"
+    },
+    {
+      "cacheKey": "sogou.clipboard.q",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/q;"
+    },
+    {
+      "cacheKey": "sogou.clipboard.x",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/x;"
+    },
+    {
+      "cacheKey": "sogou.cloud.CloudMgr",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/cloud/api/ctrl/CloudMgr;"
+    },
+    {
+      "cacheKey": "sogou.cloud.CloudRequestInfo",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/cloud/CloudRequestInfo;"
+    },
+    {
+      "cacheKey": "sogou.cloud.CloudSettings",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/cloud/CloudSettings;"
+    },
+    {
+      "cacheKey": "sogou.cloud.a",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/cloud/a;"
+    },
+    {
+      "cacheKey": "sogou.cloud.b",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/cloud/b;"
+    },
+    {
+      "cacheKey": "sogou.debug.b",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/debug/b;"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.DeviceInfoServiceImpl",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/DeviceInfoServiceImpl;"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.b",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/b;"
+    },
+    {
+      "cacheKey": "sogou.emoji.BaseExpressionInfo",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/sogou_router_base/base_bean/BaseExpressionInfo;"
+    },
+    {
+      "cacheKey": "sogou.emoji.MoreColorEmojiPopupView",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/expressionplugin/ui/MoreColorEmojiPopupView;"
+    },
+    {
+      "cacheKey": "sogou.engine.ErrorTrace",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/engine/ErrorTrace;"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;"
+    },
+    {
+      "cacheKey": "sogou.flx.FanlingxiParam",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/flx/trigger/FanlingxiParam;"
+    },
+    {
+      "cacheKey": "sogou.flx.FlxImeWebView",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/flx/miniprogram/view/FlxImeWebView;"
+    },
+    {
+      "cacheKey": "sogou.flx.FlxLocationRecorder",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/flx/util/recorder/FlxLocationRecorder;"
+    },
+    {
+      "cacheKey": "sogou.flx.FlxProgramJsInterface",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/flx/miniprogram/view/FlxImeWebView$FlxProgramJsInterface;"
+    },
+    {
+      "cacheKey": "sogou.flx.WifiLocationController",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/flx/controller/WifiLocationController;"
+    },
+    {
+      "cacheKey": "sogou.hj.RequestWork",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/hj/RequestWork;"
+    },
+    {
+      "cacheKey": "sogou.hj.TaskExecutor_a",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/hj/task/TaskExecutor$a;"
+    },
+    {
+      "cacheKey": "sogou.hj.d",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/hj/d;"
+    },
+    {
+      "cacheKey": "sogou.hj.task.a",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/hj/task/a;"
+    },
+    {
+      "cacheKey": "sogou.hotfix.InstallDex",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/hotfix/patcher/InstallDex;"
+    },
+    {
+      "cacheKey": "sogou.hotwords.CommonLib",
+      "kind": "class",
+      "descriptor": "Lbase/sogou/mobile/hotwordsbase/utils/CommonLib;"
+    },
+    {
+      "cacheKey": "sogou.hotwords.SendPingBackTask",
+      "kind": "class",
+      "descriptor": "Lbase/sogou/mobile/hotwordsbase/pingback/SendPingBackTask;"
+    },
+    {
+      "cacheKey": "sogou.hotwords.SogouJSInterface",
+      "kind": "class",
+      "descriptor": "Lbase/sogou/mobile/hotwordsbase/utils/SogouJSInterface;"
+    },
+    {
+      "cacheKey": "sogou.hotwords.http.a",
+      "kind": "class",
+      "descriptor": "Lbase/sogou/mobile/hotwordsbase/http/a;"
+    },
+    {
+      "cacheKey": "sogou.hotwords.utils.a",
+      "kind": "class",
+      "descriptor": "Lbase/sogou/mobile/hotwordsbase/utils/a;"
+    },
+    {
+      "cacheKey": "sogou.http.monitor.dns.b",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/http/monitor/dns/b;"
+    },
+    {
+      "cacheKey": "sogou.imskit.LogDiagSyncLifecycle",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/imskit/feature/lib/log/sync/LogDiagSyncLifecycle;"
+    },
+    {
+      "cacheKey": "sogou.imskit.LogInitServiceImpl_a",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/imskit/feature/lib/log/initservice/LogInitServiceImpl$a;"
+    },
+    {
+      "cacheKey": "sogou.imskit.log.f",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/imskit/feature/lib/log/f;"
+    },
+    {
+      "cacheKey": "sogou.internet.InternetConnection",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/internet/InternetConnection;"
+    },
+    {
+      "cacheKey": "sogou.internet.okhttp.g",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/internet/okhttp/g;"
+    },
+    {
+      "cacheKey": "sogou.j0",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/j0;"
+    },
+    {
+      "cacheKey": "sogou.j2",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/j2;"
+    },
+    {
+      "cacheKey": "sogou.launch.d_d",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/launch/d$d;"
+    },
+    {
+      "cacheKey": "sogou.lib.ac.ACCheckerInterface",
+      "kind": "class",
+      "descriptor": "Lcom/lib/ac/ACCheckerInterface;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.f",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/lib/device/f;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.i",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/lib/device/i;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.m",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/lib/device/m;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.n",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/lib/device/n;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.oaid.c",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/lib/device/oaid/c;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.support.b",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/lib/device/support/b;"
+    },
+    {
+      "cacheKey": "sogou.loaddex.c",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/loaddex/c;"
+    },
+    {
+      "cacheKey": "sogou.loaddex.d",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/loaddex/d;"
+    },
+    {
+      "cacheKey": "sogou.messageAnr.net.a",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/messageAnr/net/a;"
+    },
+    {
+      "cacheKey": "sogou.miadvertise.MiAdvertiseDataHelper",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/oem/xiaomi/miadvertise/MiAdvertiseDataHelper;"
+    },
+    {
+      "cacheKey": "sogou.miadvertise.d",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/oem/xiaomi/miadvertise/d;"
+    },
+    {
+      "cacheKey": "sogou.miadvertise.f",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/oem/xiaomi/miadvertise/f;"
+    },
+    {
+      "cacheKey": "sogou.miadvertise.g",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/oem/xiaomi/miadvertise/g;"
+    },
+    {
+      "cacheKey": "sogou.nativecrashcollector.d",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/nativecrashcollector/d;"
+    },
+    {
+      "cacheKey": "sogou.networking.reporter.a",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/networking/reporter/a;"
+    },
+    {
+      "cacheKey": "sogou.oem.util.j",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/oem/util/j;"
+    },
+    {
+      "cacheKey": "sogou.performance.FluencyNativeInterface",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/lib/performance/fluency/FluencyNativeInterface;"
+    },
+    {
+      "cacheKey": "sogou.pingback.f",
+      "kind": "class",
+      "descriptor": "Lsogou/pingback/f;"
+    },
+    {
+      "cacheKey": "sogou.privacy.a",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/privacy/a;"
+    },
+    {
+      "cacheKey": "sogou.qimei.QimeiHelper",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/plus/qimei/QimeiHelper;"
+    },
+    {
+      "cacheKey": "sogou.questmobile.w",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/util/w;"
+    },
+    {
+      "cacheKey": "sogou.r3",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/r3;"
+    },
+    {
+      "cacheKey": "sogou.raft.ATTAReporter",
+      "kind": "class",
+      "descriptor": "Lcom/tencent/raft/measure/report/ATTAReporter;"
+    },
+    {
+      "cacheKey": "sogou.scrashly.a",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/scrashly/a;"
+    },
+    {
+      "cacheKey": "sogou.sdk.doutu.HttpClient",
+      "kind": "class",
+      "descriptor": "Lcom/sdk/doutu/request/HttpClient;"
+    },
+    {
+      "cacheKey": "sogou.sdk.pingback.a",
+      "kind": "class",
+      "descriptor": "Lcom/sdk/sogou/pingback/a;"
+    },
+    {
+      "cacheKey": "sogou.sdk.pingback.base.b",
+      "kind": "class",
+      "descriptor": "Lcom/sdk/sogou/pingback/base/b;"
+    },
+    {
+      "cacheKey": "sogou.security.SecurityInterface",
+      "kind": "class",
+      "descriptor": "Lsogouime/security/SecurityInterface;"
+    },
+    {
+      "cacheKey": "sogou.settings.ContactsDictionary",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/ContactsDictionary;"
+    },
+    {
+      "cacheKey": "sogou.settings.NetworkProcessHandler",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/NetworkProcessHandler;"
+    },
+    {
+      "cacheKey": "sogou.settings.b0",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/b0;"
+    },
+    {
+      "cacheKey": "sogou.settings.internet.d",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/d;"
+    },
+    {
+      "cacheKey": "sogou.settings.internet.g",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/g;"
+    },
+    {
+      "cacheKey": "sogou.settings.internet.l",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/l;"
+    },
+    {
+      "cacheKey": "sogou.settings.internet.n",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/n;"
+    },
+    {
+      "cacheKey": "sogou.settings.internet.t",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/t;"
+    },
+    {
+      "cacheKey": "sogou.settings.internet.v",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/v;"
+    },
+    {
+      "cacheKey": "sogou.settings.lbsnetnotify.b",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/lbsnetnotify/b;"
+    },
+    {
+      "cacheKey": "sogou.settings.status.a",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/status/a;"
+    },
+    {
+      "cacheKey": "sogou.settings.upgrade.h",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/upgrade/h;"
+    },
+    {
+      "cacheKey": "sogou.theme.network.e",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/theme/network/e;"
+    },
+    {
+      "cacheKey": "sogou.u3",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/u3;"
+    },
+    {
+      "cacheKey": "sogou.v2",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/v2;"
+    },
+    {
+      "cacheKey": "sogou.vibrator.f",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/common_components/vibratesound/vibrator/f;"
+    },
+    {
+      "cacheKey": "sogou.voice_input.bean.d",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/voice_input/bean/d;"
+    },
+    {
+      "cacheKey": "sogou.voice_input.models.f",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/voice_input/models/f;"
+    },
+    {
+      "cacheKey": "sogou.voice_input.models.n",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/inputmethod/voice_input/models/n;"
+    },
+    {
+      "cacheKey": "sogou.voiceinput.pingback.a",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/voiceinput/pingback/a;"
+    },
+    {
+      "cacheKey": "sogou.weibo.WeiboSsoSdk",
+      "kind": "class",
+      "descriptor": "Lcom/weibo/ssosdk/WeiboSsoSdk;"
+    },
+    {
+      "cacheKey": "sogou.whitedog.step.f",
+      "kind": "class",
+      "descriptor": "Lcom/sogou/lib/whitedog/step/f;"
+    },
+    {
+      "cacheKey": "sogou.whitedog.uploader.k",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/settings/internet/k;"
+    },
+    {
+      "cacheKey": "sogou.x2",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/x2;"
+    },
+    {
+      "cacheKey": "sohu.util.u",
+      "kind": "class",
+      "descriptor": "Lcom/sohu/util/u;"
+    },
+    {
+      "cacheKey": "tencent.msdk.MSDKDnsResolver",
+      "kind": "class",
+      "descriptor": "Lcom/tencent/msdk/dns/MSDKDnsResolver;"
+    },
+    {
+      "cacheKey": "sogou.CloudMgr#O0",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/cloud/api/ctrl/CloudMgr;->O0(Z)V"
+    },
+    {
+      "cacheKey": "sogou.CloudMgr#P0",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/cloud/api/ctrl/CloudMgr;->P0()V"
+    },
+    {
+      "cacheKey": "sogou.CloudMgr#k",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/cloud/api/ctrl/CloudMgr;->k(Ljava/lang/CharSequence;ICILjava/lang/String;I)Lcom/sohu/inputmethod/cloud/AssocRequestInfo;"
+    },
+    {
+      "cacheKey": "sogou.CloudMgr#m",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/cloud/api/ctrl/CloudMgr;->m(Z)V"
+    },
+    {
+      "cacheKey": "sogou.CloudMgr#o",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/cloud/api/ctrl/CloudMgr;->o()V"
+    },
+    {
+      "cacheKey": "sogou.CloudMgr#p",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/cloud/api/ctrl/CloudMgr;->p()I"
+    },
+    {
+      "cacheKey": "sogou.CloudSettings#isCloudSinkAndSendWhenDown",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/cloud/CloudSettings;->isCloudSinkAndSendWhenDown(Landroid/content/Context;)Z"
+    },
+    {
+      "cacheKey": "sogou.CloudSettings#isCloudSinkOn",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/cloud/CloudSettings;->isCloudSinkOn(Landroid/content/Context;)Z"
+    },
+    {
+      "cacheKey": "sogou.CloudWebSocketSender#g",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/input/CloudWebSocketSender;->g(Landroid/content/Context;Lcom/sogou/inputmethod/sogou/cloud/data/BaseInputRequestInfo;)V"
+    },
+    {
+      "cacheKey": "sogou.CopyAutoTranslateManager#n",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/autotranslate/CopyAutoTranslateManager;->n(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.InputRequestsSender#b",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/input/InputRequestsSender;->b(Lcom/sogou/inputmethod/sogou/cloud/data/BaseInputRequestInfo;)V"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#A",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->A(D)V"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#B",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->B(D)V"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#C",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->C()V"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#D",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->D()V"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#F",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->F(I)V"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#G",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->G(I)V"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#j",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->j()V"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#m",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->m(I)[B"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#q",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->q()Z"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#w",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->w(Ljava/lang/String;Ljava/lang/String;I)V"
+    },
+    {
+      "cacheKey": "sogou.MutualDataManager#z",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/mutualdata/MutualDataManager;->z(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.SettingManager#t4",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/bu/basic/settings/SettingManager;->t4()Z"
+    },
+    {
+      "cacheKey": "sogou.ai.AsrConfig#withAID",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/ai/nsrss/modules/conf/AsrConfig;->withAID(Ljava/lang/String;)Lcom/sogou/ai/nsrss/modules/conf/AsrConfig;"
+    },
+    {
+      "cacheKey": "sogou.ai.AsrConfig#withQID",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/ai/nsrss/modules/conf/AsrConfig;->withQID(Ljava/lang/String;)Lcom/sogou/ai/nsrss/modules/conf/AsrConfig;"
+    },
+    {
+      "cacheKey": "sogou.ai.AsrConfig#withRuntimeProductId",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/ai/nsrss/modules/conf/AsrConfig;->withRuntimeProductId(Ljava/lang/String;)Lcom/sogou/ai/nsrss/modules/conf/AsrConfig;"
+    },
+    {
+      "cacheKey": "sogou.ai.AsrConfig#withUUID",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/ai/nsrss/modules/conf/AsrConfig;->withUUID(Ljava/lang/String;)Lcom/sogou/ai/nsrss/modules/conf/AsrConfig;"
+    },
+    {
+      "cacheKey": "sogou.ai.MtConfig#withUUID",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/ai/nsrss/modules/conf/MtConfig;->withUUID(Ljava/lang/String;)Lcom/sogou/ai/nsrss/modules/conf/MtConfig;"
+    },
+    {
+      "cacheKey": "sogou.alive.a#c",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/alive/a;->c()V"
+    },
+    {
+      "cacheKey": "sogou.alive.a#d",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/alive/a;->d(Ljava/lang/String;)Z"
+    },
+    {
+      "cacheKey": "sogou.alive.a#e",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/alive/a;->e(Lokhttp3/z;)Z"
+    },
+    {
+      "cacheKey": "sogou.alive.strategy.a#a",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/alive/strategy/a;->a()Z"
+    },
+    {
+      "cacheKey": "sogou.alive.strategy.b#h",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/alive/strategy/b;->h()V"
+    },
+    {
+      "cacheKey": "sogou.asyncpenetrate.c#m",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/asyncpenetrate/c;->m(Ljava/lang/String;)Z"
+    },
+    {
+      "cacheKey": "sogou.asyncpenetrate.c#n",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/asyncpenetrate/c;->n()V"
+    },
+    {
+      "cacheKey": "sogou.base.hotfix.b#i",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/base/hotfix/b;->i(Lcom/tencent/rfix/entry/RFixApplicationLike;Lcom/sogou/base/hotfix/f;)V"
+    },
+    {
+      "cacheKey": "sogou.beacon.d#r",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/beacon/d;->r(Ljava/lang/String;Ljava/util/Map;)Lcom/tencent/beacon/event/open/EventResult;"
+    },
+    {
+      "cacheKey": "sogou.beacon.d#v",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/beacon/d;->v(Ljava/lang/String;Ljava/util/Map;)Lcom/tencent/beacon/event/open/EventResult;"
+    },
+    {
+      "cacheKey": "sogou.bigdata.c#D",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/bigdata/c;->D(Ljava/lang/String;Ljava/lang/String;I)V"
+    },
+    {
+      "cacheKey": "sogou.bigdata.c#E",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/bigdata/c;->E(I)V"
+    },
+    {
+      "cacheKey": "sogou.bigdata.c#R",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/bigdata/c;->R(I)V"
+    },
+    {
+      "cacheKey": "sogou.bigdata.so.a#w",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/bigdata/so/a;->w()V"
+    },
+    {
+      "cacheKey": "sogou.bu.InfoManager#f",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/bu/basic/util/InfoManager;->f()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.bu.InfoManager#getAndroidID",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/bu/basic/util/InfoManager;->getAndroidID()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.bu.InfoManager#m",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/bu/basic/util/InfoManager;->m()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.bu.util.b#e",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/bu/basic/util/b;->e(Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "sogou.businessadvisement.b#d",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/businessadvisement/b;->d(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.businessadvisement.d#c",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/businessadvisement/d;->c(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.clipboard.q#n",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/q;->n()Z"
+    },
+    {
+      "cacheKey": "sogou.clipboard.x#onPrimaryClipChanged",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/clipboard/x;->onPrimaryClipChanged()V"
+    },
+    {
+      "cacheKey": "sogou.cloud.a#i",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/cloud/a;->i(Lcom/sohu/inputmethod/cloud/CloudRequestInfo;Landroid/content/Context;Landroid/os/Bundle;)Lcom/sohu/inputmethod/sogou/cloud/nano/CloudAssocData$ClientRequestBody;"
+    },
+    {
+      "cacheKey": "sogou.cloud.b#h",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/cloud/b;->h(Lcom/sohu/inputmethod/cloud/CloudRequestInfo;Landroid/content/Context;)Lcom/sohu/inputmethod/sogou/cloud/nano/CloudAssocData$ClientRequestBody;"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.DeviceInfoServiceImpl#getLocation",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/DeviceInfoServiceImpl;->getLocation(Landroid/app/Activity;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.b#b",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/b;->b(Landroid/content/Context;)V"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.b#c",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/b;->c(Landroid/app/Activity;Ljava/util/List;)V"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.b#d",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/b;->d(Landroid/content/Context;)V"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.b#h",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/b;->h(Landroid/content/Context;)Lorg/json/JSONObject;"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.b#m",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/b;->m(Landroid/content/Context;)Lorg/json/JSONArray;"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.b#p",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/b;->p(Landroid/app/Activity;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.deviceinfo.b#s",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/settings/deviceinfo/b;->s(Landroid/content/Context;)Lorg/json/JSONArray;"
+    },
+    {
+      "cacheKey": "sogou.emoji.MoreColorEmojiPopupView#changeCurrentIndex",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/expressionplugin/ui/MoreColorEmojiPopupView;->changeCurrentIndex(Landroid/view/MotionEvent;)Z"
+    },
+    {
+      "cacheKey": "sogou.emoji.MoreColorEmojiPopupView#dealMoreColorCommitEmoji",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/expressionplugin/ui/MoreColorEmojiPopupView;->dealMoreColorCommitEmoji(I)V"
+    },
+    {
+      "cacheKey": "sogou.emoji.MoreColorEmojiPopupView#setEmojiDrawable",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/expressionplugin/ui/MoreColorEmojiPopupView;->setEmojiDrawable(Lcom/sogou/sogou_router_base/base_bean/BaseExpressionInfo;Landroid/graphics/Rect;Landroid/graphics/Rect;)V"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface#checkUploadUsrDict",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;->checkUploadUsrDict([BZZZ[BI)I"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface#getCloudPingbackInfo",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;->getCloudPingbackInfo()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface#getCloudWhiteDogInfo",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;->getCloudWhiteDogInfo(I[C)I"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface#getCorrectPingbackInfo",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;->getCorrectPingbackInfo()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface#getIndividualPingback",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;->getIndividualPingback()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface#getInputPingbackInfo",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;->getInputPingbackInfo()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface#pingbackAction",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;->pingbackAction(JILjava/lang/String;Ljava/lang/String;[CIIZZZZZIZI[S)V"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface#pingbackCloudAction",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;->pingbackCloudAction(JII[I)V"
+    },
+    {
+      "cacheKey": "sogou.engine.IMENativeInterface#setClientPackageName",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/engine/IMENativeInterface;->setClientPackageName(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.flx.FlxImeWebView#getClipBoardContent",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/flx/miniprogram/view/FlxImeWebView;->getClipBoardContent()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.flx.FlxImeWebView#loadUrlByJs",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/flx/miniprogram/view/FlxImeWebView;->loadUrlByJs(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.flx.FlxLocationRecorder#i",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/flx/util/recorder/FlxLocationRecorder;->i()Z"
+    },
+    {
+      "cacheKey": "sogou.hj.TaskExecutor_a#run",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/hj/task/TaskExecutor$a;->run()V"
+    },
+    {
+      "cacheKey": "sogou.hj.d#b",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/hj/d;->b(Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "sogou.hj.task.a#a",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/hj/task/a;->a(Ljava/lang/Object;Ljava/lang/String;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "sogou.hj.task.a#b",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/hj/task/a;->b(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Ljava/lang/Class;"
+    },
+    {
+      "cacheKey": "sogou.hotfix.InstallDex#c",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/hotfix/patcher/InstallDex;->c(Landroid/app/Application;Ljava/lang/ClassLoader;Ljava/io/File;Ljava/util/List;Z)V"
+    },
+    {
+      "cacheKey": "sogou.hotwords.CommonLib#getCellLAC",
+      "kind": "executable",
+      "descriptor": "Lbase/sogou/mobile/hotwordsbase/utils/CommonLib;->getCellLAC(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.hotwords.SogouJSInterface#getQ36",
+      "kind": "executable",
+      "descriptor": "Lbase/sogou/mobile/hotwordsbase/utils/SogouJSInterface;->getQ36()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.hotwords.utils.a#A",
+      "kind": "executable",
+      "descriptor": "Lbase/sogou/mobile/hotwordsbase/utils/a;->A(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.hotwords.utils.a#B",
+      "kind": "executable",
+      "descriptor": "Lbase/sogou/mobile/hotwordsbase/utils/a;->B(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.imskit.log.f#c",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/imskit/feature/lib/log/f;->c(Z)V"
+    },
+    {
+      "cacheKey": "sogou.imskit.log.f#g",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/imskit/feature/lib/log/f;->g(JJLjava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.internet.InternetConnection#Y0",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/internet/InternetConnection;->Y0()I"
+    },
+    {
+      "cacheKey": "sogou.j0#b",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/j0;->b(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.launch.d_d#b",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/launch/d$d;->b()Ljava/util/Map;"
+    },
+    {
+      "cacheKey": "sogou.launch.d_d#c",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/launch/d$d;->c()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.lib.ac.ACCheckerInterface#getType",
+      "kind": "executable",
+      "descriptor": "Lcom/lib/ac/ACCheckerInterface;->getType()I"
+    },
+    {
+      "cacheKey": "sogou.lib.device.m#c",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/lib/device/m;->c(Landroid/content/ContentResolver;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.m#d",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/lib/device/m;->d(Landroid/net/wifi/WifiInfo;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.m#f",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/lib/device/m;->f(Landroid/telephony/TelephonyManager;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.m#j",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/lib/device/m;->j(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.lib.device.m#l",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/lib/device/m;->l(Landroid/webkit/WebView;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.lib.device.oaid.c#h",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/lib/device/oaid/c;->h()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.miadvertise.MiAdvertiseDataHelper#k",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/oem/xiaomi/miadvertise/MiAdvertiseDataHelper;->k()Z"
+    },
+    {
+      "cacheKey": "sogou.miadvertise.MiAdvertiseDataHelper#p",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/oem/xiaomi/miadvertise/MiAdvertiseDataHelper;->p()V"
+    },
+    {
+      "cacheKey": "sogou.miadvertise.f#a",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/oem/xiaomi/miadvertise/f;->a(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.networking.reporter.a#j",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/networking/reporter/a;->j(Landroid/content/Context;Lcom/sogou/networking/f;Lcom/sogou/networking/d;)V"
+    },
+    {
+      "cacheKey": "sogou.privacy.a#a",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/privacy/a;->a(Lokhttp3/z;)Z"
+    },
+    {
+      "cacheKey": "sogou.qimei.QimeiHelper#getQimeiSync",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/plus/qimei/QimeiHelper;->getQimeiSync()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.raft.ATTAReporter#doPostBatchReport",
+      "kind": "executable",
+      "descriptor": "Lcom/tencent/raft/measure/report/ATTAReporter;->doPostBatchReport(Lorg/json/JSONArray;)V"
+    },
+    {
+      "cacheKey": "sogou.sdk.doutu.HttpClient#sendPingback",
+      "kind": "executable",
+      "descriptor": "Lcom/sdk/doutu/request/HttpClient;->sendPingback(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.sdk.pingback.base.b#d",
+      "kind": "executable",
+      "descriptor": "Lcom/sdk/sogou/pingback/base/b;->d(Landroid/content/Context;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.security.SecurityInterface#applyRule",
+      "kind": "executable",
+      "descriptor": "Lsogouime/security/SecurityInterface;->applyRule([B[B)[B"
+    },
+    {
+      "cacheKey": "sogou.security.SecurityInterface#getRule",
+      "kind": "executable",
+      "descriptor": "Lsogouime/security/SecurityInterface;->getRule([B)[B"
+    },
+    {
+      "cacheKey": "sogou.security.SecurityInterface#postguard",
+      "kind": "executable",
+      "descriptor": "Lsogouime/security/SecurityInterface;->postguard([B)[B"
+    },
+    {
+      "cacheKey": "sogou.security.SecurityInterface#proguard",
+      "kind": "executable",
+      "descriptor": "Lsogouime/security/SecurityInterface;->proguard([B)[B"
+    },
+    {
+      "cacheKey": "sogou.settings.NetworkProcessHandler#k0",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/settings/NetworkProcessHandler;->k0(Z)V"
+    },
+    {
+      "cacheKey": "sogou.u3#i",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/u3;->i(Landroid/app/Application;)V"
+    },
+    {
+      "cacheKey": "sogou.v2#e",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/v2;->e()V"
+    },
+    {
+      "cacheKey": "sogou.v2#l",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/inputmethod/sogou/v2;->l()Lcom/sogou/inputmethod/sogou/cloud/data/BaseInputRequestInfo;"
+    },
+    {
+      "cacheKey": "sogou.vibrator.f#f",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/common_components/vibratesound/vibrator/f;->f(Landroid/content/Context;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.voice_input.bean.d#c",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/voice_input/bean/d;->c()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sogou.voice_input.models.f#e",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/voice_input/models/f;->e(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "sogou.voice_input.models.f#j",
+      "kind": "executable",
+      "descriptor": "Lcom/sogou/inputmethod/voice_input/models/f;->j(Ljava/lang/String;Ljava/lang/String;Z)V"
+    },
+    {
+      "cacheKey": "sohu.util.u#a",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/util/u;->a(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "sohu.util.u#b",
+      "kind": "executable",
+      "descriptor": "Lcom/sohu/util/u;->b(Landroid/content/Context;Landroid/content/pm/PackageManager;I)Ljava/util/List;"
+    }
+  ],
+  "schemaVersion": 1,
+  "generatedAt": 1796349731312,
+  "packageName": "com.sohu.inputmethod.sogou.xiaomi",
+  "versionName": "10.32.21.202609081832",
+  "versionCode": 20160
+}

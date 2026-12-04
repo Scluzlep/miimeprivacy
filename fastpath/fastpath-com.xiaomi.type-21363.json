@@ -1,0 +1,1159 @@
+{
+  "entries": [
+    {
+      "cacheKey": "xiaoai.agent_conn",
+      "kind": "class",
+      "descriptor": "Lk8/o;"
+    },
+    {
+      "cacheKey": "xiaoai.app_label_helper",
+      "kind": "class",
+      "descriptor": "Lpd/a;"
+    },
+    {
+      "cacheKey": "xiaoai.catalog_http_client",
+      "kind": "class",
+      "descriptor": "Li/o0;"
+    },
+    {
+      "cacheKey": "xiaoai.clipboard_monitor",
+      "kind": "class",
+      "descriptor": "Lfb/d0;"
+    },
+    {
+      "cacheKey": "xiaoai.cloud_control_flow",
+      "kind": "class",
+      "descriptor": "Lo8/b;"
+    },
+    {
+      "cacheKey": "xiaoai.cloud_control_helper",
+      "kind": "class",
+      "descriptor": "Lo8/c;"
+    },
+    {
+      "cacheKey": "xiaoai.crash_analysis",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/CrashAnalysis;"
+    },
+    {
+      "cacheKey": "xiaoai.crash_onetrack_ex_cls",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/api/as;"
+    },
+    {
+      "cacheKey": "xiaoai.cta_activity",
+      "kind": "class",
+      "descriptor": "Lcom/mi/ime/CtaConsentActivity;"
+    },
+    {
+      "cacheKey": "xiaoai.degrade_helper_cls",
+      "kind": "class",
+      "descriptor": "Lrh/b;"
+    },
+    {
+      "cacheKey": "xiaoai.degrade_level_cls",
+      "kind": "class",
+      "descriptor": "Lt7/e;"
+    },
+    {
+      "cacheKey": "xiaoai.dictpack_catalog_worker",
+      "kind": "class",
+      "descriptor": "Lcom/mi/ime/dictpack/work/DictPackCatalogSyncWorker;"
+    },
+    {
+      "cacheKey": "xiaoai.dictpack_download_worker",
+      "kind": "class",
+      "descriptor": "Lcom/mi/ime/dictpack/work/DictPackDownloadWorker;"
+    },
+    {
+      "cacheKey": "xiaoai.dictpack_scheduler",
+      "kind": "class",
+      "descriptor": "Lu9/d;"
+    },
+    {
+      "cacheKey": "xiaoai.dump_log_provider",
+      "kind": "class",
+      "descriptor": "Lcom/miui/bugreport/logprovider/DumpLogProvider;"
+    },
+    {
+      "cacheKey": "xiaoai.hotdict_sync_worker",
+      "kind": "class",
+      "descriptor": "Lcom/mi/ime/dictpack/hotdict/HotDictSyncWorker;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_client",
+      "kind": "class",
+      "descriptor": "Lca/w;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_closure_cls",
+      "kind": "class",
+      "descriptor": "Lmb/k3;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_edit_tracker",
+      "kind": "class",
+      "descriptor": "Lba/b;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_init_task",
+      "kind": "class",
+      "descriptor": "Lca/u;"
+    },
+    {
+      "cacheKey": "xiaoai.ime_service_cls",
+      "kind": "class",
+      "descriptor": "Lcom/mi/ime/MiInputMethodService;"
+    },
+    {
+      "cacheKey": "xiaoai.jank_reporter",
+      "kind": "class",
+      "descriptor": "Lkb/e;"
+    },
+    {
+      "cacheKey": "xiaoai.kotlin_unit",
+      "kind": "class",
+      "descriptor": "Lyc/m;"
+    },
+    {
+      "cacheKey": "xiaoai.miclaw_failed",
+      "kind": "class",
+      "descriptor": "Lk8/g;"
+    },
+    {
+      "cacheKey": "xiaoai.miclaw_manager",
+      "kind": "class",
+      "descriptor": "Lk8/n0;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_ar_interface",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ar;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_imp",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_claw_e_cls",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/b/e;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_config_a_cls",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/b/a;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_config_g_cls",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/b/g;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_device_util",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/util/DeviceUtil;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_helper",
+      "kind": "class",
+      "descriptor": "Lv7/f;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_http_util",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/g/b;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_imp",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/api/au;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_insid_helper",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/util/q;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_local_imp",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/api/av;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_log_config",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/h/a/a;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_oaid_helper",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/util/oaid/a;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_oaid_impl",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/util/p;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_secret_f_cls",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/d/f;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_service_conn",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ba;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sys_imp",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ay;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_traceid_callable",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/onetrack/api/b;"
+    },
+    {
+      "cacheKey": "xiaoai.phonenum_cf_manager",
+      "kind": "class",
+      "descriptor": "Lcf/c;"
+    },
+    {
+      "cacheKey": "xiaoai.phonenum_obtain",
+      "kind": "class",
+      "descriptor": "Lcc/c;"
+    },
+    {
+      "cacheKey": "xiaoai.privacy_data_master",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/account/privacy_data/master/PrivacyDataMaster;"
+    },
+    {
+      "cacheKey": "xiaoai.privacy_data_type",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/account/privacy_data/master/PrivacyDataType;"
+    },
+    {
+      "cacheKey": "xiaoai.scenario_binder",
+      "kind": "class",
+      "descriptor": "Lub/a;"
+    },
+    {
+      "cacheKey": "xiaoai.scenario_recognition",
+      "kind": "class",
+      "descriptor": "Lcom/scenariorecognition/ScenarioRecognition;"
+    },
+    {
+      "cacheKey": "xiaoai.screenshot_capture",
+      "kind": "class",
+      "descriptor": "Leb/r;"
+    },
+    {
+      "cacheKey": "xiaoai.sec_device_reporter",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/passport/SecurityDeviceReporter;"
+    },
+    {
+      "cacheKey": "xiaoai.sensor_antihook",
+      "kind": "class",
+      "descriptor": "Lxc/i;"
+    },
+    {
+      "cacheKey": "xiaoai.session_cache",
+      "kind": "class",
+      "descriptor": "Lv7/c;"
+    },
+    {
+      "cacheKey": "xiaoai.session_collector",
+      "kind": "class",
+      "descriptor": "Lv7/e;"
+    },
+    {
+      "cacheKey": "xiaoai.session_holder",
+      "kind": "class",
+      "descriptor": "Lv7/g;"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_common_info",
+      "kind": "class",
+      "descriptor": "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_d1",
+      "kind": "class",
+      "descriptor": "Lcom/iflytek/inputmethod/smartengine/d1;"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_ipt_log_mgr",
+      "kind": "class",
+      "descriptor": "Lcom/iflytek/inputmethod/service/smart/engine/XFIptLogMgr;"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_n2",
+      "kind": "class",
+      "descriptor": "Lcom/iflytek/inputmethod/smartengine/n2;"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_x1",
+      "kind": "class",
+      "descriptor": "Lcom/iflytek/inputmethod/smartengine/x1;"
+    },
+    {
+      "cacheKey": "xiaoai.speech_asr",
+      "kind": "class",
+      "descriptor": "Lm8/h;"
+    },
+    {
+      "cacheKey": "xiaoai.speech_manager_cls",
+      "kind": "class",
+      "descriptor": "Llc/f;"
+    },
+    {
+      "cacheKey": "xiaoai.taiyi_app_track_runnable",
+      "kind": "class",
+      "descriptor": "Li5/a0;"
+    },
+    {
+      "cacheKey": "xiaoai.taiyi_manager",
+      "kind": "class",
+      "descriptor": "Lrc/b;"
+    },
+    {
+      "cacheKey": "xiaoai.taiyi_request_cls",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/taiyi/sdk/transfer/data/AIRequest;"
+    },
+    {
+      "cacheKey": "xiaoai.taiyi_response_cls",
+      "kind": "class",
+      "descriptor": "Lcom/xiaomi/taiyi/sdk/transfer/data/AIResponse;"
+    },
+    {
+      "cacheKey": "xiaoai.taiyi_service",
+      "kind": "class",
+      "descriptor": "Lrc/j;"
+    },
+    {
+      "cacheKey": "xiaoai.translate_engine",
+      "kind": "class",
+      "descriptor": "Lnc/r;"
+    },
+    {
+      "cacheKey": "xiaoai.translate_error_cls",
+      "kind": "class",
+      "descriptor": "Lmc/c;"
+    },
+    {
+      "cacheKey": "xiaoai.translate_idle_cls",
+      "kind": "class",
+      "descriptor": "Lnc/x;"
+    },
+    {
+      "cacheKey": "xiaoai.translate_start_cls",
+      "kind": "class",
+      "descriptor": "Lnc/c;"
+    },
+    {
+      "cacheKey": "xiaoai.voice_hotword_cache",
+      "kind": "class",
+      "descriptor": "Lfb/y5;"
+    },
+    {
+      "cacheKey": "xiaoai.voiceassist_launcher_cls",
+      "kind": "class",
+      "descriptor": "Lrh/b;"
+    },
+    {
+      "cacheKey": "xiaoai.voiceassist_query_cls",
+      "kind": "class",
+      "descriptor": "Lrb/c;"
+    },
+    {
+      "cacheKey": "xiaoai.voiceassist_state_cls",
+      "kind": "class",
+      "descriptor": "Lz8/a;"
+    },
+    {
+      "cacheKey": "xiaoai.work_result_success",
+      "kind": "class",
+      "descriptor": "Li5/r;"
+    },
+    {
+      "cacheKey": "xiaoai.agent_conn_bind",
+      "kind": "executable",
+      "descriptor": "Lk8/o;->a(Lk8/o;)V"
+    },
+    {
+      "cacheKey": "xiaoai.app_label_x",
+      "kind": "executable",
+      "descriptor": "Lpd/a;->x(Lcom/mi/ime/MiInputMethodService;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.catalog_http_b",
+      "kind": "executable",
+      "descriptor": "Li/o0;->b(Ljava/lang/String;Ljava/util/Map;Ln9/z;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.clipboard_monitor_changed",
+      "kind": "executable",
+      "descriptor": "Lfb/d0;->c()V"
+    },
+    {
+      "cacheKey": "xiaoai.cloud_control_a",
+      "kind": "executable",
+      "descriptor": "Lo8/c;->a(Landroid/content/ContentResolver;Ljava/lang/String;)Ljava/util/List;"
+    },
+    {
+      "cacheKey": "xiaoai.cloud_control_flow_s",
+      "kind": "executable",
+      "descriptor": "Lo8/b;->s(Ljava/lang/Object;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.crash_analysis_hooker",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/CrashAnalysis;->a(Landroid/content/Context;)V"
+    },
+    {
+      "cacheKey": "xiaoai.crash_analysis_process",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/CrashAnalysis;->a()V"
+    },
+    {
+      "cacheKey": "xiaoai.crash_analysis_report",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/CrashAnalysis;->e()V"
+    },
+    {
+      "cacheKey": "xiaoai.crash_onetrack_ex_handle",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/as;->a(Ljava/lang/Thread;Ljava/lang/Throwable;)V"
+    },
+    {
+      "cacheKey": "xiaoai.crash_onetrack_ex_install",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/as;->a()V"
+    },
+    {
+      "cacheKey": "xiaoai.cta_on_accepted",
+      "kind": "executable",
+      "descriptor": "Lcom/mi/ime/CtaConsentActivity;->onCtaAccepted()V"
+    },
+    {
+      "cacheKey": "xiaoai.cta_on_activity_result",
+      "kind": "executable",
+      "descriptor": "Lcom/mi/ime/CtaConsentActivity;->onActivityResult(IILandroid/content/Intent;)V"
+    },
+    {
+      "cacheKey": "xiaoai.cta_request_dialog",
+      "kind": "executable",
+      "descriptor": "Lcom/mi/ime/CtaConsentActivity;->requestCtaDialog()V"
+    },
+    {
+      "cacheKey": "xiaoai.dictpack_catalog_worker_b",
+      "kind": "executable",
+      "descriptor": "Lcom/mi/ime/dictpack/work/DictPackCatalogSyncWorker;->b(Lcd/c;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.dictpack_download_worker_b",
+      "kind": "executable",
+      "descriptor": "Lcom/mi/ime/dictpack/work/DictPackDownloadWorker;->b(Lcd/c;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.dictpack_scheduler_i",
+      "kind": "executable",
+      "descriptor": "Lu9/d;->i(Landroid/content/Context;ZZ)V"
+    },
+    {
+      "cacheKey": "xiaoai.dump_log_openfile",
+      "kind": "executable",
+      "descriptor": "Lcom/miui/bugreport/logprovider/DumpLogProvider;->openFile(Landroid/net/Uri;Ljava/lang/String;)Landroid/os/ParcelFileDescriptor;"
+    },
+    {
+      "cacheKey": "xiaoai.dump_log_query",
+      "kind": "executable",
+      "descriptor": "Lcom/miui/bugreport/logprovider/DumpLogProvider;->query(Landroid/net/Uri;[Ljava/lang/String;Ljava/lang/String;[Ljava/lang/String;Ljava/lang/String;)Landroid/database/Cursor;"
+    },
+    {
+      "cacheKey": "xiaoai.hotdict_sync_worker_b",
+      "kind": "executable",
+      "descriptor": "Lcom/mi/ime/dictpack/hotdict/HotDictSyncWorker;->b(Lcd/c;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_client_binder",
+      "kind": "executable",
+      "descriptor": "Lca/w;->b(Ljava/lang/String;)Lr5/c;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_client_e",
+      "kind": "executable",
+      "descriptor": "Lca/w;->e(IILjava/lang/String;Led/c;)Ljava/io/Serializable;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_client_f",
+      "kind": "executable",
+      "descriptor": "Lca/w;->f(IILjava/lang/String;Led/c;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_client_init",
+      "kind": "executable",
+      "descriptor": "Lca/w;->a(Landroid/content/Context;)V"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_closure_h",
+      "kind": "executable",
+      "descriptor": "Lmb/k3;->h(Ljava/lang/Object;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_init_task_s",
+      "kind": "executable",
+      "descriptor": "Lca/u;->s(Ljava/lang/Object;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_tracker_editor",
+      "kind": "executable",
+      "descriptor": "Lba/b;->a(Landroid/view/inputmethod/EditorInfo;)V"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_tracker_selection",
+      "kind": "executable",
+      "descriptor": "Lba/b;->f(I)V"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_tracker_shadow_c",
+      "kind": "executable",
+      "descriptor": "Lba/b;->c()Lba/a;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_tracker_snapshot",
+      "kind": "executable",
+      "descriptor": "Lba/b;->h()V"
+    },
+    {
+      "cacheKey": "xiaoai.ime_resolve_top_activity",
+      "kind": "executable",
+      "descriptor": "Lcom/mi/ime/MiInputMethodService;->resolveTopActivityName(Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.ime_smart_reply_top_activity",
+      "kind": "executable",
+      "descriptor": "Lcom/mi/ime/MiInputMethodService;->smartReplyCoordinatorLazy$lambda$29$lambda$28(Lcom/mi/ime/MiInputMethodService;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.jank_report_p",
+      "kind": "executable",
+      "descriptor": "Lkb/e;->P(I)V"
+    },
+    {
+      "cacheKey": "xiaoai.miclaw_submit_text",
+      "kind": "executable",
+      "descriptor": "Lk8/n0;->q(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;)Lk8/d0;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_androidid",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->d(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_h",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->h()V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_instanceid",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->e()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_j",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->j()Lcom/xiaomi/onetrack/api/ar;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_o",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->o()V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_oaid",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->c(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_p",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->p()V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_s",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->s()V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_t",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->t()V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_0",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/util/HashMap;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_1",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_10",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_11",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/Object;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_12",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Lcom/xiaomi/onetrack/OneTrack$UserIdType;Ljava/util/Map;Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_13",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/Number;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_14",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/util/Map;Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_15",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_16",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;J)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_17",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_18",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Lcom/xiaomi/onetrack/OneTrack$ICommonPropertyProvider;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_19",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_2",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/String;Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_20",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Lcom/xiaomi/onetrack/OneTrack$IEventHook;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_3",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->b(Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_4",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->b(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_5",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->b(Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_6",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_7",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_8",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_base_track_9",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/c;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;JLjava/util/Map;Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_claw_updater_e",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/b/e;->a()V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_config_pull_a",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/b/a;->b(Ljava/util/List;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_config_updater_g",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/b/g;->f()V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_device_util_e",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/util/DeviceUtil;->e(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_device_util_k",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/util/DeviceUtil;->k(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_helper_error",
+      "kind": "executable",
+      "descriptor": "Lv7/f;->f(Ljava/lang/String;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_helper_flush",
+      "kind": "executable",
+      "descriptor": "Lv7/f;->b(Lcom/xiaomi/onetrack/OneTrack;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_helper_track",
+      "kind": "executable",
+      "descriptor": "Lv7/f;->e(Ljava/lang/String;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_http_a_bytes",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/g/b;->a(Ljava/lang/String;[B)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_http_a_file",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/g/b;->a(Ljava/lang/String;Ljava/util/Map;Ljava/io/File;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_http_a_map",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/g/b;->a(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;Z)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_imp_init",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/au;->a(Landroid/content/Context;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_insid_get",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/util/q;->b()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_ipc_3",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ba;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_ipc_7a",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ba;->a(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_ipc_7b",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ba;->b(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;)Z"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_ipc_bind",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ba;->f()V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_local_imp.flush",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/av;->a(Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_local_imp.lifecycle",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/av;->a(I)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_local_imp.track_a",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/av;->a(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_local_imp.track_b",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/av;->b(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_log_config_d",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/h/a/a;->d()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_oaid_helper_get",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/util/oaid/a;->a(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_oaid_impl_get",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/util/p;->a(Landroid/content/Context;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk_adTrack#0",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk_adTrack#1",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->adTrack(Ljava/lang/String;Ljava/util/Map;Ljava/util/List;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk_track#0",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk_track#1",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->track(Ljava/lang/String;Ljava/util/List;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk_trackByFileOnlySystemApp#0",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->trackByFileOnlySystemApp(Ljava/lang/String;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk_trackEventFromH5#0",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->trackEventFromH5(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk_trackException#0",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->trackException(Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;Ljava/lang/String;J)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk_trackPluginEvent#0",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->trackPluginEvent(Ljava/lang/String;Ljava/lang/String;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sdk_trackServiceQualityEvent#0",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->trackServiceQualityEvent(Lcom/xiaomi/onetrack/ServiceQualityEvent;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_secret_key_c",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/d/f;->c()Lorg/json/JSONObject;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_set_net",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/OneTrack;->setAccessNetworkEnable(Landroid/content/Context;Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sys_imp.flush",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ay;->a(Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sys_imp.lifecycle",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ay;->a(I)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sys_imp.track_a",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ay;->a(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_sys_imp.track_b",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/ay;->b(Ljava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_traceid_call",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/onetrack/api/b;->call()Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.pdm_force_enum",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/account/privacy_data/master/PrivacyDataMaster;->forceGet(Landroid/content/Context;Lcom/xiaomi/account/privacy_data/master/PrivacyDataType;[Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.pdm_force_str",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/account/privacy_data/master/PrivacyDataMaster;->forceGet(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.pdm_get_enum",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/account/privacy_data/master/PrivacyDataMaster;->get(Landroid/content/Context;Lcom/xiaomi/account/privacy_data/master/PrivacyDataType;[Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.pdm_get_str",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/account/privacy_data/master/PrivacyDataMaster;->get(Landroid/content/Context;Ljava/lang/String;[Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.phonenum_cf_certifications",
+      "kind": "executable",
+      "descriptor": "Lcf/c;->c(Landroid/content/Context;Ljava/lang/String;Lcom/xiaomi/phonenum/procedure/AccountPhoneNumberSourceFlag;)[Lcom/xiaomi/phonenum/data/AccountCertification;"
+    },
+    {
+      "cacheKey": "xiaoai.phonenum_cf_sim_infos",
+      "kind": "executable",
+      "descriptor": "Lcf/c;->a(Landroid/content/Context;[Ljava/lang/String;)[Lcom/xiaomi/passport/sim/SIMInfo;"
+    },
+    {
+      "cacheKey": "xiaoai.phonenum_obtain_b",
+      "kind": "executable",
+      "descriptor": "Lcc/c;->b(ILjava/lang/String;Ljava/lang/String;)Lcom/xiaomi/phonenum/data/AccountCertification;"
+    },
+    {
+      "cacheKey": "xiaoai.scenario_get_instance",
+      "kind": "executable",
+      "descriptor": "Lcom/scenariorecognition/ScenarioRecognition;->getInstance()Lcom/scenariorecognition/ScenarioRecognition;"
+    },
+    {
+      "cacheKey": "xiaoai.scenario_on_transact",
+      "kind": "executable",
+      "descriptor": "Lub/a;->onTransact(ILandroid/os/Parcel;Landroid/os/Parcel;I)Z"
+    },
+    {
+      "cacheKey": "xiaoai.screenshot_capture_call",
+      "kind": "executable",
+      "descriptor": "Leb/r;->c(ILa4/a;)V"
+    },
+    {
+      "cacheKey": "xiaoai.sec_device_report",
+      "kind": "executable",
+      "descriptor": "Lcom/xiaomi/passport/SecurityDeviceReporter;->report(Landroid/content/Context;ILjava/lang/String;Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.sensor_antihook_b",
+      "kind": "executable",
+      "descriptor": "Lxc/i;->b(Lxc/i;Lw/p1;Ljava/io/IOException;)V"
+    },
+    {
+      "cacheKey": "xiaoai.sensor_antihook_c",
+      "kind": "executable",
+      "descriptor": "Lxc/i;->c(JJ)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.session_action_back",
+      "kind": "executable",
+      "descriptor": "Lv7/e;->b(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.session_action_d",
+      "kind": "executable",
+      "descriptor": "Lv7/e;->d(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.session_action_del",
+      "kind": "executable",
+      "descriptor": "Lv7/e;->c(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.session_build_map",
+      "kind": "executable",
+      "descriptor": "Lv7/e;->a(Ljava/util/List;I)Ljava/util/LinkedHashMap;"
+    },
+    {
+      "cacheKey": "xiaoai.session_cache_report",
+      "kind": "executable",
+      "descriptor": "Lv7/c;->b(Ljava/lang/String;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.session_emit",
+      "kind": "executable",
+      "descriptor": "Lv7/e;->e(JLjava/lang/String;Ljava/util/Map;)V"
+    },
+    {
+      "cacheKey": "xiaoai.session_holder_active",
+      "kind": "executable",
+      "descriptor": "Lv7/g;->a(Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_common_nativeSetOsid",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetOsid(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_common_nativeSetPinyinVoiceCloudUrl",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetPinyinVoiceCloudUrl(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_common_nativeSetSentenceAssociateCloudUrl",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetSentenceAssociateCloudUrl(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_common_nativeSetUid",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/service/smart/engine/XFInputCommonInfo;->nativeSetUid(Ljava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_d1_collect_stat_log",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/smartengine/d1;->collectStatLogFromNative(Ljava/lang/String;I)V"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_iptlog_extend_choose",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/service/smart/engine/XFIptLogMgr;->nativeIptlog_ExtendChoose(ILjava/lang/String;Ljava/lang/String;IZI)I"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_iptlog_info",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/service/smart/engine/XFIptLogMgr;->nativeLogInfo([C[CZ)[I"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_n2_get_cloud_context_contact_text",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/smartengine/n2;->getCloudContextContactText()Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_n2_get_cursor_pretext",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/smartengine/n2;->getCursorPretext(I)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.smartengine_x1_http_post",
+      "kind": "executable",
+      "descriptor": "Lcom/iflytek/inputmethod/smartengine/x1;->httpPost(Ljava/lang/String;[BII)I"
+    },
+    {
+      "cacheKey": "xiaoai.speech_asr_prepare",
+      "kind": "executable",
+      "descriptor": "Lm8/h;->b(Lm8/h;IZLjava/lang/String;)V"
+    },
+    {
+      "cacheKey": "xiaoai.speech_asr_start",
+      "kind": "executable",
+      "descriptor": "Lm8/h;->m(Ljava/lang/String;Z)V"
+    },
+    {
+      "cacheKey": "xiaoai.speech_manager_bind",
+      "kind": "executable",
+      "descriptor": "Llc/f;->b(Landroid/app/Application;Landroid/content/ComponentName;)V"
+    },
+    {
+      "cacheKey": "xiaoai.taiyi_app_track_run",
+      "kind": "executable",
+      "descriptor": "Li5/a0;->run()V"
+    },
+    {
+      "cacheKey": "xiaoai.taiyi_connect",
+      "kind": "executable",
+      "descriptor": "Lrc/j;->d(Landroid/content/Context;Lrc/h;)V"
+    },
+    {
+      "cacheKey": "xiaoai.taiyi_exec",
+      "kind": "executable",
+      "descriptor": "Lrc/b;->e(Lcom/xiaomi/taiyi/sdk/transfer/data/AIRequest;)Lcom/xiaomi/taiyi/sdk/transfer/data/AIResponse;"
+    },
+    {
+      "cacheKey": "xiaoai.translate_start",
+      "kind": "executable",
+      "descriptor": "Lnc/r;->f(Lnc/c;)Lnc/a0;"
+    },
+    {
+      "cacheKey": "xiaoai.unlock_degrade_eval",
+      "kind": "executable",
+      "descriptor": "Lrh/b;->t(Lcom/mi/ime/MiInputMethodService;)Lt7/e;"
+    },
+    {
+      "cacheKey": "xiaoai.unlock_degrade_lambda_106",
+      "kind": "executable",
+      "descriptor": "Lcom/mi/ime/MiInputMethodService;->initializeManagers$lambda$106(Lcom/mi/ime/MiInputMethodService;)Lt7/e;"
+    },
+    {
+      "cacheKey": "xiaoai.voice_hotword_a",
+      "kind": "executable",
+      "descriptor": "Lfb/y5;->a(Ljava/lang/String;Ljava/lang/String;Led/c;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.voice_hotword_b",
+      "kind": "executable",
+      "descriptor": "Lfb/y5;->b(Ljava/lang/String;Led/c;)Ljava/lang/Object;"
+    },
+    {
+      "cacheKey": "xiaoai.voice_hotword_c",
+      "kind": "executable",
+      "descriptor": "Lfb/y5;->c(Ljava/lang/String;Ljava/lang/String;)Ljava/lang/String;"
+    },
+    {
+      "cacheKey": "xiaoai.voiceassist_launch",
+      "kind": "executable",
+      "descriptor": "Lrh/b;->L(Landroid/content/Context;)Z"
+    },
+    {
+      "cacheKey": "xiaoai.voiceassist_query_launch",
+      "kind": "executable",
+      "descriptor": "Lrb/c;->W(Lcom/mi/ime/MiInputMethodService;Lz8/a;)V"
+    },
+    {
+      "cacheKey": "xiaoai.degrade_strict_field",
+      "kind": "field",
+      "descriptor": "Lt7/e;->c:Lt7/e;"
+    },
+    {
+      "cacheKey": "xiaoai.hotword_paged_empty_field",
+      "kind": "field",
+      "descriptor": "Lca/h;->a:Lca/h;"
+    },
+    {
+      "cacheKey": "xiaoai.onetrack_secret_empty_json",
+      "kind": "field",
+      "descriptor": "Lcom/xiaomi/onetrack/d/f;->a:Lorg/json/JSONObject;"
+    },
+    {
+      "cacheKey": "xiaoai.session_holder_field",
+      "kind": "field",
+      "descriptor": "Lv7/e;->f:Lv7/g;"
+    },
+    {
+      "cacheKey": "xiaoai.session_password_field",
+      "kind": "field",
+      "descriptor": "Lv7/g;->j:Z"
+    }
+  ],
+  "schemaVersion": 1,
+  "generatedAt": 1796349731312,
+  "packageName": "com.xiaomi.type",
+  "versionName": "0.2.1363.60772063",
+  "versionCode": 21363
+}

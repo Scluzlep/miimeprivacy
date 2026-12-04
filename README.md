@@ -50,7 +50,10 @@
 应用基于 `top.yukonga.miuix.kmp:miuix-ui-android:0.9.0` 与莫奈动态取色，包含 **总览**、**规则**、**胶囊**、**表情**、**设置** 五个页面。
 
 - **符号解析管理**：在「总览」页各输入法卡片点击「符号解析」弹窗，可查看当前解析方式（云端/内置 FastPath 反射 / DexKit 实时搜索 / 符号缓存 / 结构兜底）、切换「自动 FastPath / 动态 DexKit」模式，并一键清除 DexKit 符号缓存触发重新分析；「规则」页同步展示每条规则的具体命中来源。
-- **应用内更新与 FastPath 按需规则包（v3.1）**：在「设置」页可配置 GitHub 直连或国内加速镜像，检查正式版 APK 更新（下载至 `cacheDir` 并校验 `SHA256SUMS.txt` 后拉起安装器），以及从 `fastpath-latest` 滚动发布按需拉取与当前已安装输入法版本匹配的 FastPath 规则包并通过 libxposed API 102 同步给目标进程（所有网络请求仅在模块应用进程内执行，永不在宿主输入法进程发起网络请求）。
+- **应用内更新与 FastPath 规则包（v3.1）**：
+  - 在「设置」页可配置 GitHub 直连或国内加速镜像，检查正式版 APK 更新（下载至 `cacheDir` 并校验 `SHA256SUMS.txt` 后拉起安装器）。
+  - 云端仅作为仓库 `fastpath/` 手动维护规则包（`fastpath-manifest.json` + 各版本 JSON + `SHA256SUMS.txt`）的按需分发通道。
+  - 当检测到本机已安装的输入法版本尚未被内置/云端规则覆盖时，模块 App 会在后台直接只读解析输入法 `base.apk`（`ApplicationInfo.sourceDir` + 本机 `libdexkit.so`）生成并下发预热 FastPath 映射表（支持一键导出 JSON 提交给上游），所有网络请求与离线分析均仅在模块 App 进程内执行。
 
 ```bash
 ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug

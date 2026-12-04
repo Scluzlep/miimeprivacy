@@ -24,7 +24,8 @@ data class FastPathTargetBundle(
     val versionCode: Long,
     val versionName: String,
     val generatedAt: Long,
-    val entries: List<FastPathEntry>
+    val entries: List<FastPathEntry>,
+    val origin: String = FastPathBundleCodec.ORIGIN_REMOTE
 ) {
     private val lookupMap: Map<Pair<String, String>, String> by lazy(LazyThreadSafetyMode.PUBLICATION) {
         buildMap(this@FastPathTargetBundle.entries.size) {
@@ -75,6 +76,8 @@ object FastPathBundleCodec {
     const val SCHEMA_VERSION: Int = 1
     const val MANIFEST_FILE_NAME: String = "fastpath-manifest.json"
     const val SHA256_SUMS_FILE_NAME: String = "SHA256SUMS.txt"
+    const val ORIGIN_REMOTE: String = "REMOTE"
+    const val ORIGIN_LOCAL_PREWARM: String = "LOCAL_PREWARM"
 
     private const val REMOTE_KEY_PREFIX: String = "fastpath:"
 
@@ -116,6 +119,7 @@ object FastPathBundleCodec {
         root.put("versionCode", bundle.versionCode)
         root.put("versionName", bundle.versionName)
         root.put("generatedAt", bundle.generatedAt)
+        root.put("origin", bundle.origin)
         val array = JSONArray()
         for (entry in bundle.entries) {
             array.put(
@@ -141,6 +145,7 @@ object FastPathBundleCodec {
             if (packageName.isBlank() || versionCode <= 0L) return@runCatching null
             val versionName = root.optString("versionName", "")
             val generatedAt = root.optLong("generatedAt", 0L)
+            val origin = root.optString("origin", ORIGIN_REMOTE).ifBlank { ORIGIN_REMOTE }
             val entriesArray = root.optJSONArray("entries") ?: return@runCatching null
             val entries = ArrayList<FastPathEntry>(entriesArray.length())
             for (i in 0 until entriesArray.length()) {
@@ -158,7 +163,8 @@ object FastPathBundleCodec {
                 versionCode = versionCode,
                 versionName = versionName,
                 generatedAt = generatedAt,
-                entries = entries
+                entries = entries,
+                origin = origin
             )
         }.getOrNull()
     }

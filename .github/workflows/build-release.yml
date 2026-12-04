@@ -607,3 +607,23 @@ jobs:
               --title "miimeprivacy ${TAG}" \
               --notes-file work/release_notes.md
           fi
+
+      - name: Sync maintained FastPath bundles to rolling fastpath-latest release
+        if: steps.meta.outputs.do_release == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          if [[ -d fastpath && -f fastpath/fastpath-manifest.json && -f fastpath/SHA256SUMS.txt ]]; then
+            FP_FILES=()
+            for f in fastpath/fastpath-*.json fastpath/SHA256SUMS.txt; do
+              [[ -f "$f" ]] && FP_FILES+=("$f")
+            done
+            if gh release view fastpath-latest --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+              gh release upload fastpath-latest "${FP_FILES[@]}" --clobber --repo "$GITHUB_REPOSITORY"
+              gh release edit fastpath-latest --prerelease --title "FastPath Symbol Bundles (Rolling)" --repo "$GITHUB_REPOSITORY"
+            else
+              gh release create fastpath-latest "${FP_FILES[@]}" --prerelease --title "FastPath Symbol Bundles (Rolling)" --repo "$GITHUB_REPOSITORY"
+            fi
+          fi

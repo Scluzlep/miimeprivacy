@@ -33,6 +33,31 @@ object ConfigBridge {
     var current: PrivacyConfig = PrivacyConfig()
         private set
 
+    private val analysisOverride = ThreadLocal<PrivacyConfig?>()
+
+    val activeConfig: PrivacyConfig
+        get() = analysisOverride.get() ?: current
+
+    inline fun <T> withAnalysisConfig(config: PrivacyConfig, block: () -> T): T {
+        val prev = swapAnalysisOverride(config)
+        return try {
+            block()
+        } finally {
+            swapAnalysisOverride(prev)
+        }
+    }
+
+    @PublishedApi
+    internal fun swapAnalysisOverride(next: PrivacyConfig?): PrivacyConfig? {
+        val prev = analysisOverride.get()
+        if (next == null) {
+            analysisOverride.remove()
+        } else {
+            analysisOverride.set(next)
+        }
+        return prev
+    }
+
     @Volatile
     private var appContext: Context? = null
 
@@ -106,13 +131,13 @@ object ConfigBridge {
         }
     }
 
-    fun isTargetManaged(target: ImeTarget): Boolean = current.isImeManaged(target)
+    fun isTargetManaged(target: ImeTarget): Boolean = activeConfig.isImeManaged(target)
 
     fun isTargetManaged(targetPackage: String): Boolean =
-        ImeTarget.fromPackage(targetPackage)?.let { current.isImeManaged(it) } ?: false
+        ImeTarget.fromPackage(targetPackage)?.let { activeConfig.isImeManaged(it) } ?: false
 
     fun isPointEnabled(targetPackage: String, ruleId: String): Boolean {
-        val cfg = current
+        val cfg = activeConfig
         val target = ImeTarget.fromPackage(targetPackage)
         if (target != null) {
             val spec = HookRuleCatalog.findById(ruleId)
@@ -123,14 +148,14 @@ object ConfigBridge {
         return cfg.isRuleEnabled(ruleId)
     }
 
-    fun isRuleEnabled(ruleId: String): Boolean = current.isRuleEnabled(ruleId)
+    fun isRuleEnabled(ruleId: String): Boolean = activeConfig.isRuleEnabled(ruleId)
 
     fun isRuleEnabled(target: ImeTarget, selector: (PrivacyConfig) -> Boolean): Boolean {
-        val cfg = current
+        val cfg = activeConfig
         return cfg.isImeManaged(target) && selector(cfg)
     }
 
-    fun isCloudEnabled(target: ImeTarget): Boolean = current.effectiveCloudEnabled(target)
+    fun isCloudEnabled(target: ImeTarget): Boolean = activeConfig.effectiveCloudEnabled(target)
 
     fun persistConfigUpdateFromIme(
         context: Context,
